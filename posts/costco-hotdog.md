@@ -21,19 +21,21 @@ The Costco hot dog bun lost about 0.8 inches of length and 0.87 inches of combin
 
 Table 1: Angle-corrected bun-half dimensions estimated from the registered images. Measurements are rounded for display; areas, volumes, and prices were calculated from the unrounded values.
 
-| Year | Upper half, length × mean width | Lower half, length × mean width | Summed length × width | Estimated bun volume |
+| Year | Top half (L × W) | Bottom half (L × W) | Bun area | Est. volume |
 | --- | ---: | ---: | ---: | ---: |
-| 2023 | 6.2 in × 1.13 in | 6.6 in × 1.17 in | 14.8 in² | 29.5 in³ |
-| 2026 | 5.5 in × 0.48 in | 5.7 in × 0.95 in | 8.1 in² | 16.1 in³ |
+| 2023 | 6.2 × 1.13 in | 6.6 × 1.17 in | 14.8 in² | 29.5 in³ |
+| 2026 | 5.5 × 0.48 in | 5.7 × 0.95 in | 8.1 in² | 16.1 in³ |
+| Change | — | — | −45% | −45% |
 
 Under this two-prism model, the bun volume dropped from 29.5 cubic inches to 16.1 cubic inches—a reduction of 45%. Put another way, the 2026 bun is about half the size of the 2023 bun. And since the dog itself was unchanged, I modeled it as an 8-inch cylinder with a 1-inch diameter: V = pi x (0.5 in)^2 x 8 in which is approximately 6.3 cubic inches to estimate the volume of the full serving (Table 2).
 
 Table 2: Estimated hot dog volume and price per cubic inch.
 
-| Year | Estimated total volume | Nominal price per cubic inch     | Inflation-adjusted price per cubic inch (2026 dollars) |
+| Year | Volume | Price / in³ | Price / in³ (2026 $) |
 | --- | ---: | ---: | ---: |
-| 2023 | 35.8 in³ | 4.19 cents | 4.56 cents |
-| 2026 | 22.4 in³ | 6.69 cents | 6.69 cents |
+| 2023 | 35.8 in³ | 4.19¢ | 4.56¢ |
+| 2026 | 22.4 in³ | 6.69¢ | 6.69¢ |
+| Change | −37% | +60% | +47% |
 
 By this estimate, the $1.50 hot dog contains about 37% less volume in 2026 than it did three years ago, in 2023. While the price is the same, the nominal cost per cubic inch has increased by about 60%.
 
