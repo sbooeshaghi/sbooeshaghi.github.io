@@ -1,6 +1,6 @@
 # The price of the Costco hot dog has gone up
 
-By A. Sina Booeshaghi · August 13, 2026
+By A. Sina Booeshaghi · August 15, 2026
 
 Costco sells an all-beef quarter-pound hot dog and bun, with free refills on Coke products, [for $1.50](https://en.wikipedia.org/wiki/Costco_hot_dog). The price has not changed since 1984. This price point is so sacred that Costco co-founder Jim Sinegal reportedly told then-CEO Craig Jelinek that he would kill him if he ever raised it ([Today](https://www.today.com/food/costco-co-founder-reportedly-told-ceo-he-d-kill-him-t192310)).
 
@@ -53,7 +53,7 @@ The [Bureau of Labor Statistics average-price data](https://data.bls.gov/timeser
 
 ## Beaten by the beef
 
-Changing beef prices may explain why Costco went after the bun. [Bureau of Labor Statistics data](https://data.bls.gov/timeseries/APU0000703112) show ground beef rising from $5.08 per pound in August 2023 to $6.89 per pound in July 2026, a 36% increase, or about 45 cents more for a quarter pound at retail prices. To keep their dogs consistent, Costco may have taken it out of the bun.
+Changing beef prices may explain why Costco went after the bun. [Bureau of Labor Statistics data](https://data.bls.gov/timeseries/APU0000703112) show ground beef rising from $5.08 per pound in August 2023 to $6.89 per pound in July 2026, a 36% increase, or about 45 cents more for a quarter pound at retail prices. Costco may have taken it out of the bun. In other words, the buns were beaten by the beef.
 
 ## Inflation does not save Craig Jelinek
 
