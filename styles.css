@@ -309,6 +309,19 @@ span[style*="width"] {
   padding-right: 0.2rem;
 }
 
+.post-notes {
+  margin-top: 1.75rem;
+  padding-top: 0.75rem;
+  color: #555;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  border-top: 1px solid #d8d8d8;
+}
+
+.post-notes p {
+  margin: 0.35rem 0;
+}
+
 .works-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

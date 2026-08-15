@@ -10,7 +10,7 @@ As [prices have gone up in the US](https://www.bls.gov/charts/consumer-price-ind
 
 Conveniently, I had photographed both hot dogs (Figure 1) so I could, in principle, measure the size difference of the bun. But the two photos were taken from different distances, at different angles, and—importantly—without a ruler. But, luckily, I didn't need one because the sausage is the ruler.
 
-I treated the sausage as unchanged at 8 inches long, giving me a known length I could use to register the two images. I first located the two ends of each sausage. I then used the camera focal length and the dog's assumed 1-inch diameter to estimate how far each sausage pointed toward the camera. A simple pinhole-camera fit put the 2023 dog at about 13 degrees out of the image plane and the 2026 dog nearly broadside. I then rotated and scaled the images to the same 8-inch reference line while correcting the measurements for perspective.
+I treated the sausage as unchanged at 8 inches long, giving me a known length I could use to register the two images. I first located the two ends of each sausage. I then used the camera focal length and the dog's assumed 1-inch diameter to estimate how far each sausage pointed toward the camera. A simple pinhole-camera fit put the 2023 dog at about 13 degrees out of the image plane and the 2026 dog nearly broadside. I then rotated and scaled the images to the same 8-inch reference line while correcting the measurements for perspective.<sup>*</sup>
 
 ![The 2023 and 2026 Costco hot dogs before and after dog-based registration. The blue line marks the 8-inch sausage; cyan and magenta guides trace the two bun halves and mark their widths.](figures/four_panel_figure.png)
 Figure 1: Costco hot dogs photographed in 2023 and 2026, before and after scaling to the same 8-inch reference line. The blue line marks the 8-inch tip-to-tip reference. Cyan and magenta outlines trace the two bun halves; the vertical bars mark their separate visible widths.
@@ -65,4 +65,8 @@ The fixed $1.50 price saved customers 13 cents relative to inflation. But the se
 
 Therefore, at the 2026 rate of 6.69 cents per cubic inch, the old 35.8-cubic-inch serving would cost about $2.40 (77 cents more than its inflation-adjusted 2023 price of $1.63.) That is shrinkflation.
 
-So, Mr. Sinegal, a Costco hot dog has effectively gone up by 77 cents in three years. I'm sure your a man who keeps your word, but please don't kill Craig Jelinek. Just ask Ron Vachris to give us back the old bun. Thank you.
+So, Mr. Sinegal, a Costco hot dog has effectively gone up by 77 cents in three years. I'm sure you're a man who keeps your word, but please don't kill Craig Jelinek. Just ask Ron Vachris to give us back the old bun. Thank you.
+
+<small><sup>*</sup> This analysis was done with the help of OpenAI Codex.</small>
+
+<small>Thank you to Sara Booeshaghi and Rachel Reynolds for reading drafts of this essay and giving feedback on it.</small>
