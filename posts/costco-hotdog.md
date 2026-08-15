@@ -65,7 +65,7 @@ The fixed $1.50 price saved customers 13 cents relative to inflation. But the se
 
 Therefore, at the 2026 rate of 6.69 cents per cubic inch, the old 35.8-cubic-inch serving would cost about $2.40 (77 cents more than its inflation-adjusted 2023 price of $1.63.) That is shrinkflation.
 
-So, Mr. Sinegal, a Costco hot dog has effectively gone up by 77 cents in three years. I'm sure you're a man who keeps your word, but please don't kill Craig Jelinek. Just ask Ron Vachris to give us back the old bun. Thank you.
+So, Mr. Sinegal, a Costco hot dog has effectively gone up by 77 cents in three years. I'm sure you're a man who keeps your word, but [please don't kill Craig Jelinek](https://www.425business.com/news/costco-ceo-craig-jelinek-on-shareholders-costco-com-and-hot-dogs/article_5ff4b632-1f75-5e98-b9ff-6e02d676668b.html). Just ask [Ron Vachris](https://investor.costco.com/governance/board-of-directors/person-details/default.aspx?ItemId=f0450829-b19b-4fc4-ac2e-a32ad9dc9234) to give us back the old bun. Thank you.
 
 <small><sup>*</sup> This analysis was done with the help of OpenAI Codex.</small>
 
