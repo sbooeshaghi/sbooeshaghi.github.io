@@ -1,4 +1,4 @@
-# The price of the Costco hot dog has gone up
+# The price of a Costco hot dog has gone up
 
 By A. Sina Booeshaghi · August 15, 2026
 
@@ -39,7 +39,7 @@ Table 2: Estimated hot dog volume and price per cubic inch.
 
 By this estimate, the $1.50 hot dog contains about 37% less volume in 2026 than it did three years ago, in 2023. While the price is the same, the nominal cost per cubic inch has increased by about 60%.
 
-So, to my dismay, the price of the Costco hot dog did go up.
+So, to my dismay, the price of a Costco hot dog did go up.
 
 ## Bamboozled by the bun
 
