@@ -2,6 +2,8 @@
 
 By A. Sina Booeshaghi · August 15, 2026
 
+> **Update (August 16, 2026):** Feedback since publication suggests that Costco hot dog buns vary substantially across locations. This analysis compares two hot dogs purchased at the same warehouse three years apart; its findings may not reflect a chain-wide change.
+
 Costco sells an all-beef quarter-pound hot dog and bun, with free refills on Coke products, [for $1.50](https://en.wikipedia.org/wiki/Costco_hot_dog). The price has not changed since 1984. This price point is so sacred that Costco co-founder Jim Sinegal reportedly told then-CEO Craig Jelinek that he would kill him if he ever raised it ([Today](https://www.today.com/food/costco-co-founder-reportedly-told-ceo-he-d-kill-him-t192310)).
 
 As [prices have gone up in the US](https://www.bls.gov/charts/consumer-price-index/consumer-price-index-average-price-data.htm) across multiple spending categories, has Costco kept that promise? I bought two hot dogs at the same Costco three years apart. Both times the price was $1.50, exactly as promised. But the second hot dog bun looked smaller, enough so to raise the question: if the sticker price has not moved in three years, am I paying the same amount for less hot dog?
