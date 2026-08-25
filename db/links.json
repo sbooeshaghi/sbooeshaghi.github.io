@@ -1,294 +1,544 @@
 [
   {
     "url": "https://web.archive.org/web/20230531021147/http://www.catb.org/~esr/writings/taoup/html/ch01s06.html",
-    "title": "Unix philosphy"
+    "title": "Unix philosophy",
+    "description": "Principles for building small, composable software tools."
   },
   {
     "url": "https://web.archive.org/web/20230330010751/https://meta.wikimedia.org/wiki/So_you've_made_a_mistake_and_it's_public...",
-    "title": "So you've made a mistake and it's public..."
+    "title": "So you've made a mistake and it's public...",
+    "description": "A practical guide to acknowledging and correcting public mistakes."
   },
   {
     "url": "https://web.archive.org/web/20230626013827/http://www.linuxproblem.org/art_9.html",
-    "title": "SSH without login password"
+    "title": "SSH without login password",
+    "description": "Set up key-based SSH authentication without passwords."
   },
   {
     "url": "https://web.archive.org/web/20221001104531/https://www.reemer.com/articles/why-only-fools-write-code-first",
-    "title": "Why only fools write code first"
+    "title": "Why only fools write code first",
+    "description": "Why understanding the problem should precede writing code."
   },
   {
     "url": "https://web.archive.org/web/20230701100334/https://developer.chrome.com/docs/lighthouse/overview/",
-    "title": "Google Lighthouse Web Page Testing"
+    "title": "Google Lighthouse Web Page Testing",
+    "description": "Audit web pages for performance, accessibility, and quality."
   },
   {
     "url": "https://web.archive.org/web/20230614190913/https://knowem.com/",
-    "title": "Check name usage across multiple sites"
+    "title": "Check name usage across multiple sites",
+    "description": "Check username availability across social platforms."
   },
   {
     "url": "https://web.archive.org/web/20230619182936/https://dbdiagram.io/home",
-    "title": "Database visualizer"
+    "title": "Database visualizer",
+    "description": "Draw and share database schemas in a browser."
   },
   {
     "url": "https://web.archive.org/web/20230613231640/https://www.green-algorithms.org/",
-    "title": "Green computer algorithms"
+    "title": "Green computer algorithms",
+    "description": "Estimate and reduce the carbon cost of computation."
   },
   {
     "url": "https://lcamtuf.coredump.cx/prep/",
-    "title": "Practical doomsday"
+    "title": "Practical doomsday",
+    "description": "A pragmatic guide to preparing for low-probability disasters."
   },
   {
     "url": "https://web.archive.org/web/20230610024421/https://www.cs.utexas.edu/users/EWD/transcriptions/EWD08xx/EWD831.html",
-    "title": "Why numbering should start at zero"
+    "title": "Why numbering should start at zero",
+    "description": "Why zero-based indexing is mathematically natural."
   },
   {
     "url": "https://web.archive.org/web/20230701003908/https://aposymbiont.github.io/split-keyboards/",
-    "title": "Split keyboards"
+    "title": "Split keyboards",
+    "description": "An introduction to ergonomic split keyboard designs."
   },
   {
     "url": "https://web.archive.org/web/20230601234613/https://www.cdc.gov/vaccines/pubs/pinkbook/index.html",
-    "title": "Epidemiology and Prevention of Vaccine-Preventable Diseases"
+    "title": "Epidemiology and Prevention of Vaccine-Preventable Diseases",
+    "description": "The CDC textbook on vaccine-preventable diseases and vaccination."
   },
   {
     "url": "https://www.youtube.com/watch?v=qZOmMXIGCVY",
-    "title": "10 knots for everyday life"
+    "title": "10 knots for everyday life",
+    "description": "Ten practical knots and when to use them."
   },
   {
     "url": "https://web.archive.org/web/20230619001936/https://sunroof.withgoogle.com/",
-    "title": "Project sunroof (savings with solar)"
+    "title": "Project sunroof (savings with solar)",
+    "description": "Estimate rooftop solar potential and savings by address."
   },
   {
     "url": "https://schroer.ca/2022/04/10/the-joy-of-small-projects/",
-    "title": "The joy of small projects"
+    "title": "The joy of small projects",
+    "description": "Why small projects make experimentation and finishing easier."
   },
   {
     "url": "https://mikedenly.com/datasets/global-resources-dataset",
-    "title": "Global resources dataset"
+    "title": "Global resources dataset",
+    "description": "A geocoded dataset of natural resources across 116 countries."
   },
   {
     "url": "https://maps.dot.gov/BTS/NationalTransportationNoiseMap/",
-    "title": "Noise Levels"
+    "title": "Noise Levels",
+    "description": "Explore transportation noise levels across the United States."
   },
   {
     "url": "https://til.simonwillison.net/aws/ocr-pdf-textract",
-    "title": "Running OCR against a PDF file with AWS Textract"
+    "title": "Running OCR against a PDF file with AWS Textract",
+    "description": "Extract text from PDFs with Amazon Textract."
   },
   {
     "url": "https://alumni.media.mit.edu/~cahn/life/gian-carlo-rota-10-lessons.html",
-    "title": "Lessons learned in academia"
+    "title": "Lessons learned in academia",
+    "description": "Gian-Carlo Rota’s ten candid lessons about academic life."
   },
   {
     "url": "https://mxb.dev/blog/webring-kit/",
-    "title": "Webrings"
+    "title": "Webrings",
+    "description": "A lightweight toolkit for building and joining webrings."
   },
   {
     "url": "https://localghost.dev/blog/building-a-website-like-it-s-1999-in-2022/",
-    "title": "Building a website like it's 1999... in 2022"
+    "title": "Building a website like it's 1999... in 2022",
+    "description": "Building a modern personal site with old-web simplicity."
   },
   {
     "url": "https://www.youtube.com/watch?v=3AhSNsBs2Y0",
-    "title": "A Cluttered Life: Middle-Class Abundance"
+    "title": "A Cluttered Life: Middle-Class Abundance",
+    "description": "A documentary about abundance and clutter in American homes."
   },
   {
     "url": "https://www.youtube.com/watch?v=IDj1OBG5Tpw",
-    "title": "How to argue"
+    "title": "How to argue",
+    "description": "Practical tools for arguing clearly and productively."
   },
   {
     "url": "https://milan.cvitkovic.net/writing/things_youre_allowed_to_do/",
-    "title": "Things you're allowed to do"
+    "title": "Things you're allowed to do",
+    "description": "Many useful actions require no explicit permission."
   },
   {
     "url": "http://pergatory.mit.edu/resources/fundamentals.html",
-    "title": "FUNdaMENTALS of Design by Alex Slocum (MIT)"
+    "title": "FUNdaMENTALS of Design by Alex Slocum (MIT)",
+    "description": "Alex Slocum’s illustrated handbook of mechanical design principles."
   },
   {
     "url": "https://gizmodo.com/how-nasa-solved-a-100-million-problem-for-five-bucks-5880850",
-    "title": "How NASA Solved a $100 Million Problem for Five Bucks"
+    "title": "How NASA Solved a $100 Million Problem for Five Bucks",
+    "description": "A five-dollar fix for a costly space-station vibration problem."
   },
   {
     "url": "https://www.lowtechmagazine.com/2011/02/body-insulation-thermal-underwear.html",
-    "title": "Insulation: first the body, then the home"
+    "title": "Insulation: first the body, then the home",
+    "description": "Why warm clothing can beat heating an entire home."
   },
   {
     "url": "https://www.youtube.com/watch?v=pUF5esTscZI",
-    "title": "Metric Paper"
+    "title": "Metric Paper",
+    "description": "Why ISO paper sizes scale so elegantly."
   },
   {
     "url": "https://anthonyhobday.com/sideprojects/saferules/",
-    "title": "Visual design rules you can safely follow every time"
+    "title": "Visual design rules you can safely follow every time",
+    "description": "Reliable rules of thumb for cleaner visual design."
   },
   {
     "url": "https://stkbailey.substack.com/p/elitism-as-the-mid-career-growth",
-    "title": "Elitism as the Mid-Career Growth Engine"
+    "title": "Elitism as the Mid-Career Growth Engine",
+    "description": "How strong opinions and taste drive mid-career growth."
   },
   {
     "url": "https://tomhummel.com/posts/four-web-apps/",
-    "title": "Four Ways to Build Web Apps"
+    "title": "Four Ways to Build Web Apps",
+    "description": "Four architectural patterns for building web applications."
   },
   {
     "url": "https://jvns.ca/blog/2023/02/16/writing-javascript-without-a-build-system/",
-    "title": "Writing Javascript without a build system"
+    "title": "Writing JavaScript without a build system",
+    "description": "Write modern browser JavaScript without bundlers or build tools."
   },
   {
     "url": "https://www.youtube.com/watch?v=2tMuMRY1oDo",
-    "title": "Structure of DNA explained from Photo 51"
+    "title": "Structure of DNA explained from Photo 51",
+    "description": "How Photo 51 revealed DNA’s double-helix structure."
   },
   {
     "url": "http://calteches.library.caltech.edu/51/2/CargoCult.htm",
-    "title": "Cargo Cult Science (1974, Richard Feynman)"
+    "title": "Cargo Cult Science (1974, Richard Feynman)",
+    "description": "Feynman on scientific integrity and self-deception."
   },
   {
     "url": "https://lucumr.pocoo.org/2023/3/20/lessons-from-a-pessimist/",
-    "title": "Lessons from a Pessimist: Make Your Pessimism Productive"
+    "title": "Lessons from a Pessimist: Make Your Pessimism Productive",
+    "description": "Turn pessimistic instincts into practical engineering safeguards."
   },
   {
     "url": "https://practical.engineering/blog/2023/3/21/why-construction-projects-always-go-over-budget",
-    "title": "Why Construction Projects Always Go Over Budget"
+    "title": "Why Construction Projects Always Go Over Budget",
+    "description": "Why megaproject estimates routinely miss their true costs."
   },
   {
     "url": "https://www.youtube.com/watch?v=3s1t0hrl4pE",
-    "title": "Zarathushtrian Religion, Philosophy and History"
+    "title": "Zarathushtrian Religion, Philosophy and History",
+    "description": "An overview of Zoroastrian religion, philosophy, and history."
   },
   {
     "url": "https://ericaheinz.com/notes/give-it-the-craigslist-test/",
-    "title": "Give it the Craigslist test"
+    "title": "Give it the Craigslist test",
+    "description": "Test product clarity by describing it like a Craigslist ad."
   },
   {
     "url": "https://matt.might.net/articles/phd-school-in-pictures/",
-    "title": "The illustrated guide to a Ph.D."
+    "title": "The illustrated guide to a Ph.D.",
+    "description": "A visual explanation of how a PhD extends knowledge."
   },
   {
     "url": "https://www.liverpool.ac.uk/~rlawson/PDF_Files/L-M&C-2006.pdf",
-    "title": "The science of cycology: Failures to understand how everyday objects work"
+    "title": "The science of cycology: Failures to understand how everyday objects work",
+    "description": "Research showing how poorly people understand bicycle mechanics."
   },
   {
     "url": "https://www.hsdl.org/c/abstract/?docid=750070",
-    "title": "General Interference with Organizations and Production (Pg. 28)"
+    "title": "General Interference with Organizations and Production (Pg. 28)",
+    "description": "The OSS manual for quietly sabotaging organizations."
   },
   {
     "url": "https://www.ncbi.nlm.nih.gov/books/NBK9963/",
-    "title": "The Development and Causes of Cancer"
+    "title": "The Development and Causes of Cancer",
+    "description": "A clear primer on how cancers develop and spread."
   },
   {
     "url": "https://www.visakanv.com/blog/late/",
-    "title": "why were you late?"
+    "title": "why were you late?",
+    "description": "Solve recurring problems with curiosity instead of blame."
   },
   {
     "url": "https://simone.org/tracking-screen-time/",
-    "title": "How to Stare at Your Phone Without Losing Your Soul"
+    "title": "How to Stare at Your Phone Without Losing Your Soul",
+    "description": "A method for measuring and changing habitual phone use."
   },
   {
     "url": "https://www-cs-faculty.stanford.edu/~knuth/email.html",
-    "title": "Email (let's drop the hyphen)"
+    "title": "Email (let's drop the hyphen)",
+    "description": "Donald Knuth explains why he largely avoids email."
   },
   {
     "url": "http://music.hyperreal.org/artists/brian_eno/interviews/detail92.html",
-    "title": "Scents and Sensibility"
+    "title": "Scents and Sensibility",
+    "description": "Brian Eno on perfume, memory, and sensory culture."
   },
   {
     "url": "https://readsomethingwonderful.com/",
-    "title": "Read Something Wonderful"
+    "title": "Read Something Wonderful",
+    "description": "A curated collection of thoughtful writing worth reading."
   },
   {
     "url": "https://www.nature.com/articles/s44222-023-00063-3",
-    "title": "Human disease models in drug development"
+    "title": "Human disease models in drug development",
+    "description": "How human disease models help and hinder drug development."
   },
   {
     "url": "https://wonderingfair.com/2014/08/11/is-there-life-after-success/",
-    "title": "Is There Life After Success?"
+    "title": "Is There Life After Success?",
+    "description": "A former Formula One driver reflects on purpose after achievement."
   },
   {
     "url": "https://www.edwardburtynsky.com/news-hub/2019/7/25/what-internet-memes-get-wrong-about-breezewood-pennsylvania",
-    "title": "What Internet Memes Get Wrong About Breezewood, Pennsylvania"
+    "title": "What Internet Memes Get Wrong About Breezewood, Pennsylvania",
+    "description": "The fuller history behind a famously ugly roadside photograph."
   },
   {
     "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf",
-    "title": "Workmanship Standard For Crimping, Interconnecting Cables, Harnesses, And Wiring (Chapter 9 up to paragraph 9.2.10)"
+    "title": "Workmanship Standard For Crimping, Interconnecting Cables, Harnesses, And Wiring (Chapter 9 up to paragraph 9.2.10)",
+    "description": "NASA’s detailed standard for reliable wire-harness workmanship."
   },
   {
     "url": "https://allenpike.com/2022/giving-a-shit",
-    "title": "Giving a Shit as a Service"
+    "title": "Giving a Shit as a Service",
+    "description": "Why visible care is a durable product advantage."
   },
   {
     "url": "https://allenpike.com/2023/make-the-thing-a-link",
-    "title": "Make the Thing a Link"
+    "title": "Make the Thing a Link",
+    "description": "A plea to make interface elements directly linkable."
   },
   {
     "url": "https://dtransposed.github.io/blog/2023/11/02/Remote-SWE/",
-    "title": "A Video Game that Pays: Lessons Learned from Working Remotely"
+    "title": "A Video Game that Pays: Lessons Learned from Working Remotely",
+    "description": "Lessons in trust, clarity, and focus from remote engineering."
   },
   {
     "url": "https://hedgehogreview.com/web-features/thr/posts/you-cant-fact-check-propaganda",
-    "title": "You Can't Fact Check Propaganda"
+    "title": "You Can't Fact Check Propaganda",
+    "description": "Why factual corrections rarely neutralize propaganda’s political force."
   },
   {
     "url": "https://info.cern.ch/hypertext/WWW/Proposal.html",
-    "title": "WorldWideWeb: Proposal for a HyperText Project"
+    "title": "WorldWideWeb: Proposal for a HyperText Project",
+    "description": "The original proposal for a global hypertext system."
   },
   {
     "url": "https://acko.net/about/",
-    "title": "Animated website header"
+    "title": "Animated website header",
+    "description": "A technically playful personal site with an animated header."
   },
   {
     "url": "https://www.mcsweeneys.net/articles/faq-the-snake-fight-portion-of-your-thesis-defense",
-    "title": "Faq: The “Snake Fight” Portion Of Your Thesis Defense"
-  },
-  {
-    "url": "https://www.mcsweeneys.net/articles/faq-the-snake-fight-portion-of-your-thesis-defense",
-    "title": "Faq: The “Snake Fight” Portion Of Your Thesis Defense"
+    "title": "FAQ: The “Snake Fight” Portion of Your Thesis Defense",
+    "description": "A parody FAQ about the mandatory thesis-defense snake fight."
   },
   {
     "url": "https://en.nearbywiki.org/",
-    "title": "Nearby Wiki"
+    "title": "Nearby Wiki",
+    "description": "Discover Wikipedia articles about places near you."
   },
   {
     "url": "https://www.newyorker.com/magazine/2024/02/12/baruch-spinoza-and-the-art-of-thinking-in-dangerous-times",
-    "title": "Baruch Spinoza And The Art Of Thinking In Dangerous Times"
+    "title": "Baruch Spinoza And The Art Of Thinking In Dangerous Times",
+    "description": "How Spinoza pursued intellectual freedom under mortal danger."
   },
   {
     "url": "https://itsfoss.com/arm-aarch64-x86_64/",
-    "title": "Difference in linux architecture"
+    "title": "Difference in linux architecture",
+    "description": "A practical comparison of ARM64 and x86-64 systems."
   },
   {
     "url": "https://inkandswitch.notion.site/Academish-Voice-0d8126b3be5545d2a21705ceedb5dd45",
-    "title": "Academish Voice"
+    "title": "Academish Voice",
+    "description": "A critique of stiff, impersonal academic writing."
   },
   {
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1119282/",
-    "title": "Instinctive sleeping and resting postures"
+    "title": "Instinctive sleeping and resting postures",
+    "description": "Cross-cultural evidence for natural sleeping and resting postures."
   },
   {
     "url": "https://danluu.com/discontinuities/",
-    "title": "Discontinuities"
+    "title": "Discontinuities",
+    "description": "How sharp thresholds create strange incentives and suspicious data."
   },
   {
     "url": "https://stephango.com/buy-wisely",
-    "title": "Buy Wisely"
+    "title": "Buy Wisely",
+    "description": "Buy fewer, better things and use them longer."
   },
   {
     "url": "https://nonint.com/2023/06/10/the-it-in-ai-models-is-the-dataset/",
-    "title": "The 'IT' in AI Models is the Dataset"
+    "title": "The 'IT' in AI Models is the Dataset",
+    "description": "Why training data, not architecture, defines model behavior."
   },
   {
     "url": "https://uxdesign.cc/what-telephones-can-tell-you-about-good-design-6c24885ca7e9",
-    "title": "What telephones can tell you about good design (Bell Labs)"
+    "title": "What telephones can tell you about good design (Bell Labs)",
+    "description": "Bell Labs lessons in durable, human-centered product design."
   },
   {
     "url": "https://link.springer.com/article/10.1007/s44187-024-00136-1",
-    "title": "Evolution of pasta"
+    "title": "Evolution of pasta",
+    "description": "How pasta shapes and production evolved across history."
   },
   {
     "url": "https://sendcutsend.com/",
-    "title": "SendCutSend: custom metal fab service"
+    "title": "SendCutSend: custom metal fab service",
+    "description": "Order custom laser-cut metal parts online."
   },
   {
     "url": "https://507movements.com/about.html",
-    "title": "507 Mechanical Movements"
+    "title": "507 Mechanical Movements",
+    "description": "An animated catalog of classic mechanical linkages."
   },
   {
     "url": "https://www.ams.org/notices/199610/page2.pdf",
-    "title": "Commentary on 'The rate of increase of inflation is decreasing'"
+    "title": "Commentary on 'The rate of increase of inflation is decreasing'",
+    "description": "A mathematical critique of confusing rates and accelerations."
   },
   {
     "url": "https://archive.uea.ac.uk/jtm/contents.htm",
-    "title": "'JUST THE MATHS' by A.J. Hobson"
+    "title": "'JUST THE MATHS' by A.J. Hobson",
+    "description": "A comprehensive self-study mathematics course with exercises."
+  },
+  {
+    "url": "https://johnsalvatier.org/blog/",
+    "title": "John Salvatier",
+    "description": "Essays on reasoning, learning, and hidden complexity."
+  },
+  {
+    "url": "https://www.ias-research.net/wp-content/uploads/2012/01/Kleist-and-Hamburger_-_1951_-_On-the-Gradual-Construction-of-Thoughts-During-Speech.pdf",
+    "title": "On the Gradual Construction of Thoughts During Speech",
+    "description": "How speaking can generate thoughts rather than merely express them."
+  },
+  {
+    "url": "https://isidore.co/misc/Physics%20papers%20and%20books/Philosophy%20&%20History/Einstein%20vs.%20Physical%20Review%20(Physics%20Today).pdf",
+    "title": "Einstein Versus the Physical Review",
+    "description": "How peer review rescued Einstein’s flawed gravitational-wave paper."
+  },
+  {
+    "url": "https://statmodeling.stat.columbia.edu/2016/06/20/clarkes-law-of-research/",
+    "title": "Clarke’s Law: Any sufficiently crappy research is indistinguishable from fraud",
+    "description": "When bad methodology becomes indistinguishable from misconduct."
+  },
+  {
+    "url": "https://www.nature.com/articles/nrd3681",
+    "title": "Diagnosing the decline in pharmaceutical R&D efficiency",
+    "description": "Why drug-development productivity falls despite rising investment."
+  },
+  {
+    "url": "https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/",
+    "title": "As We May Think",
+    "description": "Vannevar Bush imagines the memex and associative information trails.",
+    "alternates": [
+      {
+        "label": "PDF",
+        "url": "https://dl.acm.org/doi/pdf/10.1145/1113634.1113638"
+      }
+    ]
+  },
+  {
+    "url": "https://www.atvbt.com/21-facts-about-throwing-good-parties/",
+    "title": "21 Facts About Throwing Good Parties",
+    "description": "Practical rules for hosting lively, well-mixed gatherings."
+  },
+  {
+    "url": "https://arxiv.org/abs/2510.14506",
+    "title": "SETI Post-Detection Protocols: Progress Towards a New Version",
+    "description": "Updating scientific protocols for confirmed extraterrestrial contact."
+  },
+  {
+    "url": "https://teorth.github.io/equational_theories/",
+    "title": "Equational Theories Project",
+    "description": "A Lean-powered map of implications between algebraic laws."
+  },
+  {
+    "url": "https://notes.mtb.xyz/p/your-data-model-is-your-destiny",
+    "title": "Your data model is your destiny",
+    "description": "How first-class objects determine a product’s future."
+  },
+  {
+    "url": "https://dotslashwatch.com/",
+    "title": "/. Watch",
+    "description": "A command-line-inspired digital watch built as exposed circuitry."
+  },
+  {
+    "url": "https://www.maps.com/this-map-is-not-upside-down/",
+    "title": "This Map Is Not Upside Down",
+    "description": "A south-up map that questions north-at-the-top convention."
+  },
+  {
+    "url": "https://thesearesystems.substack.com/p/task-estimation-conquering-hofstadters",
+    "title": "Task estimation: Conquering Hofstadter’s Law",
+    "description": "Model software estimates as probability distributions, not dates."
+  },
+  {
+    "url": "https://harpers.org/archive/1941/08/who-goes-nazi/",
+    "title": "Who Goes Nazi?",
+    "description": "Dorothy Thompson’s test for who might embrace fascism."
+  },
+  {
+    "url": "https://www.omniglot.com/writing/shavian.htm",
+    "title": "Shavian Alphabet",
+    "description": "A phonetic alphabet designed for writing English."
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
+    "title": "Landauer’s principle",
+    "description": "The thermodynamic cost of erasing information."
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Bombardier_beetle",
+    "title": "Bombardier beetle",
+    "description": "A beetle that fires a pulsed, near-boiling chemical spray."
+  },
+  {
+    "url": "https://www.kasurian.com/research-as-leisure/",
+    "title": "The Lost Art of Research as Leisure",
+    "description": "Research as curiosity-driven contemplation rather than productivity."
+  },
+  {
+    "url": "https://www.science.org/doi/10.1126/sciadv.adh5292",
+    "title": "Improving mental health by training the suppression of unwanted thoughts",
+    "description": "Suppression training reduced the distress of feared thoughts."
+  },
+  {
+    "url": "https://evidence.nejm.org/doi/full/10.1056/EVIDoa2400306",
+    "title": "Peanut Oral Immunotherapy in Children with High-Threshold Peanut Allergy",
+    "description": "Peanut-butter immunotherapy for children with higher allergy thresholds."
+  },
+  {
+    "url": "https://johnkerl.org/doc/ortho/ortho.html",
+    "title": "Tips for mathematical handwriting",
+    "description": "Make mathematical symbols distinct, consistent, and legible."
+  },
+  {
+    "url": "https://shademap.app/",
+    "title": "ShadeMap",
+    "description": "Simulate sunlight and shadows anywhere on Earth."
+  },
+  {
+    "url": "https://www.bostonreview.net/articles/how-not-to-tell-the-history-of-science/",
+    "title": "How Not to Tell the History of Science",
+    "description": "Histories challenging science’s familiar Europe-centered origin story."
+  },
+  {
+    "url": "https://blog.asmartbear.com/slc.html",
+    "title": "I Hate MVPs. So Do Your Customers. Make It SLC Instead.",
+    "description": "Build products that are Simple, Lovable, and Complete."
+  },
+  {
+    "url": "https://bryanhaggerty.com/blog/2012/11/proud_enough_to_put_your_name_on_it/",
+    "title": "Proud Enough to Put Your Name on It",
+    "description": "Would you sign your name inside the product?"
+  },
+  {
+    "url": "https://www.folklore.org/Signing_Party.html",
+    "title": "Signing Party",
+    "description": "The Macintosh team engraved their signatures inside the case."
+  },
+  {
+    "url": "https://maggieappleton.com/tools-for-thought",
+    "title": "Tools for Thought as Cultural Practices, not Computational Objects",
+    "description": "Tools for thought as cultural practices, not just software."
+  },
+  {
+    "url": "https://arantius.github.io/web-color-wheel/",
+    "title": "Named Colors Wheel",
+    "description": "Explore named CSS colors by hue and brightness."
+  },
+  {
+    "url": "https://5to9.beehiiv.com/p/builtwith-generates-14-million-year-zero-employees",
+    "title": "How BuiltWith generates $14 million a year while having zero employees",
+    "description": "How a solo, automated data business earns millions."
+  },
+  {
+    "url": "https://blog.jim-nielsen.com/2022/other-peoples-websites/",
+    "title": "The OG Social Network: Other People’s Websites",
+    "description": "Personal websites already form an open social network."
+  },
+  {
+    "url": "https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing",
+    "title": "The Science of Scientific Writing",
+    "description": "Structure scientific prose around readers’ expectations."
+  },
+  {
+    "url": "https://paulgraham.com/talk.html",
+    "title": "Write Like You Talk",
+    "description": "Conversational syntax makes writing clearer and easier to read."
+  },
+  {
+    "url": "https://doi.org/10.1093/brain/60.4.389",
+    "title": "Somatic Motor and Sensory Representation in the Cerebral Cortex of Man as Studied by Electrical Stimulation",
+    "description": "Penfield and Boldrey’s foundational human cortical maps.",
+    "alternates": [
+      {
+        "label": "PDF",
+        "url": "http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.873.4232&rep=rep1&type=pdf"
+      }
+    ]
+  },
+  {
+    "url": "https://samtools.github.io/hts-specs/SAMv1.pdf",
+    "title": "Sequence Alignment/Map Format Specification",
+    "description": "The authoritative specification for SAM, BAM, and BGZF."
   }
 ]

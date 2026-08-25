@@ -105,6 +105,67 @@ blockquote pre {
   overflow: auto;
 }
 
+.collection-page section + section {
+  margin-top: 2.25rem;
+}
+
+.curated-links {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curated-link-description {
+  color: #444;
+  font-size: 0.92rem;
+}
+
+.curated-link-alternate {
+  color: #555;
+  font-size: 0.8rem;
+}
+
+.quote-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.quote-item {
+  margin: 0;
+}
+
+.quote-item blockquote {
+  position: relative;
+  margin: 0;
+}
+
+.quote-item blockquote p,
+.quote-item blockquote pre {
+  padding-right: 4.75rem;
+}
+
+.quote-item blockquote p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.quote-item blockquote .quote-sequence {
+  max-height: 22rem;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.quote-item figcaption {
+  margin-top: 0.4rem;
+  color: #555;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
 /* Google Docs exports wrap images in fixed-width inline spans. */
 span[style*="width"] {
   max-width: 100% !important;
@@ -662,7 +723,8 @@ span[style*="width"] {
   position: relative;
 }
 
-.copy-bibtex-button {
+.copy-bibtex-button,
+.quote-copy-button {
   position: absolute;
   top: 0.45rem;
   right: 0.45rem;
@@ -680,11 +742,14 @@ span[style*="width"] {
 }
 
 .copy-bibtex-button:hover,
-.copy-bibtex-button:focus {
+.copy-bibtex-button:focus,
+.quote-copy-button:hover,
+.quote-copy-button:focus {
   color: red;
 }
 
-.copy-bibtex-button:focus-visible {
+.copy-bibtex-button:focus-visible,
+.quote-copy-button:focus-visible {
   outline: 2px solid #333;
   outline-offset: 2px;
 }
