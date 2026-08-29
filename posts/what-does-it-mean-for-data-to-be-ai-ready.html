@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-6P1ZQ0CC8F"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-6P1ZQ0CC8F");
+    </script>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A short introduction to an experimental workshop submission system for the AIDaR NeurIPS 2026."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <title>What does it mean for data to be AI ready? | Sina Booeshaghi</title>
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../blog.html">Blog</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current">What does it mean for data to be AI ready?</span>
+    </nav>
+    <article class="post-content">
+      <h1>What does it mean for data to be AI ready?</h1>
+      <p class="post-meta">By A. Sina Booeshaghi &middot; August 29, 2026</p>
+
+      <p>
+        That is the central question of
+        <a href="https://aidar-workshop.github.io/2026/" target="_blank" rel="noopener">AIDaR: AI Data Readiness for Scientific Discovery</a>,
+        a workshop I am co-organizing at NeurIPS in Paris this year with
+        <a href="https://www.linkedin.com/in/michal-rosen-zvi-948bb15/" target="_blank" rel="noopener">Michal Rosen-Zvi</a>,
+        <a href="https://www.zoepiran.com/" target="_blank" rel="noopener">Zoe Piran</a>,
+        <a href="https://kenbw.com/" target="_blank" rel="noopener">Kenny Workman</a>,
+        <a href="https://www.linkedin.com/in/edaeni-hamid-phd-98946a87" target="_blank" rel="noopener">Edaeni Hamid</a>,
+        <a href="https://www.linkedin.com/in/vladimirermakov/" target="_blank" rel="noopener">Vladimir Ermakov</a>, and
+        <a href="https://www.linkedin.com/in/arindam-sett-7325708/" target="_blank" rel="noopener">Arindam Sett</a>.
+        We are accepting submissions until September 5, 2026 at 11:59 p.m. AoE. Workshop submissions follow the standard NeurIPS process. Authors
+        <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AIDaR" target="_blank" rel="noopener">submit a manuscript through OpenReview</a>
+        and reviewers respond there.
+      </p>
+
+      <p>
+        Much of the code behind scientific papers is already managed through GitHub. Authors at some conferences use
+        <a href="https://anonymous.4open.science/" target="_blank" rel="noopener">Anonymous GitHub</a>
+        to share a read-only, anonymized copy of their repository. These repositories are useful for blinded peer review, but reviewers cannot take advantage of GitHub tools such as issues or pull requests to give targeted feedback on the work.
+      </p>
+
+      <p>
+        This limitation motivated a new submission system called
+        <a href="https://submityour.work/" target="_blank" rel="noopener">submityour.work</a>.
+        This system tests whether GitHub's review tools lead to more useful and reproducible feedback for workshop submissions. It also tests whether a consistent, machine-readable project is easier for people and agents to use.
+      </p>
+
+      <p>
+        <a href="https://submityour.work/" target="_blank" rel="noopener">submityour.work</a>
+        allows authors to connect their OpenReview submission to a private GitHub repository for review:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Submission:</strong> After submitting to OpenReview, authors submit their project folder using an AI agent, the command-line tool, or a browser. Authors do not need a GitHub account.
+        </li>
+        <li>
+          <strong>Redaction:</strong> The AIDaR submission tool removes Git history, checks a temporary copy for names and common secret patterns, and sends the files to a private GitHub repository. The server does not retain the uploaded copy.
+        </li>
+        <li>
+          <strong>Review:</strong> Reviewers inspect the files and leave feedback through GitHub issues and pull requests. Authors can use a stable submission ID to submit revisions and respond through the same system.
+        </li>
+      </ol>
+
+      <p>
+        <a href="https://submityour.work/" target="_blank" rel="noopener">submityour.work</a>
+        is a prototype we built for this workshop. Participation is entirely opt-in and does not affect your chances of acceptance. We developed it to learn what an AI-data-ready workshop submission might require. If authors use it, we can learn what works, what fails, and which safeguards are missing. We expect to make improvements. If you have questions or feedback, please feel free to email
+        <a href="mailto:aidar.neurips.2026.paris@gmail.com">aidar.neurips.2026.paris@gmail.com</a>.
+      </p>
+
+      <h2>What happens after decisions are made?</h2>
+
+      <p>
+        Once decisions are made, authors who submitted their work through the pilot can ask us for a copy of their repository or request a transfer to their GitHub account. A transferred repository will include reviewer comments or contributions only with the reviewers' consent. We will delete all remaining repositories after the workshop.
+      </p>
+    </article>
+  </body>
+</html>
