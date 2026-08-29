@@ -23,3 +23,5 @@ This limitation motivated a new submission system called [submityour.work](https
 ## What happens after decisions are made?
 
 Once decisions are made, authors who submitted their work through the pilot can ask us for a copy of their repository or request a transfer to their GitHub account. A transferred repository will include reviewer comments or contributions only with the reviewers’ consent. We will delete all remaining repositories after the workshop.
+
+<small>Thank you to members of the AIDaR team for reading the first draft of this essay, and to Michal Rosen-Zvi for additional feedback.</small>
