@@ -17,9 +17,9 @@ WORKDIR /app
 COPY backend/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
-COPY backend /app/backend
-COPY --from=builder /artifacts/site /app/site
-COPY --from=builder /artifacts/site-index.sqlite /app/data/site-index.sqlite
+COPY --chown=10001:10001 backend /app/backend
+COPY --from=builder --chown=10001:10001 /artifacts/site /app/site
+COPY --from=builder --chown=10001:10001 /artifacts/site-index.sqlite /app/data/site-index.sqlite
 
 USER 10001:10001
 EXPOSE 8080
