@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T15:30:40.779Z",
+  "generatedAt": "2026-08-29T18:22:23.430Z",
   "note": "Minimal citation table data generated from db/citations.json and db/google-scholar-citations.json. Each cited_by row intentionally contains only the fields needed to render and later annotate the Works pages.",
   "sources": [
     "OpenAlex",
@@ -7578,48 +7578,6 @@
           "summary": ""
         },
         {
-          "title": "[HTML] A dynamic and multimodal framework to define microglial states",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41593-025-01978-3&casa_token=MW8rH6H-lpUAAAAA:oLXJzDWvMebtMW1PUz7YodrXGBW4phD7NyWGa0Vqw5gqhROE8QyNX_CNNB5EKE6_Rm-mweby7Mg5Ehkw",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Advances and applications in single-cell and spatial genomics",
-          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s11427-024-2770-x&casa_token=N9SkGBJibA0AAAAA:HxyXawzs6caN-l1d2eTQYk3pmTMChGlC_B7k1tqu1At0b__kH2oYFOrwQbpjYoBfggTDbNduJmQ1as7k",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Continuous cell-type diversification in mouse visual cortex development",
-          "link": "https://doi.org/10.1038/s41586-025-09644-1",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Integrated analysis of molecular atlases unveils modules driving developmental cell subtype specification in the human cortex",
-          "link": "https://doi.org/10.1038/s41593-025-01933-2",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-cell and spatial RNA sequencing identify divergent microenvironments and progression signatures in early-versus late-onset prostate cancer",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s43587-025-00842-0&casa_token=I5EvVabxRuEAAAAA:1w0QI46QvKrAR30aAaqWNlbgkpTNjqCusG25WaSMtBeMLuewktZjv9aGJh2piV3mbICr0LMTWGGiWWL4",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-nucleus chromatin accessibility profiling identifies cell types and functional variants contributing to major depression",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41588-025-02249-4&casa_token=qAEMDet_qTUAAAAA:UzXVFD18gfNEIB29j0VP4qcnZa4gN3hoVbwsnadatt3kPMXTpyMWyY3DG2GuT2cej_86SUdt52kkBt8r",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] The cell-type underpinnings of the human functional cortical connectome",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41593-024-01812-2&casa_token=gGe8QgQSTvkAAAAA:BlBaFVktrd5CG2MTdEWEevxvBwwVSlpxseqVH_QcJfXxuXAFt4I7rnwf9daNEDJ44QNS8fVWkGkflCmd",
-          "year": 2025,
-          "summary": ""
-        },
-        {
           "title": "A cross-species spatial transcriptomic atlas of the human and non-human primate basal ganglia",
           "link": "https://doi.org/10.1101/2025.11.22.688128",
           "year": 2025,
@@ -7670,6 +7628,12 @@
         {
           "title": "A Single-Cell Omics Technical Guide for Advancing Neuropsychiatric Research",
           "link": "https://doi.org/10.3390/genes16121394",
+          "year": 2025,
+          "summary": ""
+        },
+        {
+          "title": "Advances and applications in single-cell and spatial genomics",
+          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s11427-024-2770-x&casa_token=N9SkGBJibA0AAAAA:HxyXawzs6caN-l1d2eTQYk3pmTMChGlC_B7k1tqu1At0b__kH2oYFOrwQbpjYoBfggTDbNduJmQ1as7k",
           "year": 2025,
           "summary": ""
         },
@@ -8196,6 +8160,12 @@
           "summary": ""
         },
         {
+          "title": "The cell-type underpinnings of the human functional cortical connectome",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41593-024-01812-2&casa_token=gGe8QgQSTvkAAAAA:BlBaFVktrd5CG2MTdEWEevxvBwwVSlpxseqVH_QcJfXxuXAFt4I7rnwf9daNEDJ44QNS8fVWkGkflCmd",
+          "year": 2025,
+          "summary": ""
+        },
+        {
           "title": "The diversity and plasticity of descending motor pathways rewired after stroke and trauma in rodents",
           "link": "https://doi.org/10.3389/fncir.2025.1566562",
           "year": 2025,
@@ -8253,54 +8223,6 @@
           "title": "What makes the human brain special: from cellular function to clinical translation",
           "link": "https://doi.org/10.1152/jn.00120.2025",
           "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Brain endothelial GSDMD activation mediates inflammatory BBB breakdown",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41586-024-07314-2&casa_token=VBYb6qTgeYAAAAAA:BnRjr--cnl5VZlo_6vAP-OyCWvIX3PBwjP5Kdl_gJwBszGQD1ASqrn5FtAwZ5efOZgZXobWalLmv8Ukg",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] CellCharter reveals spatial cell niches associated with tissue remodeling and cell plasticity",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41588-023-01588-4&casa_token=5HI6GPhrK-IAAAAA:1-EoqY4acdTRHvYsYNKPB2OMHxjr8JtxTbCrYMOq_6arYPyK9o4_LZv7NQofybOFZSkaon6Si19FDhlz",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Deep 3D histology powered by tissue clearing, omics and AI",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-024-02327-1&casa_token=t8Lu6UAPtwkAAAAA:80EGWCH1pi31kpN1IF_1hoQVb4-bNiSbOF98RgUN-65fv-XK_EmmXa6N7f7d0Cuq0B8Ltr7trx0oMsaR",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Evolution of a novel adrenal cell type that promotes parental care",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41586-024-07423-y&casa_token=XNKFltaJVjEAAAAA:Fii4_x7ZPvFGoyZ9mVQRIpVJw8J2kjin-60XqOTtvfe1IiJF0PEduVh-sOIeSYFj8cKUCiEf8EJnDsy0",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Integrated multimodal cell atlas of Alzheimer's disease",
-          "link": "https://doi.org/10.1038/s41593-024-01774-5",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Molecular and cellular mechanisms of selective vulnerability in neurodegenerative diseases",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41583-024-00806-0&casa_token=8hdlNzgYhucAAAAA:uugaiRrwGHCgb7q4HzO9WYtu7WtHvvmmo0746FMc-b7y44aC7j_7JMiW3fioP44LlsqCvJq6rR1Qs-zZ",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Revealing gene function with statistical inference at single-cell resolution",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41576-024-00750-w&casa_token=ltyv67VH54wAAAAA:fJzQ6WrEVZoqjr0KNWX5aI3W9bn6RINhsI58zoWkHcaF8yfA9p8i2TtXGcIKSwAoZ3n_H2lMqe4bznWk",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] SEA-AD is a multimodal cellular atlas and resource for Alzheimer's disease",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s43587-024-00719-8&casa_token=1ewNdbY4kd0AAAAA:KBTaYjWABO2_iZ7DG-Kg4A9I3G7HbqEUBzfkeCd_Uycs9o6dNDam7jCUDO2fVjmJGWO_cJwKyll1P6fT",
-          "year": 2024,
           "summary": ""
         },
         {
@@ -8468,6 +8390,12 @@
         {
           "title": "Cell-type-specific effects of age and sex on human cortical neurons",
           "link": "https://doi.org/10.1016/j.neuron.2024.05.013",
+          "year": 2024,
+          "summary": ""
+        },
+        {
+          "title": "CellCharter reveals spatial cell niches associated with tissue remodeling and cell plasticity",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41588-023-01588-4&casa_token=5HI6GPhrK-IAAAAA:1-EoqY4acdTRHvYsYNKPB2OMHxjr8JtxTbCrYMOq_6arYPyK9o4_LZv7NQofybOFZSkaon6Si19FDhlz",
           "year": 2024,
           "summary": ""
         },
@@ -9228,48 +9156,6 @@
           "summary": ""
         },
         {
-          "title": "[HTML] A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain",
-          "link": "https://doi.org/10.1038/s41586-023-06812-z",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Cell and circuit complexity of the external globus pallidus",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41593-023-01368-7&casa_token=VQrztzkQWuMAAAAA:kFi_OT9Pvsr-FV6z615m2IOPZzAEhHZgFNjjh-O9Ccn8zJPRyMyQgQ4vZ1WjISi-2IMj-AOE8SyBqBy8",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Conserved and divergent gene regulatory programs of the mammalian neocortex",
-          "link": "https://doi.org/10.1038/s41586-023-06819-6",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Developmental mechanisms underlying the evolution of human cortical circuits",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41583-023-00675-z&casa_token=CiRI1d5NtWEAAAAA:YJGnduamwoQBvduH0jcagkal6utbjY0JRQdkm1VKLw1gkfOXo5-cDyahZjVYarLKQSYLRJUn_-7Qm1MK",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Estudios de corte transversal. Un diseño de investigación a considerar en ciencias morfológicas",
-          "link": "https://www.scielo.cl/scielo.php?pid=S0717-95022023000100146&script=sci_arttext&tlng=en",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Multimodal charting of molecular and functional cell states via in situ electro-sequencing",
-          "link": "https://doi.org/10.1016/j.cell.2023.03.023",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] The brain is not mental! coupling neuronal and immune cellular processing in human organisms",
-          "link": "https://doi.org/10.3389/fnint.2023.1057622",
-          "year": 2023,
-          "summary": ""
-        },
-        {
           "title": "A cellular resolution atlas of Broca’s area",
           "link": "https://doi.org/10.1126/sciadv.adg3844",
           "year": 2023,
@@ -9662,6 +9548,12 @@
         {
           "title": "Epigenome erosion in Alzheimer’s disease brain cells and induced neurons",
           "link": "https://doi.org/10.1101/2023.10.15.562394",
+          "year": 2023,
+          "summary": ""
+        },
+        {
+          "title": "Estudios de corte transversal. Un diseño de investigación a considerar en ciencias morfológicas",
+          "link": "https://www.scielo.cl/scielo.php?pid=S0717-95022023000100146&script=sci_arttext&tlng=en",
           "year": 2023,
           "summary": ""
         },
@@ -10329,60 +10221,6 @@
           "title": "全脑显微光学成像",
           "link": "https://www.researching.cn/ArticlePdf/m00001/2023/50/3/0307101.pdf",
           "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A transcriptomic axis predicts state modulation of cortical interneurons",
-          "link": "https://doi.org/10.1038/s41586-022-04915-7",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Computational solutions for spatial transcriptomics",
-          "link": "https://www.sciencedirect.com/science/article/pii/S2001037022003786",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Disconnecting multicellular networks in brain tumours",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41568-022-00475-0&casa_token=ot_jbfyuCDgAAAAA:nxdQNtxVFabVa4_9Hwsy8eIdez5t2sUe8vbXYOecNcARyMen2Ul0JKKBcoWy52Jk9Duxm8BItcREG1ql",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Multiregion neuronal activity: the forest and the trees",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41583-022-00634-0&casa_token=B9pZyFGFPH4AAAAA:XSfTARIDmf7Pe6w3rPJuEvptD2wm6cBRDD-QqDk4DW13pji63b_j6TCyahAMaJHDFUbk7oWuHcsv0E6z",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Networking brainstem and basal ganglia circuits for movement",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41583-022-00581-w&casa_token=_LYvpYisqPEAAAAA:oOK8ZGfbbcGY8RnA6LVRU_8BPsd0utMM5Hjd6DGqFkWujwTe6WE78Vtqh9NXVAjVfvE86npzCWA0HLBe",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Programmable RNA sensing for cell monitoring and manipulation",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41586-022-05280-1&casa_token=gQ4ptQ-XgxQAAAAA:SIxBAzY4Hoi6sJdQMIXFOuJoL8C0r46__nAFn2g3CuOorhjzR9mBZlIGKGrqSTbjKIXsjdiWRc41BpUY",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] The emerging landscape of spatial profiling technologies",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41576-022-00515-3&casa_token=nTUAoZdLK0sAAAAA:9BcsJBF4ub_xbNzTgVsASA4GvY1o2dKdQij-i0j-tHperJA38ilm0sQ1WDHI2SVRBZbg7wnsKKsbYQCe",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Trans-Seq maps a selective mammalian retinotectal synapse instructed by Nephronectin",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41593-022-01068-8&casa_token=jF65MDvPQWoAAAAA:_5DcJlFO8esdTSuxT-koIn464o5_vVX6hH4QpAMg_VurnHO4zNhm98itYlx6Naf8k6jgg2Be93YrCYLo",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Vision-dependent specification of cell types and function in the developing cortex",
-          "link": "https://doi.org/10.1016/j.cell.2021.12.022",
-          "year": 2022,
           "summary": ""
         },
         {
@@ -13412,48 +13250,6 @@
       "title": "Modular, efficient and constant-memory single-cell RNA-seq preprocessing",
       "cited_by": [
         {
-          "title": "[HTML] A copula-infused graph neural network for cell type classification in single-cell RNA sequencing data",
-          "link": "https://doi.org/10.1016/j.csbj.2026.01.010",
-          "year": 2026,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A uniquely leptin sensitive hypothalamic neuron population limits hyperphagia and weight gain in diet-induced obesity",
-          "link": "https://doi.org/10.64898/2026.03.26.714161",
-          "year": 2026,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Charting the computational landscape of single-cell genetic perturbation",
-          "link": "https://doi.org/10.1016/j.jare.2026.06.012",
-          "year": 2026,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Detection of viral sequences at single-cell resolution identifies novel viruses associated with host gene expression changes",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-025-02614-y&casa_token=JaA6ZAV7rscAAAAA:DZ0i5IBJF-UrgtDrUNlcyGEas0F8hxABi5U3MajeYQHPwIIMWdFrqPgDLHazXet2PaTz1a6B2HcDKsc7",
-          "year": 2026,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Research briefing",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-025-02638-4&casa_token=5vy-Cy5xZSAAAAAA:osXZ6TGDzTFpH7taHiDyUjXi0ocy7vX-Zu6ilVwWypa7CJoaEXxLW1jb4fMdVypnIbwnW8kWN7mSbJlO",
-          "year": 2026,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Targeted single-cell RNA and perturbation sequencing with TAP-seq",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41596-026-01367-5&casa_token=ZYffOhT_6w8AAAAA:bU49ukjtpMXhjYby_jB222HNxt-q7uMog1oKa18YZzG_ugxWkxEKGQWAG0DENWQcF9pciXZs4_y-zuGT",
-          "year": 2026,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Uniform pre-processing of bacterial single-cell RNA-seq",
-          "link": "https://doi.org/10.64898/2025.12.04.692398",
-          "year": 2026,
-          "summary": ""
-        },
-        {
           "title": "A copula-infused graph neural network for cell type classification in single-cell RNA sequencing data",
           "link": "https://doi.org/10.1016/j.csbj.2026.01.010",
           "year": 2026,
@@ -13546,6 +13342,12 @@
         {
           "title": "Decoding Vascular Cell Diversity: Single-Cell Approaches to Mechanisms of Vascular Disease",
           "link": "https://doi.org/10.1161/circresaha.125.326001",
+          "year": 2026,
+          "summary": ""
+        },
+        {
+          "title": "Detection of viral sequences at single-cell resolution identifies novel viruses associated with host gene expression changes",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-025-02614-y&casa_token=JaA6ZAV7rscAAAAA:DZ0i5IBJF-UrgtDrUNlcyGEas0F8hxABi5U3MajeYQHPwIIMWdFrqPgDLHazXet2PaTz1a6B2HcDKsc7",
           "year": 2026,
           "summary": ""
         },
@@ -13760,6 +13562,12 @@
           "summary": ""
         },
         {
+          "title": "Uniform pre-processing of bacterial single-cell RNA-seq",
+          "link": "https://doi.org/10.64898/2025.12.04.692398",
+          "year": 2026,
+          "summary": ""
+        },
+        {
           "title": "Upregulation of Genetic Markers of Poor Prognosis following Chemotherapy in Acute Myeloid Leukemia Cells",
           "link": "https://doi.org/10.64898/2026.02.12.705420",
           "year": 2026,
@@ -13772,182 +13580,8 @@
           "summary": "Semantic Scholar provides citation context; prominent terms include algorithms, alignment, despite, development, disparate, fields, history, strategies."
         },
         {
-          "title": "[B] A biophysical approach to normalization and trajectory inference in single-cell RNA sequencing data analysis",
+          "title": "A biophysical approach to normalization and trajectory inference in single-cell RNA sequencing data analysis",
           "link": "https://search.proquest.com/openview/c883f8dc3d4411975c95c8d9e80e98cc/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[B] Dissecting mechanisms of immune self-tolerance via bioinformatic analysis of cellular and molecular states",
-          "link": "https://search.proquest.com/openview/52d21567efbb655fa5e02ceab874593a/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[B] Understanding Cell Type Conservation and Innovation Using Flatworm Models",
-          "link": "https://search.proquest.com/openview/d1cdc8f6cce82d1fc460f63ac03f4c39/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A fibroblast-centric network drives cold fibrosis in the tumor microenvironment of lung squamous cell carcinoma",
-          "link": "https://doi.org/10.1101/2025.08.25.668405",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A massively parallel CRISPR-Based screening platform for modifiers of neuronal activity",
-          "link": "https://doi.org/10.1101/2024.02.28.582546",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A role for fibroblast and mural cell subsets in a nerve ligation model of neuropathic pain?",
-          "link": "https://doi.org/10.1016/j.bbi.2025.05.012",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A systematic review of single-cell RNA sequencing applications and innovations",
-          "link": "https://doi.org/10.1016/j.compbiolchem.2025.108362",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Characterization of subcutaneous and visceral de-differentiated fat cells",
-          "link": "https://doi.org/10.1016/j.molmet.2025.102105",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Cross-species analyses of thymic mimetic cells reveal evolutionarily ancient origins and both conserved and species-specific elements",
-          "link": "https://doi.org/10.1016/j.immuni.2024.11.025",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Development and characterization of a scalable calcium imaging assay using human iPSC-derived neurons",
-          "link": "https://doi.org/10.3389/fncel.2025.1701907",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Diagnosing recipient-vs. donor-derived posttransplant myelodysplastic neoplasm via targeted single-cell mutational profiling",
-          "link": "https://doi.org/10.1016/j.medj.2024.11.001",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Efficient profiling of total RNA in single cells with STORM-seq",
-          "link": "https://doi.org/10.1101/2022.03.14.484332",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] HIV infection in microglia leads to senescence, triggering activation of neurotoxicity pathways",
-          "link": "https://doi.org/10.1101/2025.05.08.651477",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Integrated single-cell analysis reveals spatially and temporally dynamic heterogeneity in fibroblast states during wound healing",
-          "link": "https://doi.org/10.1016/j.jid.2024.06.1281",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41596-024-01057-0&casa_token=vOohdDO7rAwAAAAA:MaqQvHBSSH2PGPNT2O1v0R6Z3V5VB9s10jerCMDP9gADorfa_a8j2DTu2fi7M2kIWZPWXzCz59QLk5Ca",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Marsupial single-cell transcriptomics identifies temporal diversity in mammalian developmental programs",
-          "link": "https://doi.org/10.1016/j.devcel.2025.06.037",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] MicroRNA control of stem cell reconstitution and growth in root regeneration",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41477-025-01922-0&casa_token=TY6KRUzKU1sAAAAA:dpqhgZgbW8TD7lTSWj5qFcnHhHeapWJF87QI7e4X0ZUUKcG8YMzX0P4VvuPkd35btNSGzZ_eHKEqPBzZ",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Monod: model-based discovery and integration through fitting stochastic transcriptional dynamics to single-cell sequencing data",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-025-02832-x&casa_token=BNOO_RLUMSAAAAAA:YqcKiaOrOHUimFnx_texRgOCQ3e66DrzbbIZiBb4gUvH1lAed-g7uco3i-jkP9qrzQlyb1SRFzoxLoYR",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Pre-processing of Single-Cell RNA Data",
-          "link": "https://galaxyproject.github.io/training-material/topics/transcriptomics/tutorials/scrna-preprocessing/tutorial.html",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Probing Cellular Landscapes in Plants via Single-Cell Transcriptomics",
-          "link": "https://doi.org/10.1016/j.plantsci.2025.112964",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Pseudoassembly of k-mers",
-          "link": "https://doi.org/10.1101/2025.05.11.653354",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-cell omics: experimental workflow, data analyses and applications",
-          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s11427-023-2561-0&casa_token=p_68jHIZvSwAAAAA:7iV-FOkSZ0Im7z2vAzoBHV_RMAfhDL4fOkPCMzCJ6ikwzjKnjlOH3x2qXwHyWo6ewrJ_r1tIzU7v-nGK",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-cell transcriptomic landscape of sorghum leaf reveals cell-specific mineral nutrient regulation",
-          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s40502-025-00912-w&casa_token=y7YGVI8GEU8AAAAA:mmvawad6kZ9XFrPC4_5nTNu0YoxV5Z_evxIAc_3CGzcigfd-AwG7BldT2HoPrU_VAbvD1_AiziY-uk7l",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-cell transcriptomics reveal how root tissues adapt to soil stress",
-          "link": "https://doi.org/10.1038/s41586-025-08941-z",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Synthetic Oleanane Triterpenoids Reduce Tumor Growth and Promote an Anti-Tumor Immune Response Independent of Cancer KEAP1 Mutational Status",
-          "link": "https://doi.org/10.3390/antiox14121406",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] The Immunophenotype and Proviral Landscape of HIV-infected CD4 T Cells During Antiretroviral Therapy",
-          "link": "https://doi.org/10.1101/2025.06.05.657210",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Transcriptional profiles of mouse oligodendrocyte precursor cells across the lifespan",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s43587-025-00840-2&casa_token=Ucu4-Gau6tgAAAAA:YzAm0YORNjPgfkcR0ACdKDkuT_iFOW4OoG_LF25jGII_VX8iG7iNu8SoFvRYFK-DV-2F39mEdYoYc5Kw",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Tumoroid model recreates clinically relevant phenotypes of high grade serous ovarian cancer (HGSC) cells, carcinoma associated fibroblasts, and …",
-          "link": "https://doi.org/10.21203/rs.3.rs-6614892/v1",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Computational analyses of HTseq data from developing B cells",
-          "link": "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00084708/Diss_Ttoouli.pdf",
-          "year": 2025,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Statistical Methods for Complex Biological and Clinical Data",
-          "link": "https://tesidottorato.depositolegale.it/bitstream/20.500.14242/210983/1/mainPDFA_definitivo.pdf",
           "year": 2025,
           "summary": ""
         },
@@ -13960,6 +13594,12 @@
         {
           "title": "A fibroblast-centric network drives cold fibrosis in the tumor microenvironment of lung squamous cell carcinoma",
           "link": "https://doi.org/10.1101/2025.08.25.668405",
+          "year": 2025,
+          "summary": ""
+        },
+        {
+          "title": "A massively parallel CRISPR-Based screening platform for modifiers of neuronal activity",
+          "link": "https://doi.org/10.1101/2024.02.28.582546",
           "year": 2025,
           "summary": ""
         },
@@ -14126,6 +13766,12 @@
           "summary": ""
         },
         {
+          "title": "Computational analyses of HTseq data from developing B cells",
+          "link": "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00084708/Diss_Ttoouli.pdf",
+          "year": 2025,
+          "summary": ""
+        },
+        {
           "title": "Computational strategies for single-cell genomic profiling in human immuno-oncology",
           "link": "https://doi.org/10.21248/gups.93938",
           "year": 2025,
@@ -14142,6 +13788,12 @@
           "link": "https://doi.org/10.1186/s12859-025-06311-0",
           "year": 2025,
           "summary": "Semantic Scholar provides citation context; prominent terms include 1022019, anesthetic, approved, asapseq, assign, biological, bustools, cellranger."
+        },
+        {
+          "title": "Cross-species analyses of thymic mimetic cells reveal evolutionarily ancient origins and both conserved and species-specific elements",
+          "link": "https://doi.org/10.1016/j.immuni.2024.11.025",
+          "year": 2025,
+          "summary": ""
         },
         {
           "title": "Decoding human cardiovascular development and disease through single-cell transcriptomic and epigenomic profiling",
@@ -14168,6 +13820,12 @@
           "summary": ""
         },
         {
+          "title": "Diagnosing recipient-vs. donor-derived posttransplant myelodysplastic neoplasm via targeted single-cell mutational profiling",
+          "link": "https://doi.org/10.1016/j.medj.2024.11.001",
+          "year": 2025,
+          "summary": ""
+        },
+        {
           "title": "Direct lineage conversion of postnatal mouse cortical astrocytes to oligodendrocyte lineage cells",
           "link": "https://doi.org/10.7554/elife.98632.2",
           "year": 2025,
@@ -14186,6 +13844,12 @@
           "summary": ""
         },
         {
+          "title": "Dissecting mechanisms of immune self-tolerance via bioinformatic analysis of cellular and molecular states",
+          "link": "https://search.proquest.com/openview/52d21567efbb655fa5e02ceab874593a/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2025,
+          "summary": ""
+        },
+        {
           "title": "Dysregulation of transcription networks regulating oligodendrogenesis in age-related decline in CNS remyelination",
           "link": "https://doi.org/10.1101/2025.11.14.688494",
           "year": 2025,
@@ -14194,6 +13858,12 @@
         {
           "title": "Efficient and accurate detection of viral sequences at single-cell resolution reveals putative novel viruses perturbing host gene expression",
           "link": "https://doi.org/10.1101/2023.12.11.571168",
+          "year": 2025,
+          "summary": ""
+        },
+        {
+          "title": "Efficient profiling of total RNA in single cells with STORM-seq",
+          "link": "https://doi.org/10.1101/2022.03.14.484332",
           "year": 2025,
           "summary": ""
         },
@@ -14252,6 +13922,12 @@
           "summary": ""
         },
         {
+          "title": "Integrated single-cell analysis reveals spatially and temporally dynamic heterogeneity in fibroblast states during wound healing",
+          "link": "https://doi.org/10.1016/j.jid.2024.06.1281",
+          "year": 2025,
+          "summary": ""
+        },
+        {
           "title": "Interspecific divergence of gene expression biophysics driven by both evolutionary systems drift and strong selective constraints on bursting rate",
           "link": "https://doi.org/10.1101/2025.11.24.690267",
           "year": 2025,
@@ -14266,6 +13942,12 @@
         {
           "title": "Investigating biological nitrogen fixation via single-cell transcriptomics",
           "link": "https://academic.oup.com/jxb/article-abstract/76/4/931/7905114",
+          "year": 2025,
+          "summary": ""
+        },
+        {
+          "title": "kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41596-024-01057-0&casa_token=vOohdDO7rAwAAAAA:MaqQvHBSSH2PGPNT2O1v0R6Z3V5VB9s10jerCMDP9gADorfa_a8j2DTu2fi7M2kIWZPWXzCz59QLk5Ca",
           "year": 2025,
           "summary": ""
         },
@@ -14344,6 +14026,12 @@
         {
           "title": "Paradigms, innovations, and biological applications of RNA velocity: a comprehensive review",
           "link": "https://doi.org/10.1093/bib/bbaf339",
+          "year": 2025,
+          "summary": ""
+        },
+        {
+          "title": "Pre-processing of Single-Cell RNA Data",
+          "link": "https://galaxyproject.github.io/training-material/topics/transcriptomics/tutorials/scrna-preprocessing/tutorial.html",
           "year": 2025,
           "summary": ""
         },
@@ -14462,6 +14150,12 @@
           "summary": ""
         },
         {
+          "title": "Single-cell omics: experimental workflow, data analyses and applications",
+          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s11427-023-2561-0&casa_token=p_68jHIZvSwAAAAA:7iV-FOkSZ0Im7z2vAzoBHV_RMAfhDL4fOkPCMzCJ6ikwzjKnjlOH3x2qXwHyWo6ewrJ_r1tIzU7v-nGK",
+          "year": 2025,
+          "summary": ""
+        },
+        {
           "title": "Single-cell RNA sequencing clarifies dermal fibroblast subset representation in vitro and reveals variable persistence of keloid disease-associated features",
           "link": "https://doi.org/10.1101/2025.08.11.668109",
           "year": 2025,
@@ -14505,7 +14199,7 @@
         },
         {
           "title": "Statistical Methods for Complex Biological and Clinical Data",
-          "link": "https://tesidottorato.depositolegale.it/bitstream/20.500.14242/210983/7/mainPDFA_definitivo.pdf",
+          "link": "https://tesidottorato.depositolegale.it/bitstream/20.500.14242/210983/1/mainPDFA_definitivo.pdf",
           "year": 2025,
           "summary": ""
         },
@@ -14570,141 +14264,21 @@
           "summary": ""
         },
         {
-          "title": "Uniform pre-processing of bacterial single-cell RNA-seq",
-          "link": "https://doi.org/10.64898/2025.12.04.692398",
+          "title": "Tumoroid model recreates clinically relevant phenotypes of high grade serous ovarian cancer (HGSC) cells, carcinoma associated fibroblasts, and …",
+          "link": "https://doi.org/10.21203/rs.3.rs-6614892/v1",
           "year": 2025,
           "summary": ""
         },
         {
-          "title": "[B] Methods for Efficient Processing and Comprehensive Analysis of Single Cell Sequencing Data",
-          "link": "https://search.proquest.com/openview/676cb7aacb4817d24e028a3ebe1907b2/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2024,
+          "title": "Understanding Cell Type Conservation and Innovation Using Flatworm Models",
+          "link": "https://search.proquest.com/openview/d1cdc8f6cce82d1fc460f63ac03f4c39/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2025,
           "summary": ""
         },
         {
-          "title": "[B] Perturbing the Genome: From Bench to Biophysics",
-          "link": "https://search.proquest.com/openview/45dda9362404cf23baffee00cb95e068/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Adult human, but not rodent, spermatogonial stem cells retain states with a foetal-like signature",
-          "link": "https://doi.org/10.3390/cells13090742",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Biophysical modeling with variational autoencoders for bimodal, single-cell RNA sequencing data",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-024-02365-9&casa_token=K1G9eLYO_ngAAAAA:-ETFYD75yaFPTW9HAj4drzLf-7l2KeYwWt0NSj65wrhCNQrDS2nCAKdSPfe-qAcdqhWOMHgkAqUrcaIP",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Biophysically interpretable inference of cell types from multimodal sequencing data",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s43588-024-00689-2&casa_token=pnrlObsEgrsAAAAA:cMKoIQvXui3BzowdEVdMCsqvwJtii8-A1Cr9Y_jTfYqHWtQBmv7YtHCf_Xupuzg7uY7p_tGiaKEhJ148",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Cells transit through a quiescent-like state to convert to neurons at high rates",
-          "link": "https://doi.org/10.1101/2024.11.22.624928",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Early-life prefrontal cortex inhibition and early-life stress lead to long-lasting behavioral, transcriptional, and physiological impairments",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41380-024-02499-4&casa_token=zKtwk6flqLEAAAAA:PYVbseokZb6NDzHpE9Fs9BYazx2awegmm0x5D-PeH9BaEr80GYZHt3-MjR9IPTXlEDzMjHtrVery4Y1D",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Epithelial zonation along the mouse and human small intestine defines five discrete metabolic domains",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41556-023-01337-z&casa_token=PJ416k3orUgAAAAA:1oCkw8smthBTmNSFl8n__8eDKC0bJXCZw74U8gLwmJq__PSnmkg5vSn-ef_UOc_6SVg-_DbFkppTdEYI",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Genome organization around nuclear speckles drives mRNA splicing efficiency",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41586-024-07429-6&casa_token=bVJ2spP_SRwAAAAA:rJmM0RnQjEtfBpS4_uKa33ol6rg8kTsNf8rvcihJhUGHt4EXRTC_iarH4fP7esdmUhb_1AMLcwxLXr0Z",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] In silico single-cell metabolism analysis unravels a new transition stage of CD8 T cells 4 days post-infection",
-          "link": "https://doi.org/10.1101/2023.09.22.558248",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Independent effects of testosterone, estradiol, and sex chromosomes on gene expression in immune cells of trans-and cisgender individuals",
-          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482753/",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Mapping genotypes to chromatin accessibility profiles in single cells",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41586-024-07388-y&casa_token=GqgpUP1ctCgAAAAA:Qa3CgqpoJX4I_9uYa3FAUYsa_xUFU6rzM6f4WKUJCOFeQk_29pRf8ijGd-bTLKWnW1Px6gPNOjX3D9rF",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-cell and spatial transcriptomics: Bridging current technologies with long-read sequencing",
-          "link": "https://doi.org/10.1016/j.mam.2024.101255",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Spatiotemporal lineage tracing reveals the dynamic spatial architecture of tumor growth and metastasis",
-          "link": "https://doi.org/10.1101/2024.10.21.619529",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Therapeutic targeting of cellular senescence in diabetic macular edema: preclinical and phase 1 trial results",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41591-024-02802-4&casa_token=wQ00NQW7YMQAAAAA:zqnMA51ZBE3l8himgjzyeNq-2YJzr4SLAjRHHLniXXtOweNYaHEY_7iuA6kqvwNtnWbtpSwp16C9sxkf",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Transcriptional profiles of murine oligodendrocyte precursor cells across the lifespan",
-          "link": "https://doi.org/10.1101/2024.10.27.620502",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] A machine-readable specification for genomics assays",
-          "link": "https://doi.org/10.1093/bioinformatics/btae168",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Accurate quantification of single-cell and single-nucleus RNA-seq transcripts using distinguishing flanking k-mers",
-          "link": "https://doi.org/10.1101/2022.12.02.518832",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Development of a comprehensive single cell RNA sequencing pipeline: pre-processing, quality control and identification of outliers",
-          "link": "https://scholar.sun.ac.za/server/api/core/bitstreams/1c0018a8-3d1f-4d93-87b9-a87f6df8a4a1/content",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] EPIGENETIC CONTROL OF NEURAL CREST DEVELOPMENT AND NEURAL CREST DERIVED",
-          "link": "https://escholarship.org/content/qt40f4d016/qt40f4d016.pdf?v=lg",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Preprocessing-based Dendritic Neuron for Prediction Tasks",
-          "link": "https://toyama.repo.nii.ac.jp/record/2000589/files/13201_riko_kou_232.pdf",
-          "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] TUM SCHOOL OF LIFE SCIENCES",
-          "link": "https://mediatum.ub.tum.de/doc/1738262/g1w2sm1sqx6p0vegbjkv7a8rp.thesis.pdf",
-          "year": 2024,
+          "title": "Uniform pre-processing of bacterial single-cell RNA-seq",
+          "link": "https://doi.org/10.64898/2025.12.04.692398",
+          "year": 2025,
           "summary": ""
         },
         {
@@ -14772,6 +14346,12 @@
           "link": "https://doi.org/10.1093/nar/gkae1137",
           "year": 2024,
           "summary": "Semantic Scholar provides citation context; prominent terms include ambiguity, distinction, account, accounted, allow, based, carefully, different."
+        },
+        {
+          "title": "Accurate quantification of single-cell and single-nucleus RNA-seq transcripts using distinguishing flanking k-mers",
+          "link": "https://doi.org/10.1101/2022.12.02.518832",
+          "year": 2024,
+          "summary": ""
         },
         {
           "title": "Accurate RNA velocity estimation based on multibatch network reveals complex lineage in batch scRNA-seq data",
@@ -14894,6 +14474,12 @@
           "summary": ""
         },
         {
+          "title": "Development of a comprehensive single cell RNA sequencing pipeline: pre-processing, quality control and identification of outliers",
+          "link": "https://scholar.sun.ac.za/server/api/core/bitstreams/1c0018a8-3d1f-4d93-87b9-a87f6df8a4a1/content",
+          "year": 2024,
+          "summary": ""
+        },
+        {
           "title": "Development of a multi-species scRNA-seq atlas of metabolic dysfunction–associated steatotic liver disease (MASLD)",
           "link": "https://repository.bilkent.edu.tr/items/55784a24-0116-4b18-ac21-2c6971b2d275",
           "year": 2024,
@@ -14950,6 +14536,12 @@
         {
           "title": "eLife Assessment: Direct lineage conversion of postnatal mouse cortical astrocytes to oligodendrocyte lineage cells",
           "link": "https://doi.org/10.7554/elife.98632.1.sa2",
+          "year": 2024,
+          "summary": ""
+        },
+        {
+          "title": "EPIGENETIC CONTROL OF NEURAL CREST DEVELOPMENT AND NEURAL CREST DERIVED",
+          "link": "https://escholarship.org/content/qt40f4d016/qt40f4d016.pdf?v=lg",
           "year": 2024,
           "summary": ""
         },
@@ -15074,6 +14666,12 @@
           "summary": ""
         },
         {
+          "title": "Independent effects of testosterone, estradiol, and sex chromosomes on gene expression in immune cells of trans-and cisgender individuals",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11482753/",
+          "year": 2024,
+          "summary": ""
+        },
+        {
           "title": "Integrated Single-Cell Analysis Reveals Spatially and Temporally Dynamic Heterogeneity in Fibroblast States during Wound Healing",
           "link": "https://doi.org/10.1016/j.jid.2024.06.1281",
           "year": 2024,
@@ -15153,7 +14751,7 @@
         },
         {
           "title": "Methods for Efficient Processing and Comprehensive Analysis of Single Cell Sequencing Data",
-          "link": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/d2196d64-0385-460f-9b96-59a521c7f449/content",
+          "link": "https://search.proquest.com/openview/676cb7aacb4817d24e028a3ebe1907b2/1?pq-origsite=gscholar&cbl=18750&diss=y",
           "year": 2024,
           "summary": ""
         },
@@ -15226,6 +14824,18 @@
         {
           "title": "Optimization of Cancer Immunotherapies",
           "link": "https://search.proquest.com/openview/296aea7ac711893242357de28fb5bbb3/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2024,
+          "summary": ""
+        },
+        {
+          "title": "Perturbing the Genome: From Bench to Biophysics",
+          "link": "https://search.proquest.com/openview/45dda9362404cf23baffee00cb95e068/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2024,
+          "summary": ""
+        },
+        {
+          "title": "Preprocessing-based Dendritic Neuron for Prediction Tasks",
+          "link": "https://toyama.repo.nii.ac.jp/record/2000589/files/13201_riko_kou_232.pdf",
           "year": 2024,
           "summary": ""
         },
@@ -15350,6 +14960,12 @@
           "summary": ""
         },
         {
+          "title": "Spatiotemporal lineage tracing reveals the dynamic spatial architecture of tumor growth and metastasis",
+          "link": "https://doi.org/10.1101/2024.10.21.619529",
+          "year": 2024,
+          "summary": ""
+        },
+        {
           "title": "Spatiotemporal lineage tracing reveals the dynamic spatial architecture of tumour growth and metastasis",
           "link": "https://doi.org/10.1101/2024.10.21.619529",
           "year": 2024,
@@ -15440,6 +15056,12 @@
           "summary": ""
         },
         {
+          "title": "TUM SCHOOL OF LIFE SCIENCES",
+          "link": "https://mediatum.ub.tum.de/doc/1738262/g1w2sm1sqx6p0vegbjkv7a8rp.thesis.pdf",
+          "year": 2024,
+          "summary": ""
+        },
+        {
           "title": "Uncovering functional lncRNAs by scRNA-seq with ELATUS",
           "link": "https://doi.org/10.1038/s41467-024-54005-7",
           "year": 2024,
@@ -15467,132 +15089,6 @@
           "title": "基于 DP-FS-BP 预测框架和 SHAP 算法的 数据资产价值评估指标贡献率.",
           "link": "https://search.ebscohost.com/login.aspx?direct=true&profile=ehost&scope=site&authtype=crawler&jrnl=16711815&AN=181741294&h=Bz746cSS8u4hTNA3qi9OOii%2FM%2BJB1xx%2Fil7F3bl7T2ge96besFDncXfWvEpnaeZuLYdaZ58%2BcuX%2BKhR5He9UHQ%3D%3D&crl=c",
           "year": 2024,
-          "summary": ""
-        },
-        {
-          "title": "[B] Graph modeling for genomics and epidemiology",
-          "link": "https://search.proquest.com/openview/0abd5bf9682f337f76f51068e8da23f2/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[B] Integrative omics data analysis to discover novel signatures in complex diseases",
-          "link": "https://search.proquest.com/openview/97e4b88d34ff16141acef094b0b491ff/1?pq-origsite=gscholar&cbl=2026366&diss=y",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[B] On the Role of Three-Dimensional Genome Organization in Gene Regulation and mRNA Splicing",
-          "link": "https://search.proquest.com/openview/6a8bfc4b1612208734a1404beb2ee6d9/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[B] Stochastic foundations for single-cell RNA sequencing",
-          "link": "https://search.proquest.com/openview/9b01393b59220a61ee018759229543ba/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[B] Studies of mRNA expression and degradation",
-          "link": "https://search.proquest.com/openview/2921dc1e86cbcf7d641af71d34cc4201/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A comprehensive mouse kidney atlas enables rare cell population characterization and robust marker discovery",
-          "link": "https://doi.org/10.1016/j.isci.2023.106877",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Assessing Markovian and delay models for single-nucleus RNA sequencing",
-          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s11538-023-01213-9&casa_token=UJ__nR9OvcUAAAAA:5O7FJMcmm0SlQJZeIil9uq-pnL2IljKlVlmnRK4Fnk89ib_djU_bE9JJQdJx6edjK4SZNgLAkt3OMCNH",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Current status and prospects of the single-cell sequencing technologies for revealing the pathogenesis of pregnancy-associated disorders",
-          "link": "https://doi.org/10.3390/genes14030756",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Induction of bronchus-associated lymphoid tissue is an early life adaptation for promoting human B cell immunity",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41590-023-01557-3&casa_token=OoUX3eaWyJcAAAAA:JQoh-P3n4hk4aYMYRwW_BDHatzsI-ECDZxWSXDe-0JWC7SgXanLjFQFp9dyNmDNdeER_UVgsV9xf9d5n",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Local causal pathway discovery for single-cell RNA sequencing count data: a benchmark study",
-          "link": "https://www.oaepublish.com/articles/jtgg.2022.22",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] PLAE web app enables powerful searching and multiple visualizations across one million unified single-cell ocular transcriptomes",
-          "link": "https://iovs.arvojournals.org/article.aspx?articleid=2792870",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] scAAGA: Single cell data analysis framework using asymmetric autoencoder with gene attention",
-          "link": "https://doi.org/10.1016/j.compbiomed.2023.107414",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Specialized functions and sexual dimorphism explain the functional diversity of the myeloid populations during glioma progression",
-          "link": "https://doi.org/10.1016/j.celrep.2022.111971",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Targeting PGLYRP1 promotes antitumor immunity while inhibiting autoimmune neuroinflammation",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41590-023-01645-4&casa_token=jWUVf0z7SGEAAAAA:IcrVAxyIcodZu5KB5q9KHN9mXb4s8jj5DXVEBNBu9ui_67ceCBjPDbAj1zoXcRD8z8YZJAziVKGV_9s5",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Tissue adaptation and clonal segregation of human memory T cells in barrier sites",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41590-022-01395-9&casa_token=Cue8wirvrXgAAAAA:s2LfRU78jn1k2rt7XapJHi-XvDmPdN63hKCMuSchXk-UjEM5L5iNGyUD9B3ZMooEiIuqEP3uo2vO4sDK",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Vector-borne Trypanosoma brucei parasites develop in artificial human skin and persist as skin tissue forms",
-          "link": "https://doi.org/10.1038/s41467-023-43437-2",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] A Practical Introduction to Single-Cell RNA-seq in Immuno-Oncology",
-          "link": "https://videleaf.com/wp-content/uploads/2023/11/A-Practical-Introduction-to-Single-Cell-RNA-seq-in-Immuno-Oncology.pdf",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Automatic quality control of single-cell and single-nucleus RNA-seq using valiDrops",
-          "link": "https://doi.org/10.1093/nargab/lqad101",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Distinguishing biophysical stochasticity from technical noise in single-cell RNA sequencing using Monod",
-          "link": "https://doi.org/10.1101/2022.06.11.495771",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Efficient and accurate detection of viral sequences at single-cell resolution reveals novel viruses perturbing host gene expression",
-          "link": "https://storage.prod.researchhub.com/uploads/papers/2023/12/12/2023.12.11.571168.full.pdf",
-          "year": 2023,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Large scale transcriptomics analyses for gene function annotation and regulation",
-          "link": "https://dr.ntu.edu.sg/bitstreams/3ac36378-2a27-4351-bf5b-f72832175893/download",
-          "year": 2023,
           "summary": ""
         },
         {
@@ -15624,6 +15120,12 @@
           "link": "https://doi.org/10.1007/s10666-023-09918-w",
           "year": 2023,
           "summary": "Semantic Scholar provides citation context; prominent terms include ability, appropriate, data-driven, demonstrated, enhance, experiences, fitting, methods."
+        },
+        {
+          "title": "A Practical Introduction to Single-Cell RNA-seq in Immuno-Oncology",
+          "link": "https://videleaf.com/wp-content/uploads/2023/11/A-Practical-Introduction-to-Single-Cell-RNA-seq-in-Immuno-Oncology.pdf",
+          "year": 2023,
+          "summary": ""
         },
         {
           "title": "A single-cell atlas of the miracidium larva of the human blood fluke Schistosoma mansoni : cell types, developmental pathways and tissue architecture",
@@ -15854,6 +15356,12 @@
           "summary": ""
         },
         {
+          "title": "Distinguishing biophysical stochasticity from technical noise in single-cell RNA sequencing using Monod",
+          "link": "https://doi.org/10.1101/2022.06.11.495771",
+          "year": 2023,
+          "summary": ""
+        },
+        {
           "title": "Dynamically regulated transcription factors are encoded by highly unstable mRNAs in the Drosophila larval brain",
           "link": "https://doi.org/10.1261/rna.079552.122",
           "year": 2023,
@@ -15872,8 +15380,8 @@
           "summary": ""
         },
         {
-          "title": "Efficient and accurate detection of viral sequences at single-cell resolution reveals novel viruses perturbing host gene expression.",
-          "link": "https://europepmc.org/article/pmc/pmc10760059",
+          "title": "Efficient and accurate detection of viral sequences at single-cell resolution reveals novel viruses perturbing host gene expression",
+          "link": "https://storage.prod.researchhub.com/uploads/papers/2023/12/12/2023.12.11.571168.full.pdf",
           "year": 2023,
           "summary": ""
         },
@@ -16000,6 +15508,12 @@
         {
           "title": "Induction of bronchus-associated lymphoid tissue is an early life adaptation for promoting human B cell immunity",
           "link": "https://doi.org/10.1038/s41590-023-01557-3",
+          "year": 2023,
+          "summary": ""
+        },
+        {
+          "title": "Integrative omics data analysis to discover novel signatures in complex diseases",
+          "link": "https://search.proquest.com/openview/97e4b88d34ff16141acef094b0b491ff/1?pq-origsite=gscholar&cbl=2026366&diss=y",
           "year": 2023,
           "summary": ""
         },
@@ -16146,6 +15660,12 @@
           "link": "https://doi.org/10.1101/2023.06.28.546862",
           "year": 2023,
           "summary": "Semantic Scholar provides citation context; prominent terms include generic, bustool, drop-seq, dropest, identifiers, indrop, kallisto, melsted."
+        },
+        {
+          "title": "On the Role of Three-Dimensional Genome Organization in Gene Regulation and mRNA Splicing",
+          "link": "https://search.proquest.com/openview/6a8bfc4b1612208734a1404beb2ee6d9/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2023,
+          "summary": ""
         },
         {
           "title": "ONECUT2 regulates RANKL-dependent enterocyte and microfold cell differentiation in the small intestine; a multi-omics study",
@@ -16310,8 +15830,20 @@
           "summary": ""
         },
         {
+          "title": "Stochastic foundations for single-cell RNA sequencing",
+          "link": "https://search.proquest.com/openview/9b01393b59220a61ee018759229543ba/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2023,
+          "summary": ""
+        },
+        {
           "title": "Structured data abstractions and interpretable latent representations for single-cell multimodal genomics",
           "link": "https://archiv.ub.uni-heidelberg.de/volltextserver/33298/",
+          "year": 2023,
+          "summary": ""
+        },
+        {
+          "title": "Studies of mRNA expression and degradation",
+          "link": "https://search.proquest.com/openview/2921dc1e86cbcf7d641af71d34cc4201/1?pq-origsite=gscholar&cbl=18750&diss=y",
           "year": 2023,
           "summary": ""
         },
@@ -16406,114 +15938,6 @@
           "summary": "Semantic Scholar provides citation context; prominent terms include kallisto, libraries, rna-seq."
         },
         {
-          "title": "[B] Cell States and Transcriptional Programs of the Healthy Human Hearta",
-          "link": "https://search.proquest.com/openview/927f40cb5e4fd3f6d5724bb918780644/1?pq-origsite=gscholar&cbl=2026366&diss=y",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[B] Foundations and Applications of Single-Cell RNA Sequencing",
-          "link": "https://search.proquest.com/openview/840d1691efc2b66751086b781c9cb376/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] A genome-scale screen for synthetic drivers of T cell proliferation",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41586-022-04494-7&casa_token=sOZfPtvqrWcAAAAA:8l0rWAnQtbiXCG23itMN2vYLlAq4rXMoNYGnRK_LJw5mZVNi7B81QIsF-KH-BRgTUhprlOt-AbF5dT_5",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Alevin-fry unlocks rapid, accurate and memory-frugal quantification of single-cell RNA-seq data",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-022-01408-3&casa_token=nlhg6L3fjXcAAAAA:4rdXYy13tqp6eAtItGMC0edaHxVbHP7PQMCKM8sJ5TfQoVfIlbVRASzdJEowjSf8HHxWcYH7C6WI-7O3",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Alveolar basal cells differentiate towards secretory epithelial-and aberrant basaloid-like cells in vitro",
-          "link": "https://doi.org/10.3390/cells11111820",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Cascade Forest-based model for prediction of RNA velocity",
-          "link": "https://doi.org/10.3390/molecules27227873",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Computational solutions for spatial transcriptomics",
-          "link": "https://www.sciencedirect.com/science/article/pii/S2001037022003786",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Epithelial GPR35 protects from Citrobacter rodentium infection by preserving goblet cells and mucosal barrier integrity",
-          "link": "https://doi.org/10.1038/s41385-022-00494-y",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Induced human regulatory T cells express the glucagon-like peptide-1 receptor",
-          "link": "https://www.mdpi.com/2073-4409/11/16/2587",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] MYRF: A new regulator of cardiac and early gonadal development—Insights from single cell RNA sequencing analysis",
-          "link": "https://doi.org/10.3390/jcm11164858",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Recent advances in T-cell receptor repertoire analysis: bridging the gap with multimodal single-cell RNA sequencing",
-          "link": "https://doi.org/10.1016/j.immuno.2022.100009",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] RNA velocity unraveled",
-          "link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010492&",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Schwann cell precursors represent a neural crest‐like state with biased multipotency",
-          "link": "https://doi.org/10.15252/embj.2021108780",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] spliceJAC: transition genes and state‐specific gene regulation from single‐cell transcriptome data",
-          "link": "https://doi.org/10.15252/msb.202211176",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Chiral monoterpenes reveal forest emission mechanisms and drought responses",
-          "link": "https://freidok.uni-freiburg.de/files/233496/x1wptsVW3VtM2wki/s41586-022-05020-5.pdf",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] FLOW DECOMPOSITION ALGORITHMS FOR MULTIASSEMBLY PROBLEMS",
-          "link": "https://scholarworks.montana.edu/bitstreams/0dd276a8-3400-4202-8b3c-654f59d59e94/download",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] IRescue: uncertainty-aware quantification of transposable elements expression at single cell level",
-          "link": "https://scholar.archive.org/work/j3odkr43rjcv5lchl5oujkagbq/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2022/12/20/2022.09.16.508229.full.pdf",
-          "year": 2022,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Monod: mechanistic analysis of single-cell RNA sequencing count data",
-          "link": "https://scholar.archive.org/work/4usmlfx5yvh7xf4xspvcvjbl4a/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2022/06/12/2022.06.11.495771.full.pdf",
-          "year": 2022,
-          "summary": ""
-        },
-        {
           "title": "A bifurcation concept for B-lymphoid/plasmacytoid dendritic cells with largely fluctuating transcriptome dynamics",
           "link": "https://doi.org/10.1016/j.celrep.2022.111260",
           "year": 2022,
@@ -16564,6 +15988,12 @@
         {
           "title": "Alevin-fry unlocks rapid, accurate and memory-frugal quantification of single-cell RNA-seq data",
           "link": "https://doi.org/10.1038/s41592-022-01408-3",
+          "year": 2022,
+          "summary": ""
+        },
+        {
+          "title": "Alveolar basal cells differentiate towards secretory epithelial-and aberrant basaloid-like cells in vitro",
+          "link": "https://doi.org/10.3390/cells11111820",
           "year": 2022,
           "summary": ""
         },
@@ -16630,6 +16060,18 @@
         {
           "title": "CD8 Memory Precursor Cells Generation is a Continuous Process",
           "link": "https://doi.org/10.2139/ssrn.4055648",
+          "year": 2022,
+          "summary": ""
+        },
+        {
+          "title": "Cell States and Transcriptional Programs of the Healthy Human Hearta",
+          "link": "https://search.proquest.com/openview/927f40cb5e4fd3f6d5724bb918780644/1?pq-origsite=gscholar&cbl=2026366&diss=y",
+          "year": 2022,
+          "summary": ""
+        },
+        {
+          "title": "Chiral monoterpenes reveal forest emission mechanisms and drought responses",
+          "link": "https://freidok.uni-freiburg.de/files/233496/x1wptsVW3VtM2wki/s41586-022-05020-5.pdf",
           "year": 2022,
           "summary": ""
         },
@@ -16774,6 +16216,18 @@
         {
           "title": "Extensive heterogeneity of the HIV-1 infected CD4+ T-cell reservoir revealed by single-cell viral ASAPseq",
           "link": "https://doi.org/10.1101/2022.04.02.486753",
+          "year": 2022,
+          "summary": ""
+        },
+        {
+          "title": "FLOW DECOMPOSITION ALGORITHMS FOR MULTIASSEMBLY PROBLEMS",
+          "link": "https://scholarworks.montana.edu/bitstreams/0dd276a8-3400-4202-8b3c-654f59d59e94/download",
+          "year": 2022,
+          "summary": ""
+        },
+        {
+          "title": "Foundations and Applications of Single-Cell RNA Sequencing",
+          "link": "https://search.proquest.com/openview/840d1691efc2b66751086b781c9cb376/1?pq-origsite=gscholar&cbl=18750&diss=y",
           "year": 2022,
           "summary": ""
         },
@@ -16936,6 +16390,12 @@
         {
           "title": "Monod : model-based discovery and integration through fitting stochastic transcriptional dynamics to single-cell sequencing data",
           "link": "https://doi.org/10.1101/2022.06.11.495771",
+          "year": 2022,
+          "summary": ""
+        },
+        {
+          "title": "Monod: mechanistic analysis of single-cell RNA sequencing count data",
+          "link": "https://scholar.archive.org/work/4usmlfx5yvh7xf4xspvcvjbl4a/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2022/06/12/2022.06.11.495771.full.pdf",
           "year": 2022,
           "summary": ""
         },
@@ -17270,78 +16730,6 @@
           "summary": ""
         },
         {
-          "title": "[B] Exploring the regulation of gene expression in the early Drosophila embryo using genetics and single-nucleus RNA-sequencing",
-          "link": "https://search.proquest.com/openview/e6fac941428a36448c2d7052a12c4026/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[B] Genotype-By-Environment Interactions in the Immune System",
-          "link": "https://search.proquest.com/openview/1c6fe66d28c3eb5243e21a4c3158db0a/1?pq-origsite=gscholar&cbl=18750&diss=y",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] CellexalVR: A virtual reality platform to visualize and analyze single-cell omics data",
-          "link": "https://doi.org/10.1016/j.isci.2021.103251",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Evaluating genetic causes of azoospermia: What can we learn from a complex cellular structure and single-cell transcriptomics of the human testis?",
-          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s00439-020-02116-8&casa_token=1nUc_6OoY1EAAAAA:cThRWV1AVyoDNbOsNJQuZp7opiz1WGofp5R-xEwFjN1aDBynSuDyVn3r-cdP97lxeltm8iWIlcEkXlWr",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Pattern of Repetitive Element Transcription Segregate Cell Lineages during the Embryogenesis of Sea Urchin Strongylocentrotus purpuratus",
-          "link": "https://doi.org/10.3390/biomedicines9111736",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Prioritization of cell types responsive to biological perturbations in single-cell data with Augur",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41596-021-00561-x&casa_token=gNP_yuN9x4wAAAAA:hDiv-d2RNdHvZ3fu-UdM01iEUJb8khSyqfRnVK8X5QqNyHJU_WChfYr5tt9IwmgnxfnxIqtUPgv9VYlm",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-cell RNA sequencing procedures and data analysis",
-          "link": "https://www.ncbi.nlm.nih.gov/books/NBK569559/",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Updates on immunotherapy and immune landscape in renal clear cell carcinoma",
-          "link": "https://doi.org/10.3390/cancers13225856",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Efficient pre-processing of Single-cell ATAC-seq data",
-          "link": "https://scholar.archive.org/work/jl3htjcq7bgyxm2nxsjc5fc5u4/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2021/12/10/2021.12.08.471788.full.pdf",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Gene regulatory networks controlling differentiation, survival, and diversification of",
-          "link": "https://scholar.archive.org/work/gmfwcjawsbhapjzn775hbsx33i/access/wayback/https://escholarship.org/content/qt38x5q4hb/qt38x5q4hb.pdf?t=qox3j0",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] SARS-CoV-2 mRNA vaccine elicits a potent adaptive immune response in the absence of IFN-mediated inflammation observed in COVID-19",
-          "link": "https://www.researchgate.net/profile/Sergei-Koralov/publication/351160872_Discrete_immune_response_signature_to_SARS-CoV-2_mRNA_vaccination_versus_infection/links/613b916311e9c168f2c29530/Discrete-immune-response-signature-to-SARS-CoV-2-mRNA-vaccination-versus-infection.pdf",
-          "year": 2021,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] scONE-seq: A one-tube single-cell multi-omics method enables simultaneous dissection of molecular phenotype and genotype heterogeneity from frozen …",
-          "link": "https://assets-eu.researchsquare.com/files/rs-956200/v2/54f025e7-a828-4605-8ef8-fde1150c7c0e.pdf",
-          "year": 2021,
-          "summary": ""
-        },
-        {
           "title": "A guide to trajectory inference and RNA velocity",
           "link": "https://doi.org/10.1101/2021.12.22.473434",
           "year": 2021,
@@ -17498,8 +16886,20 @@
           "summary": ""
         },
         {
+          "title": "Efficient pre-processing of Single-cell ATAC-seq data",
+          "link": "https://scholar.archive.org/work/jl3htjcq7bgyxm2nxsjc5fc5u4/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2021/12/10/2021.12.08.471788.full.pdf",
+          "year": 2021,
+          "summary": ""
+        },
+        {
           "title": "Enhancer-associated H3K4 methylation safeguards in vitro germline competence",
           "link": "https://doi.org/10.1038/s41467-021-26065-6",
+          "year": 2021,
+          "summary": ""
+        },
+        {
+          "title": "Evaluating genetic causes of azoospermia: What can we learn from a complex cellular structure and single-cell transcriptomics of the human testis?",
+          "link": "https://idp.springer.com/authorize/casa?redirect_uri=https://link.springer.com/article/10.1007/s00439-020-02116-8&casa_token=1nUc_6OoY1EAAAAA:cThRWV1AVyoDNbOsNJQuZp7opiz1WGofp5R-xEwFjN1aDBynSuDyVn3r-cdP97lxeltm8iWIlcEkXlWr",
           "year": 2021,
           "summary": ""
         },
@@ -17516,6 +16916,12 @@
           "summary": ""
         },
         {
+          "title": "Exploring the regulation of gene expression in the early Drosophila embryo using genetics and single-nucleus RNA-sequencing",
+          "link": "https://search.proquest.com/openview/e6fac941428a36448c2d7052a12c4026/1?pq-origsite=gscholar&cbl=18750&diss=y",
+          "year": 2021,
+          "summary": ""
+        },
+        {
           "title": "Extrathymic Aire-expressing cells support maternal-fetal tolerance",
           "link": "https://doi.org/10.1126/sciimmunol.abf1968",
           "year": 2021,
@@ -17523,7 +16929,7 @@
         },
         {
           "title": "Gene regulatory networks controlling differentiation, survival, and diversification of",
-          "link": "https://escholarship.org/content/qt38x5q4hb/qt38x5q4hb.pdf",
+          "link": "https://scholar.archive.org/work/gmfwcjawsbhapjzn775hbsx33i/access/wayback/https://escholarship.org/content/qt38x5q4hb/qt38x5q4hb.pdf?t=qox3j0",
           "year": 2021,
           "summary": ""
         },
@@ -17554,6 +16960,12 @@
         {
           "title": "Genetic control of the dynamic transcriptional response to immune stimuli and glucocorticoids at single cell resolution",
           "link": "https://doi.org/10.1101/2021.09.30.462672",
+          "year": 2021,
+          "summary": ""
+        },
+        {
+          "title": "Genotype-By-Environment Interactions in the Immune System",
+          "link": "https://search.proquest.com/openview/1c6fe66d28c3eb5243e21a4c3158db0a/1?pq-origsite=gscholar&cbl=18750&diss=y",
           "year": 2021,
           "summary": ""
         },
@@ -17678,6 +17090,12 @@
           "summary": ""
         },
         {
+          "title": "SARS-CoV-2 mRNA vaccine elicits a potent adaptive immune response in the absence of IFN-mediated inflammation observed in COVID-19",
+          "link": "https://www.researchgate.net/profile/Sergei-Koralov/publication/351160872_Discrete_immune_response_signature_to_SARS-CoV-2_mRNA_vaccination_versus_infection/links/613b916311e9c168f2c29530/Discrete-immune-response-signature-to-SARS-CoV-2-mRNA-vaccination-versus-infection.pdf",
+          "year": 2021,
+          "summary": ""
+        },
+        {
           "title": "SC3s - efficient scaling of single cell consensus clustering to millions of cells",
           "link": "https://doi.org/10.1101/2021.05.20.445027",
           "year": 2021,
@@ -17686,6 +17104,12 @@
         {
           "title": "Scarf: A toolkit for memory efficient analysis of large-scale single-cell genomics data",
           "link": "https://doi.org/10.1101/2021.05.02.441899",
+          "year": 2021,
+          "summary": ""
+        },
+        {
+          "title": "scONE-seq: A one-tube single-cell multi-omics method enables simultaneous dissection of molecular phenotype and genotype heterogeneity from frozen …",
+          "link": "https://assets-eu.researchsquare.com/files/rs-956200/v2/54f025e7-a828-4605-8ef8-fde1150c7c0e.pdf",
           "year": 2021,
           "summary": ""
         },
@@ -17733,7 +17157,7 @@
         },
         {
           "title": "Single-cell RNA sequencing procedures and data analysis",
-          "link": "https://www.ncbi.nlm.nih.gov/books/n/cod9780645001716/Ch2/",
+          "link": "https://www.ncbi.nlm.nih.gov/books/NBK569559/",
           "year": 2021,
           "summary": ""
         },
@@ -17834,66 +17258,6 @@
           "summary": "Semantic Scholar provides citation context; prominent terms include additionally, below, concordant, described, expression, kallisto-bustools, quantified, reproduced."
         },
         {
-          "title": "[HTML] Cumulus provides cloud-based data analysis for large-scale single-cell and single-nucleus RNA-seq",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-020-0905-x&casa_token=pOm3c2dJXBUAAAAA:wR89AobQd56LLQYHOZmX24ySJP76naMMo5ZMyveMQYpYvoWo9EARj2wG0B4sYBOetqlMAZ9upmWE3Xq-",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Dermal adipocyte lipolysis and myofibroblast conversion are required for efficient skin repair",
-          "link": "https://doi.org/10.1016/j.stem.2020.03.013",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Generalizing RNA velocity to transient cell states through dynamical modeling",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-020-0591-3&casa_token=PK1tSzHHB48AAAAA:cKAPJomhtYKl1oAFNbqZLLBK7BPS5VMnPLIiVuX5sjFuisWXz49vG79ckPbD7rhat0P9DQiproHyVkrw",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Highly multiplexed single-cell RNA-seq by DNA oligonucleotide tagging of cellular proteins",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-019-0372-z&casa_token=uVW7KiePdtkAAAAA:N_dGUeXF9b9ckApgVb9WGRNvbekd0PnppWDiuaqUsgVGX0VnECVeemzof45vEmAmdDcZ65u84ufFQ0zy",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] LSTrAP-Cloud: a user-friendly cloud computing pipeline to infer coexpression networks",
-          "link": "https://doi.org/10.3390/genes11040428",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Orchestrating single-cell analysis with Bioconductor",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-019-0654-x&casa_token=az6uibJ1TRMAAAAA:MnawCWQX1rpaXiRr1Uz0Ky9-98lDTENbsYkeBmSb5a691fs38YxdCem30rDS_x3llZhgcqS_hBTdlEzg",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Single-nucleus sequencing of an entire mammalian heart: cell type composition and velocity",
-          "link": "https://doi.org/10.3390/cells9020318",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] Tools for the analysis of high-dimensional single-cell RNA sequencing data",
-          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41581-020-0262-0&casa_token=lEf5PVf7vRYAAAAA:d2NUK8y_EkqzfaYEaQfHfuinuu2Jyv_SaTsYmvdVLMS6njt_m5-sokmY2ybojS3Ng0gGSiN3VbbYgTRf",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Enhancer priming by H3K4 methylation safeguards germline competence",
-          "link": "https://scholar.archive.org/work/wfyfkut3jvbmdprfcme3axfxpi/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2020/07/07/2020.07.07.192427.full.pdf",
-          "year": 2020,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] of genomic regions [version 2; peer review: 2 approved]",
-          "link": "https://doi.org/10.12688/f1000research.22731.2",
-          "year": 2020,
-          "summary": ""
-        },
-        {
           "title": "A Bayesian framework for inter-cellular information sharing improves dscRNA-seq quantification",
           "link": "https://academic.oup.com/bioinformatics/article-abstract/36/Supplement_1/i292/5870502",
           "year": 2020,
@@ -17918,14 +17282,32 @@
           "summary": ""
         },
         {
+          "title": "Cumulus provides cloud-based data analysis for large-scale single-cell and single-nucleus RNA-seq",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-020-0905-x&casa_token=pOm3c2dJXBUAAAAA:wR89AobQd56LLQYHOZmX24ySJP76naMMo5ZMyveMQYpYvoWo9EARj2wG0B4sYBOetqlMAZ9upmWE3Xq-",
+          "year": 2020,
+          "summary": ""
+        },
+        {
           "title": "Decrease in ACE2 mRNA expression in aged mouse lung",
           "link": "https://doi.org/10.1101/2020.04.02.021451",
           "year": 2020,
           "summary": ""
         },
         {
+          "title": "Dermal adipocyte lipolysis and myofibroblast conversion are required for efficient skin repair",
+          "link": "https://doi.org/10.1016/j.stem.2020.03.013",
+          "year": 2020,
+          "summary": ""
+        },
+        {
           "title": "Does the human placenta express the canonical cell entry mediators for SARS-CoV-2?",
           "link": "https://doi.org/10.7554/elife.58716",
+          "year": 2020,
+          "summary": ""
+        },
+        {
+          "title": "Enhancer priming by H3K4 methylation safeguards germline competence",
+          "link": "https://scholar.archive.org/work/wfyfkut3jvbmdprfcme3axfxpi/access/wayback/https://www.biorxiv.org/content/biorxiv/early/2020/07/07/2020.07.07.192427.full.pdf",
           "year": 2020,
           "summary": ""
         },
@@ -17950,6 +17332,18 @@
         {
           "title": "Flexible mean field variational inference using mixtures of non-overlapping exponential families",
           "link": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/e3a54649aeec04cf1c13907bc6c5c8aa-Abstract.html",
+          "year": 2020,
+          "summary": ""
+        },
+        {
+          "title": "Generalizing RNA velocity to transient cell states through dynamical modeling",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-020-0591-3&casa_token=PK1tSzHHB48AAAAA:cKAPJomhtYKl1oAFNbqZLLBK7BPS5VMnPLIiVuX5sjFuisWXz49vG79ckPbD7rhat0P9DQiproHyVkrw",
+          "year": 2020,
+          "summary": ""
+        },
+        {
+          "title": "Highly multiplexed single-cell RNA-seq by DNA oligonucleotide tagging of cellular proteins",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41587-019-0372-z&casa_token=uVW7KiePdtkAAAAA:N_dGUeXF9b9ckApgVb9WGRNvbekd0PnppWDiuaqUsgVGX0VnECVeemzof45vEmAmdDcZ65u84ufFQ0zy",
           "year": 2020,
           "summary": ""
         },
@@ -17984,6 +17378,24 @@
           "summary": ""
         },
         {
+          "title": "LSTrAP-Cloud: a user-friendly cloud computing pipeline to infer coexpression networks",
+          "link": "https://doi.org/10.3390/genes11040428",
+          "year": 2020,
+          "summary": ""
+        },
+        {
+          "title": "of genomic regions [version 2; peer review: 2 approved]",
+          "link": "https://doi.org/10.12688/f1000research.22731.2",
+          "year": 2020,
+          "summary": ""
+        },
+        {
+          "title": "Orchestrating single-cell analysis with Bioconductor",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41592-019-0654-x&casa_token=az6uibJ1TRMAAAAA:MnawCWQX1rpaXiRr1Uz0Ky9-98lDTENbsYkeBmSb5a691fs38YxdCem30rDS_x3llZhgcqS_hBTdlEzg",
+          "year": 2020,
+          "summary": ""
+        },
+        {
           "title": "Single cell profiling of COVID-19 patients: an international data resource from multiple tissues",
           "link": "https://doi.org/10.1101/2020.11.20.20227355",
           "year": 2020,
@@ -17992,6 +17404,12 @@
         {
           "title": "Single Cell RNA Sequencing in Atherosclerosis Research",
           "link": "https://doi.org/10.1161/circresaha.119.315940",
+          "year": 2020,
+          "summary": ""
+        },
+        {
+          "title": "Single-nucleus sequencing of an entire mammalian heart: cell type composition and velocity",
+          "link": "https://doi.org/10.3390/cells9020318",
           "year": 2020,
           "summary": ""
         },
@@ -18014,62 +17432,26 @@
           "summary": ""
         },
         {
+          "title": "Tools for the analysis of high-dimensional single-cell RNA sequencing data",
+          "link": "https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s41581-020-0262-0&casa_token=lEf5PVf7vRYAAAAA:d2NUK8y_EkqzfaYEaQfHfuinuu2Jyv_SaTsYmvdVLMS6njt_m5-sokmY2ybojS3Ng0gGSiN3VbbYgTRf",
+          "year": 2020,
+          "summary": ""
+        },
+        {
           "title": "Quantifying the tradeoff between sequencing depth and cell number in single-cell RNA-seq",
           "link": "https://doi.org/10.1101/762773",
           "year": 2019,
           "summary": ""
         },
         {
-          "title": "[HTML] Instituto de Investigaciones Biotecnológicas (IIBio), Universidad Nacional de San Martín (UNSAM), and Consejo Nacional de Investigaciones Científicas y …",
-          "link": "https://assets-eu.researchsquare.com/files/rs-7888056/v1/797cdc46c4cace8a55c8dc7c.html",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[HTML] scRNASequest: an ecosystem of scRNA-seq analysis, visualization, and publishing",
-          "link": "https://www.academia.edu/download/102278837/s12864-023-09332-2.pdf",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] A comprehensive mouse kidney atlas enables rare cell population characterization and robust marker discovery",
+          "title": "A comprehensive mouse kidney atlas enables rare cell population characterization and robust marker discovery",
           "link": "https://pure.tudelft.nl/ws/portalfiles/portal/153499319/1_s2.0_S2589004223009549_main.pdf",
           "year": null,
           "summary": ""
         },
         {
-          "title": "[PDF] A Massively Parallel CRISPR-Based Screening Platform for Modifiers of Neuronal",
+          "title": "A Massively Parallel CRISPR-Based Screening Platform for Modifiers of Neuronal",
           "link": "https://doi.org/10.1101/2024.02.28.582546",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Gene regulatory networks controlling temporal patterning, neurogenesis, and cell fate",
-          "link": "https://www.researchgate.net/profile/Seth-Blackshaw/publication/354224353_Gene_regulatory_networks_controlling_temporal_patterning_neurogenesis_and_cell_fate_specification_in_the_mammalian_retina/links/612d468338818c2eaf702a41/Gene-regulatory-networks-controlling-temporal-patterning-neurogenesis-and-cell-fate-specification-in-the-mammalian-retina.pdf",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Immune perturbations in human pancreas lymphatic tissues prior to and after type 1 diabetes onset",
-          "link": "https://doi.org/10.1101/2024.04.23.590798",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] King's Research Portal",
-          "link": "https://kclpure.kcl.ac.uk/ws/portalfiles/portal/337196273/1-s2.0-S0889159125001898-main.pdf",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Main supplemental file-Index",
-          "link": "https://aacr.figshare.com/articles/journal_contribution/Main_supplemental_file_from_Erythroid_Differentiation_Enhances_RNA_Mis-Splicing_in_i_SF3B1_i_-Mutant_Myelodysplastic_Syndromes_with_Ring_Sideroblasts/25002166/1/files/44059678.pdf",
-          "year": null,
-          "summary": ""
-        },
-        {
-          "title": "[PDF] Supplementary Materials Normalizing and denoising protein expression data from droplet-based single cell profiling",
-          "link": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/73539aac-c0a1-4a42-a957-99d76f0a6f35/content",
           "year": null,
           "summary": ""
         },
@@ -18110,8 +17492,38 @@
           "summary": "Semantic Scholar provides citation context; prominent terms include barcode, bustools, feature, generate, inputted, kallisto, matrices, melsted."
         },
         {
+          "title": "Gene regulatory networks controlling temporal patterning, neurogenesis, and cell fate",
+          "link": "https://www.researchgate.net/profile/Seth-Blackshaw/publication/354224353_Gene_regulatory_networks_controlling_temporal_patterning_neurogenesis_and_cell_fate_specification_in_the_mammalian_retina/links/612d468338818c2eaf702a41/Gene-regulatory-networks-controlling-temporal-patterning-neurogenesis-and-cell-fate-specification-in-the-mammalian-retina.pdf",
+          "year": null,
+          "summary": ""
+        },
+        {
           "title": "Harvesting more reads from single-cell combinatorial barcoding data with scarecrow",
           "link": "https://www.ovid.com/journals/bioinf/abstract/10.1093/bioinformatics/btag182~harvesting-more-reads-from-single-cell-combinatorial",
+          "year": null,
+          "summary": ""
+        },
+        {
+          "title": "Immune perturbations in human pancreas lymphatic tissues prior to and after type 1 diabetes onset",
+          "link": "https://doi.org/10.1101/2024.04.23.590798",
+          "year": null,
+          "summary": ""
+        },
+        {
+          "title": "Instituto de Investigaciones Biotecnológicas (IIBio), Universidad Nacional de San Martín (UNSAM), and Consejo Nacional de Investigaciones Científicas y …",
+          "link": "https://assets-eu.researchsquare.com/files/rs-7888056/v1/797cdc46c4cace8a55c8dc7c.html",
+          "year": null,
+          "summary": ""
+        },
+        {
+          "title": "King's Research Portal",
+          "link": "https://kclpure.kcl.ac.uk/ws/portalfiles/portal/337196273/1-s2.0-S0889159125001898-main.pdf",
+          "year": null,
+          "summary": ""
+        },
+        {
+          "title": "Main supplemental file-Index",
+          "link": "https://aacr.figshare.com/articles/journal_contribution/Main_supplemental_file_from_Erythroid_Differentiation_Enhances_RNA_Mis-Splicing_in_i_SF3B1_i_-Mutant_Myelodysplastic_Syndromes_with_Ring_Sideroblasts/25002166/1/files/44059678.pdf",
           "year": null,
           "summary": ""
         },
@@ -18130,6 +17542,18 @@
         {
           "title": "ScIsoX: A Multidimensional Framework for Measuring Transcriptomic Complexity in Single-Cell Long-Read Sequencing Data",
           "link": "https://www.semanticscholar.org/paper/243872a881af8b9bde97f7816e3029b21cc0bfcc",
+          "year": null,
+          "summary": ""
+        },
+        {
+          "title": "scRNASequest: an ecosystem of scRNA-seq analysis, visualization, and publishing",
+          "link": "https://www.academia.edu/download/102278837/s12864-023-09332-2.pdf",
+          "year": null,
+          "summary": ""
+        },
+        {
+          "title": "Supplementary Materials Normalizing and denoising protein expression data from droplet-based single cell profiling",
+          "link": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/73539aac-c0a1-4a42-a957-99d76f0a6f35/content",
           "year": null,
           "summary": ""
         },

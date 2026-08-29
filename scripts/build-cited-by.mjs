@@ -33,6 +33,8 @@ function slugify(value) {
 
 function normalizeCitationTitle(value) {
   return String(value || "")
+    .replace(/^(?:\s*\[(?:HTML|PDF|BOOK|CITATION|B)\]\s*)+/i, "")
+    .replace(/\s+-\s+Google Scholar\s*$/i, "")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()

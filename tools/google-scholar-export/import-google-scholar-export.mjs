@@ -29,8 +29,17 @@ const titleAliases = [
   ]
 ];
 
-function normalizeTitle(value) {
+const scholarBadgePattern = /^(?:\s*\[(?:HTML|PDF|BOOK|CITATION|B)\]\s*)+/i;
+
+function cleanCitationTitle(value) {
   return String(value || "")
+    .replace(scholarBadgePattern, "")
+    .replace(/\s+-\s+Google Scholar\s*$/i, "")
+    .trim();
+}
+
+function normalizeTitle(value) {
+  return cleanCitationTitle(value)
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -60,14 +69,48 @@ function writeJSON(filePath, value) {
 function citationKey(record) {
   return [
     normalizeTitle(record.title),
-    record.year || "",
-    String(record.link || "").trim()
+    record.year || ""
   ].join("|");
+}
+
+function isDoiLink(link) {
+  return /^https:\/\/doi\.org\//i.test(String(link || "").trim());
+}
+
+function mergeRecord(existing, candidate) {
+  const merged = { ...existing };
+  if ((!isDoiLink(merged.link) && isDoiLink(candidate.link)) || !merged.link) {
+    merged.link = candidate.link;
+  }
+  if (!merged.year && candidate.year) merged.year = candidate.year;
+  if (!merged.summary && candidate.summary) merged.summary = candidate.summary;
+  return merged;
+}
+
+function dedupeRecords(records, slug) {
+  const byKey = new Map();
+  let excludedCount = 0;
+  for (const rawRecord of records) {
+    const record = minimalRecord(rawRecord);
+    if (!record.title || !record.link) continue;
+    if (isExcluded(slug, record)) {
+      excludedCount += 1;
+      continue;
+    }
+    const key = citationKey(record);
+    byKey.set(key, byKey.has(key) ? mergeRecord(byKey.get(key), record) : record);
+  }
+  const deduped = [...byKey.values()];
+  return {
+    records: deduped,
+    excludedCount,
+    changed: JSON.stringify(deduped) !== JSON.stringify(records)
+  };
 }
 
 function minimalRecord(record) {
   return {
-    title: String(record.title || "").trim(),
+    title: cleanCitationTitle(record.title),
     link: String(record.link || "").trim(),
     year: record.year === null || record.year === undefined || record.year === "" ? null : Number(record.year),
     summary: String(record.summary || "")
@@ -123,8 +166,10 @@ for (const [aliasTitle, canonicalTitle] of titleAliases) {
 }
 
 let imported = 0;
+let updated = 0;
 let skipped = 0;
 let excluded = 0;
+let changed = false;
 let profileExports = 0;
 let batchExports = 0;
 
@@ -140,8 +185,13 @@ function importCitedByExport(exportData, sourceLabel) {
   if (!overlay.works[slug]) overlay.works[slug] = {};
   if (!Array.isArray(overlay.works[slug].cited_by)) overlay.works[slug].cited_by = [];
 
-  const existing = overlay.works[slug].cited_by;
-  const seen = new Set(existing.map(citationKey));
+  const original = overlay.works[slug].cited_by;
+  const deduped = dedupeRecords(original, slug);
+  const existing = deduped.records;
+  if (deduped.changed) changed = true;
+  excluded += deduped.excludedCount;
+  overlay.works[slug].cited_by = existing;
+  const existingByKey = new Map(existing.map((record) => [citationKey(record), record]));
   let addedForWork = 0;
 
   for (const rawRecord of exportData.cited_by || []) {
@@ -152,9 +202,22 @@ function importCitedByExport(exportData, sourceLabel) {
       continue;
     }
     const key = citationKey(record);
-    if (seen.has(key)) continue;
+    if (existingByKey.has(key)) {
+      const current = existingByKey.get(key);
+      const merged = mergeRecord(current, record);
+      if (
+        merged.link !== current.link ||
+        merged.year !== current.year ||
+        merged.summary !== current.summary
+      ) {
+        Object.assign(current, merged);
+        changed = true;
+        updated += 1;
+      }
+      continue;
+    }
     existing.push(record);
-    seen.add(key);
+    existingByKey.set(key, record);
     imported += 1;
     addedForWork += 1;
   }
@@ -204,7 +267,7 @@ for (const input of inputs) {
   skipped += 1;
 }
 
-if (imported > 0 && !dryRun) {
+if ((imported > 0 || changed) && !dryRun) {
   writeJSON(overlayPath, overlay);
 } else if (dryRun) {
   console.log("Dry run: no files were changed.");
@@ -213,5 +276,5 @@ if (imported > 0 && !dryRun) {
 }
 
 console.log(
-  `Imported ${imported} cited-by records. Skipped ${skipped} entries. Excluded ${excluded} known-noise rows. Profile exports seen: ${profileExports}. Batch exports seen: ${batchExports}.`
+  `Imported ${imported} cited-by records. Updated ${updated} existing records. Skipped ${skipped} entries. Excluded ${excluded} known-noise rows. Profile exports seen: ${profileExports}. Batch exports seen: ${batchExports}.`
 );

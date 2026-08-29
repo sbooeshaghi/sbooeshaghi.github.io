@@ -211,8 +211,8 @@
 
   function cleanResultTitle(title) {
     return String(title || "")
-      .replace(/^(\s*\[[^\]]+\]\s*)+/, "")
-      .replace(/\s+-\s+Google Scholar$/, "")
+      .replace(/^(?:\s*\[(?:HTML|PDF|BOOK|CITATION|B)\]\s*)+/i, "")
+      .replace(/\s+-\s+Google Scholar\s*$/i, "")
       .trim();
   }
 

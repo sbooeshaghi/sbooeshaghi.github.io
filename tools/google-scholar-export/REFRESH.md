@@ -11,7 +11,7 @@ ways to run a refresh, both browser-based:
   validated during the 2026-08-11 full crawl (~160 pages, 470 new citations)
   and requires no context beyond this repo.
 
-State from that crawl: `db/cited-by.json` at 3,360 rows (2,850 DOI-linked);
+Current tracked state after cleanup: `db/cited-by.json` at 3,264 rows (2,805 DOI-linked);
 `crawl-ledger.json` records every work's Scholar count and cluster ids.
 
 ## Refresh procedure (both modes)
@@ -34,6 +34,8 @@ State from that crawl: `db/cited-by.json` at 3,360 rows (2,850 DOI-linked);
    ```sh
    python3 tools/google-scholar-export/enrich-dois.py
    ```
+   Use `--cleanup-only` to atomically remove excluded and duplicate rows without
+   making network requests.
 5. **Rebuild + verify**: `node scripts/rebuild-citations.mjs`, then the required
    checks from `AGENTS.md`.
 6. **Update `crawl-ledger.json`**: new `scholarCount` per crawled slug, bump
@@ -95,7 +97,7 @@ navigate with `location.href=...start=<N+20>` and wait ~13 s):
 if (location.pathname.startsWith('/sorry/') || document.querySelector('iframe[src*="recaptcha"], .g-recaptcha, #captcha, form[action*="/sorry/"]') || /unusual traffic/i.test(document.body.textContent)) { throw new Error('ROBOT-CHECK') }
 function txt(n){return (n&&n.textContent?n.textContent:'').replace(/\s+/g,' ').trim()}
 function norm(v){return String(v||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()}
-function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+function fnv(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
 function yearFrom(v){const m=String(v||'').match(/\b(?:19|20)\d{2}\b/g);return m?Number(m[m.length-1]):null}
 function normLink(l){if(!l)return '';return l.replace(/\/+$/,'').toLowerCase()}
 const H=sessionStorage.getItem('sbeH')||'';const knownT=new Set();for(let i=0;i<H.length;i+=8)knownT.add(H.slice(i,i+8));
@@ -103,7 +105,7 @@ const L=sessionStorage.getItem('sbeL')||'';const knownL=new Set();for(let i=0;i<
 const D=JSON.parse(sessionStorage.getItem('sbeD')||'[]');
 const seen=new Set(D.map(r=>fnv(norm(r.t))));
 let stripped=0;
-const rows=Array.from(document.querySelectorAll('.gs_r.gs_or.gs_scl')).map(row=>{const tn=row.querySelector('.gs_rt');const a=tn?tn.querySelector('a'):null;let l='';if(a){try{const u=new URL(a.getAttribute('href'),location.href);if(u.search)stripped++;l=u.origin+u.pathname}catch(e){}}return {t:String(txt(tn)).replace(/^(\s*\[[^\]]+\]\s*)+/,'').trim(), l:l, y:yearFrom(txt(row.querySelector('.gs_a')))}}).filter(r=>r.t);
+const rows=Array.from(document.querySelectorAll('.gs_r.gs_or.gs_scl')).map(row=>{const tn=row.querySelector('.gs_rt');const a=tn?tn.querySelector('a'):null;let l='';if(a){try{const u=new URL(a.getAttribute('href'),location.href);if(u.search)stripped++;l=u.origin+u.pathname}catch(e){}}return {t:String(txt(tn)).replace(/^(?:\s*\[(?:HTML|PDF|BOOK|CITATION|B)\]\s*)+/i,'').trim(), l:l, y:yearFrom(txt(row.querySelector('.gs_a')))}}).filter(r=>r.t);
 let added=0;
 rows.forEach(r=>{const th=fnv(norm(r.t));const lh=r.l?fnv(normLink(r.l)):'';if(!knownT.has(th)&&!seen.has(th)&&!(lh&&knownL.has(lh))){D.push(r);seen.add(th);added++}});
 sessionStorage.setItem('sbeD',JSON.stringify(D));
@@ -114,7 +116,7 @@ const next=Array.from(document.querySelectorAll('a')).some(a=>/^next$/i.test(a.g
 
 Output `P|<rows>|<added>|<delta-total>|<hasNext>|<qs-stripped>`. Stop the work
 when `hasNext=0`. `norm`/`fnv`/`normLink` here are byte-compatible with
-`make-known-hashes.py` — change them only in lockstep.
+`make-known-hashes.py` — both sides hash UTF-8 bytes; change them only in lockstep.
 
 **Step 3 — delta readout**: read `sessionStorage.getItem('sbeD')` in ≤900-char
 slices (`d.slice(0,900)`, `d.slice(900,1800)`, …), reassemble in order, JSON-parse

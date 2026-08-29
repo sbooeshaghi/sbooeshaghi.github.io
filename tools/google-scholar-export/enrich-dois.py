@@ -3,18 +3,54 @@
 resolvable (URL-embedded DOI, PMC id conversion, arXiv id, Crossref title match).
 Links without a resolvable DOI are left untouched. Run after the importer, before
 scripts/rebuild-citations.mjs. Idempotent."""
-import json, re, time, unicodedata, urllib.parse, urllib.request
+import json, os, re, stat, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
 
-import os
 OVERLAY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "db", "google-scholar-citations.json")
+EXCLUSIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exclusions.json")
 MAILTO = "sbooeshaghi@gmail.com"
 DOI_RE = r"(10\.\d{4,9}/[^\s?#]+)"
+CLEANUP_ONLY = "--cleanup-only" in sys.argv[1:]
+SCHOLAR_BADGE_RE = re.compile(r"^(?:\s*\[(?:HTML|PDF|BOOK|CITATION|B)\]\s*)+", re.IGNORECASE)
+
+def clean_title(v):
+    title = SCHOLAR_BADGE_RE.sub("", str(v or ""))
+    return re.sub(r"\s+-\s+Google Scholar\s*$", "", title, flags=re.IGNORECASE).strip()
 
 def norm_title(v):
-    v = unicodedata.normalize("NFKD", str(v or ""))
+    v = unicodedata.normalize("NFKD", clean_title(v))
     v = "".join(c for c in v if not unicodedata.combining(c))
     v = v.lower().replace("&", " and ")
     return re.sub(r"[^a-z0-9]+", " ", v).strip()
+
+def is_excluded(slug, row, exclusions):
+    prefixes = list(exclusions.get("global", []))
+    prefixes.extend(exclusions.get("works", {}).get(slug, []))
+    title = norm_title(row.get("title"))
+    return any(title.startswith(norm_title(prefix)) for prefix in prefixes)
+
+def is_doi_link(link):
+    return str(link or "").strip().lower().startswith("https://doi.org/")
+
+def merge_row(existing, candidate):
+    if not is_doi_link(existing.get("link")) and is_doi_link(candidate.get("link")):
+        existing["link"] = candidate["link"]
+    if not existing.get("summary") and candidate.get("summary"):
+        existing["summary"] = candidate["summary"]
+    return existing
+
+def dedupe_rows(slug, rows, exclusions):
+    result = {}
+    excluded = 0
+    for row in rows:
+        row["title"] = clean_title(row.get("title"))
+        if not row.get("title") or not row.get("link"):
+            continue
+        if is_excluded(slug, row, exclusions):
+            excluded += 1
+            continue
+        key = (norm_title(row.get("title")), row.get("year") or "")
+        result[key] = merge_row(result[key], row) if key in result else row
+    return list(result.values()), excluded
 
 def clean_doi(doi):
     doi = urllib.parse.unquote(doi).rstrip("/.")
@@ -116,11 +152,17 @@ def crossref_doi(title, year, cache={}):
 
 def main():
     data = json.load(open(OVERLAY))
-    stats = {"already_doi": 0, "url_extract": 0, "pmc": 0, "crossref": 0, "arxiv": 0, "kept_asis": 0}
+    with open(EXCLUSIONS) as handle:
+        exclusions = json.load(handle)
+    stats = {"already_doi": 0, "url_extract": 0, "pmc": 0, "crossref": 0, "arxiv": 0, "kept_asis": 0, "excluded": 0, "deduped": 0}
     changes = []
     for slug, w in data["works"].items():
-        for row in w.get("cited_by", []):
+        rows = w.get("cited_by", [])
+        for row in rows:
             link = row.get("link", "")
+            if CLEANUP_ONLY:
+                stats["kept_asis"] += 1
+                continue
             if not link or "doi.org/" in link:
                 stats["already_doi"] += 1
                 continue
@@ -145,10 +187,27 @@ def main():
                 stats[how] += 1
             else:
                 stats["kept_asis"] += 1
-    json.dump(data, open(OVERLAY, "w"), ensure_ascii=False, indent=2)
-    # match importer writeJSON style (2-space indent + trailing newline)
-    with open(OVERLAY, "a") as f:
-        f.write("\n")
+        cleaned, excluded = dedupe_rows(slug, rows, exclusions)
+        stats["excluded"] += excluded
+        stats["deduped"] += len(rows) - len(cleaned) - excluded
+        w["cited_by"] = cleaned
+    directory = os.path.dirname(OVERLAY)
+    mode = stat.S_IMODE(os.stat(OVERLAY).st_mode)
+    fd, temporary = tempfile.mkstemp(prefix=".google-scholar-citations.", suffix=".tmp", dir=directory)
+    try:
+        os.fchmod(fd, mode)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, OVERLAY)
+    except Exception:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
     print(stats)
     print("total rewritten:", len(changes))
 
