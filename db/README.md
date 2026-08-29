@@ -42,6 +42,36 @@ This rebuilds `db/cited-by.json`, regenerates `works/*.html`, and verifies that
 every rendered row traces back to API data or the Google Scholar overlay. It also
 verifies that every work page has author metadata for each listed DOI version.
 
+## Site-wide object catalog
+
+`scripts/build-site-db.py` compiles one read-only object catalog from four
+accepted public inputs:
+
+- scientific objects and connections from `db/resource-index.json`;
+- posts explicitly published in `blog.html`, using sibling Markdown when present
+  and visible HTML text for legacy posts;
+- curated resources from `db/links.json`;
+- verbatim quotations from `db/quotes.json`.
+
+A Markdown draft that is not listed on the Blog page is not indexed, and raw
+post Markdown is not copied into the public image. Staging replaces its output
+as a unit so files removed from the accepted inputs cannot linger from an older
+build. Link IDs are deterministic from their destination URLs, quote IDs from
+their literal text and source URLs, and post IDs from their published file
+slugs. Rebuilds therefore produce the same public identities from the same
+accepted inputs.
+
+The SQLite `objects` table supplies the site-wide `/api/search` and `/api/fetch`
+operations in JSON or Markdown. Search can query across kinds or enumerate one
+kind; fetch returns one complete public projection. Scientific connections and
+exact evidence remain attached when those objects are fetched. Only a
+kind-specific allowlist of useful scientific metadata is exposed; extraction
+provenance, hashes, and local paths remain outside the deployable database.
+Posts, links, and quotes use the same object envelope without inventing
+relationships they do not have. For links and sourced quotes, `url` is the
+preferred external citation location rather than an invented internal detail
+page.
+
 ## Resource Index
 
 The bundle builds an accepted object/connection/source graph. The Rust CLI

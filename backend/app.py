@@ -7,13 +7,18 @@ import os
 import re
 import sqlite3
 from collections import defaultdict
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import urlencode, urljoin
+from xml.sax.saxutils import escape
 
-from flask import Flask, abort, jsonify, redirect, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, redirect, request, send_from_directory
 
 
 ROOT = Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 DATABASE = Path(os.environ.get("SITE_DATABASE", ROOT / "build" / "site-index.sqlite")).resolve()
+SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://sina.bio").rstrip("/")
 PUBLIC_KINDS = {
     "work",
     "publication",
@@ -22,6 +27,9 @@ PUBLIC_KINDS = {
     "claim",
     "software",
     "source_document",
+    "post",
+    "link",
+    "quote",
 }
 ROUTE_KIND_TO_OBJECT_KIND = {
     "work": "work",
@@ -35,23 +43,251 @@ ROUTE_KIND_TO_OBJECT_KIND = {
 KIND_ORDER = {
     kind: position
     for position, kind in enumerate(
-        ["work", "publication", "person", "result", "claim", "software", "source_document"]
+        [
+            "work",
+            "publication",
+            "person",
+            "result",
+            "claim",
+            "software",
+            "source_document",
+            "post",
+            "link",
+            "quote",
+        ]
     )
 }
+CONNECTION_KIND_ORDER_SQL = "CASE neighbor.kind " + " ".join(
+    f"WHEN '{kind}' THEN {position}" for kind, position in KIND_ORDER.items()
+) + " ELSE 999 END"
 
 
-def connect() -> sqlite3.Connection:
+@contextmanager
+def connect() -> Iterator[sqlite3.Connection]:
     if not DATABASE.is_file():
         raise RuntimeError(f"Website database not found: {DATABASE}")
     database = sqlite3.connect(f"file:{DATABASE}?mode=ro&immutable=1", uri=True)
     database.row_factory = sqlite3.Row
-    return database
+    try:
+        yield database
+    finally:
+        database.close()
 
 
 def public_description(kind: str, label: str, description: str) -> str:
     if kind == "source_document":
         return "Source document retained for grounded evidence."
     return "" if description.strip() == label.strip() else description.strip()
+
+
+def absolute_url(value: str) -> str:
+    if value.startswith(("http://", "https://")):
+        return value
+    return urljoin(f"{SITE_ORIGIN}/", value.lstrip("/"))
+
+
+def search_payload(row: sqlite3.Row) -> dict:
+    return {
+        "id": row["id"],
+        "kind": row["kind"],
+        "title": row["label"],
+        "description": public_description(
+            row["kind"], row["label"], row["description"]
+        ),
+        "url": absolute_url(row["url"]),
+    }
+
+
+def markdown_inline(value: object) -> str:
+    """Return a value that is safe and compact in Markdown prose."""
+
+    return (
+        " ".join(str(value or "").split())
+        .replace("\\", "\\\\")
+        .replace("[", "\\[")
+        .replace("]", "\\]")
+    )
+
+
+def markdown_response(value: str) -> Response:
+    return Response(
+        f"{value.rstrip()}\n",
+        content_type="text/markdown; charset=utf-8",
+    )
+
+
+def requested_representation() -> str:
+    explicit = request.args.get("format", "").strip().lower()
+    if explicit in {"markdown", "md"}:
+        return "markdown"
+    if explicit == "json":
+        return "json"
+    if explicit:
+        raise ValueError("Unknown format. Use 'json' or 'markdown'.")
+    best = request.accept_mimetypes.best_match(
+        ["application/json", "text/markdown"], default="application/json"
+    )
+    return "markdown" if best == "text/markdown" else "json"
+
+
+def api_url(path: str, **updates: object) -> str:
+    parameters = request.args.to_dict(flat=False)
+    for key, value in updates.items():
+        if value is None:
+            parameters.pop(key, None)
+        elif isinstance(value, (list, tuple)):
+            parameters[key] = [str(item) for item in value]
+        else:
+            parameters[key] = [str(value)]
+    query = urlencode(parameters, doseq=True)
+    return f"{SITE_ORIGIN}{path}{f'?{query}' if query else ''}"
+
+
+def search_markdown(
+    items: list[dict],
+    *,
+    query: str,
+    kind: str,
+    limit: int,
+    offset: int,
+    total: int,
+) -> str:
+    lines = [
+        "---",
+        'title: "sina.bio search"',
+        f"query: {json.dumps(query, ensure_ascii=False)}",
+        f"kind: {json.dumps(kind, ensure_ascii=False)}",
+        f"limit: {limit}",
+        f"offset: {offset}",
+        f"total: {total}",
+        "---",
+        "",
+        "# sina.bio search",
+        "",
+    ]
+    if items:
+        lines.append(f"Showing {offset + 1}–{offset + len(items)} of {total} objects.")
+    elif total:
+        lines.append(f"No objects on this page; the collection has {total} total.")
+    else:
+        lines.append("No matching objects.")
+
+    for item in items:
+        fetch_parameters = urlencode({"id": item["id"], "format": "markdown"})
+        fetch_url = f"{SITE_ORIGIN}/api/fetch?{fetch_parameters}"
+        lines.extend(["", f"## {markdown_inline(item['title'])}", ""])
+        if item["description"]:
+            lines.extend([markdown_inline(item["description"]), ""])
+        lines.extend(
+            [
+                f"- ID: `{item['id']}`",
+                f"- Kind: `{item['kind']}`",
+                f"- URL: <{item['url']}>",
+                f"- Fetch: <{fetch_url}>",
+            ]
+        )
+
+    next_offset = offset + len(items)
+    if next_offset < total:
+        next_url = api_url(
+            "/api/search",
+            offset=next_offset,
+            limit=limit,
+            format="markdown",
+        )
+        lines.extend(["", f"Next page: <{next_url}>"])
+    return "\n".join(lines)
+
+
+def fetch_markdown(payload: dict) -> str:
+    obj = payload["object"]
+    connections = payload["connections"]
+    lines = [
+        "---",
+        f"id: {json.dumps(obj['id'], ensure_ascii=False)}",
+        f"kind: {json.dumps(obj['kind'], ensure_ascii=False)}",
+        f"title: {json.dumps(obj['title'], ensure_ascii=False)}",
+        f"description: {json.dumps(obj['description'], ensure_ascii=False)}",
+        f"url: {json.dumps(obj['url'], ensure_ascii=False)}",
+        "---",
+        "",
+        f"# {markdown_inline(obj['title'])}",
+    ]
+    if obj["description"]:
+        lines.extend(["", markdown_inline(obj["description"])])
+    if obj["text"]:
+        lines.extend(["", "## Content", "", obj["text"].strip()])
+    if obj["metadata"]:
+        lines.extend(
+            [
+                "",
+                "## Metadata",
+                "",
+                "```json",
+                json.dumps(
+                    obj["metadata"], indent=2, ensure_ascii=False, sort_keys=True
+                ),
+                "```",
+            ]
+        )
+    if obj["identifiers"]:
+        lines.extend(["", "## Identifiers", ""])
+        for identifier in obj["identifiers"]:
+            lines.append(
+                f"- `{identifier['namespace']}`: "
+                f"{markdown_inline(identifier['value'])}"
+            )
+
+    total = connections["total"]
+    items = connections["items"]
+    lines.extend(["", f"## Connections ({total})"])
+    if not items:
+        message = "No connections on this page." if total else "No indexed connections."
+        lines.extend(["", message])
+    for connection in items:
+        related = connection["object"]
+        lines.extend(
+            [
+                "",
+                f"### {markdown_inline(related['title'])}",
+                "",
+                f"- ID: `{related['id']}`",
+                f"- Kind: `{related['kind']}`",
+                f"- Direction: `{connection['direction']}`",
+                f"- URL: <{related['url']}>",
+            ]
+        )
+        if connection["statement"]:
+            lines.extend(["", markdown_inline(connection["statement"])])
+        for evidence in connection["evidence"]:
+            span = "\n> ".join(evidence["span"].splitlines())
+            lines.extend(["", f"> {span}"])
+            source = evidence.get("source")
+            if source:
+                source_text = markdown_inline(source.get("title") or source.get("id"))
+                if source.get("url"):
+                    source_text = f"{source_text} — <{source['url']}>"
+                lines.extend(["", f"Source: {source_text}"])
+
+    next_offset = connections["offset"] + len(items)
+    if next_offset < total:
+        next_url = api_url(
+            "/api/fetch",
+            offset=next_offset,
+            limit=connections["limit"],
+            format="markdown",
+        )
+        lines.extend(["", f"Next connections: <{next_url}>"])
+    return "\n".join(lines)
+
+
+def fetched_object_payload(row: sqlite3.Row, identifiers: list[dict]) -> dict:
+    return {
+        **search_payload(row),
+        "text": row["content"],
+        "metadata": json.loads(row["properties"] or "{}"),
+        "identifiers": identifiers,
+    }
 
 
 def identifiers_for(database: sqlite3.Connection, object_ids: list[str]) -> dict[str, list[dict]]:
@@ -157,7 +393,13 @@ def evidence_for(database: sqlite3.Connection, connection_ids: list[str]) -> dic
             sorted(document_ids),
         ).fetchall()
         source_routes = {
-            row["object_id"]: {"label": row["label"], "path": row["path"]}
+            row["object_id"]: {
+                "id": row["object_id"],
+                "title": row["label"],
+                "label": row["label"],
+                "url": absolute_url(row["path"]),
+                "path": row["path"],
+            }
             for row in route_rows
         }
 
@@ -165,15 +407,131 @@ def evidence_for(database: sqlite3.Connection, connection_ids: list[str]) -> dic
     for row, document_id in prepared:
         source = source_routes.get(document_id)
         if not source and row["source_label"]:
-            source = {"label": row["source_label"], "path": ""}
+            source = {
+                "title": row["source_label"],
+                "label": row["source_label"],
+                "url": "",
+                "path": "",
+            }
         grouped[row["connection_id"]].append(
             {"span": row["literal"], "source": source}
         )
     return grouped
 
 
+def connections_for(
+    database: sqlite3.Connection,
+    object_id: str,
+    limit: int,
+    offset: int,
+) -> tuple[list[dict], int]:
+    total = database.execute(
+        """
+        SELECT COUNT(*)
+        FROM connections
+        WHERE source_id = ? OR target_id = ?
+        """,
+        (object_id, object_id),
+    ).fetchone()[0]
+    rows = database.execute(
+        f"""
+        SELECT
+          edge.id AS connection_id,
+          edge.source_id,
+          edge.target_id,
+          edge.statement,
+          neighbor.id,
+          neighbor.kind,
+          neighbor.label,
+          neighbor.description,
+          neighbor.url
+        FROM connections edge
+        JOIN objects neighbor ON neighbor.id = CASE
+          WHEN edge.source_id = ? THEN edge.target_id
+          ELSE edge.source_id
+        END
+        WHERE edge.source_id = ? OR edge.target_id = ?
+        ORDER BY {CONNECTION_KIND_ORDER_SQL}, neighbor.label COLLATE NOCASE, edge.id
+        LIMIT ? OFFSET ?
+        """,
+        (object_id, object_id, object_id, limit, offset),
+    ).fetchall()
+    evidence = evidence_for(database, [row["connection_id"] for row in rows])
+    items = []
+    for row in rows:
+        public_evidence = []
+        for item in evidence.get(row["connection_id"], []):
+            source = item.get("source")
+            public_source = None
+            if source:
+                public_source = {
+                    key: value
+                    for key, value in {
+                        "id": source.get("id"),
+                        "title": source.get("title") or source.get("label"),
+                        "url": source.get("url"),
+                    }.items()
+                    if value
+                }
+            public_evidence.append({"span": item["span"], "source": public_source})
+        items.append(
+            {
+                "id": row["connection_id"],
+                "direction": (
+                    "outgoing" if row["source_id"] == object_id else "incoming"
+                ),
+                "object": search_payload(row),
+                "statement": row["statement"],
+                "evidence": public_evidence,
+            }
+        )
+    return items, total
+
+
 def create_app() -> Flask:
     app = Flask(__name__, static_folder=None)
+
+    @app.after_request
+    def add_discovery_headers(response: Response) -> Response:
+        links = []
+        is_agent_entrypoint = request.path.startswith("/api/") or (
+            response.mimetype == "text/html"
+        )
+        if request.path != "/llms.txt" and is_agent_entrypoint:
+            links.append(
+                f'<{SITE_ORIGIN}/llms.txt>; rel="describedby"; '
+                'type="text/markdown"'
+            )
+
+        if request.path in {"/api/search", "/api/fetch"}:
+            response.vary.add("Accept")
+            if response.mimetype != "text/markdown":
+                links.append(
+                    f'<{api_url(request.path, format="markdown")}>; '
+                    'rel="alternate"; type="text/markdown"'
+                )
+        elif response.mimetype == "text/html":
+            try:
+                with connect() as database:
+                    row = database.execute(
+                        "SELECT id FROM objects WHERE url = ? LIMIT 1",
+                        (request.path,),
+                    ).fetchone()
+            except (RuntimeError, sqlite3.Error):
+                row = None
+            if row:
+                parameters = urlencode({"id": row["id"], "format": "markdown"})
+                links.append(
+                    f'<{SITE_ORIGIN}/api/fetch?{parameters}>; '
+                    'rel="alternate"; type="text/markdown"'
+                )
+
+        if links:
+            current = response.headers.get("Link")
+            response.headers["Link"] = ", ".join(
+                [*([] if current is None else [current]), *links]
+            )
+        return response
 
     @app.get("/healthz")
     def health() -> tuple[dict, int]:
@@ -199,37 +557,165 @@ def create_app() -> Flask:
     @app.get("/api/search")
     def search():
         query = request.args.get("q", "").strip()
-        if not query:
-            return jsonify({"items": []})
         requested_kind = request.args.get("kind", "").strip()
         object_kind = ROUTE_KIND_TO_OBJECT_KIND.get(requested_kind, requested_kind)
         if object_kind and object_kind not in PUBLIC_KINDS:
-            abort(400, description="Unknown object kind.")
-        limit = min(max(request.args.get("limit", 20, type=int), 1), 50)
-        tokens = re.findall(r"[\w]+", query, flags=re.UNICODE)
-        if not tokens:
-            return jsonify({"items": []})
-        match_query = " AND ".join(f'"{token.replace(chr(34), chr(34) * 2)}"*' for token in tokens)
+            return (
+                jsonify(
+                    {
+                        "error": "Unknown object kind.",
+                        "supported_kinds": sorted(PUBLIC_KINDS),
+                    }
+                ),
+                400,
+            )
+        if not query and not object_kind:
+            return (
+                jsonify(
+                    {
+                        "error": "Provide q to search or kind to list a collection.",
+                        "example": "/api/search?kind=post",
+                    }
+                ),
+                400,
+            )
+        try:
+            representation = requested_representation()
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 400
 
-        sql = """
-            SELECT o.id, o.kind, o.label, o.description, r.path, bm25(search_fts) AS score
-            FROM search_fts
-            JOIN objects o ON o.id = search_fts.object_id
-            JOIN routes r ON r.object_id = o.id
-            WHERE search_fts MATCH ?
-        """
-        parameters: list[object] = [match_query]
-        if object_kind:
-            sql += " AND o.kind = ?"
-            parameters.append(object_kind)
-        sql += " ORDER BY score, o.label LIMIT ?"
-        parameters.append(limit)
+        requested_limit = request.args.get("limit", type=int)
+        requested_offset = request.args.get("offset", type=int)
+        limit = min(max(20 if requested_limit is None else requested_limit, 1), 50)
+        offset = max(0 if requested_offset is None else requested_offset, 0)
+        rows = []
+        total = 0
 
         with connect() as database:
-            rows = database.execute(sql, parameters).fetchall()
-            identifiers = identifiers_for(database, [row["id"] for row in rows])
-            items = [object_payload(row, identifiers.get(row["id"])) for row in rows]
-        return jsonify({"items": items})
+            if query:
+                tokens = re.findall(r"[\w]+", query, flags=re.UNICODE)
+                if tokens:
+                    match_query = " AND ".join(
+                        f'"{token.replace(chr(34), chr(34) * 2)}"*'
+                        for token in tokens
+                    )
+                    source_sql = """
+                        FROM search_fts
+                        JOIN objects o ON o.id = search_fts.object_id
+                        WHERE search_fts MATCH ?
+                    """
+                    parameters: list[object] = [match_query]
+                    if object_kind:
+                        source_sql += " AND o.kind = ?"
+                        parameters.append(object_kind)
+                    total = database.execute(
+                        f"SELECT COUNT(*) {source_sql}", parameters
+                    ).fetchone()[0]
+                    rows = database.execute(
+                        f"""
+                        SELECT
+                          o.id,
+                          o.kind,
+                          o.label,
+                          o.description,
+                          o.url,
+                          bm25(search_fts) AS score
+                        {source_sql}
+                        ORDER BY score, o.label COLLATE NOCASE, o.id
+                        LIMIT ? OFFSET ?
+                        """,
+                        [*parameters, limit, offset],
+                    ).fetchall()
+            else:
+                total = database.execute(
+                    "SELECT COUNT(*) FROM objects WHERE kind = ?", (object_kind,)
+                ).fetchone()[0]
+                order_sql = (
+                    "COALESCE(json_extract(properties, '$.date'), '') DESC, "
+                    "label COLLATE NOCASE, id"
+                    if object_kind == "post"
+                    else "label COLLATE NOCASE, id"
+                )
+                rows = database.execute(
+                    f"""
+                    SELECT id, kind, label, description, url
+                    FROM objects
+                    WHERE kind = ?
+                    ORDER BY {order_sql}
+                    LIMIT ? OFFSET ?
+                    """,
+                    (object_kind, limit, offset),
+                ).fetchall()
+
+        items = [search_payload(row) for row in rows]
+        payload = {
+            "items": items,
+            "limit": limit,
+            "offset": offset,
+            "total": total,
+        }
+        if representation == "markdown":
+            return markdown_response(
+                search_markdown(
+                    items,
+                    query=query,
+                    kind=object_kind,
+                    limit=limit,
+                    offset=offset,
+                    total=total,
+                )
+            )
+        return jsonify(payload)
+
+    @app.get("/api/fetch")
+    def fetch():
+        object_id = request.args.get("id", "").strip()
+        if not object_id:
+            return (
+                jsonify(
+                    {
+                        "error": "Missing object id.",
+                        "example": "/api/fetch?id=post:example",
+                    }
+                ),
+                400,
+            )
+        try:
+            representation = requested_representation()
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 400
+
+        requested_limit = request.args.get("limit", type=int)
+        requested_offset = request.args.get("offset", type=int)
+        limit = min(max(100 if requested_limit is None else requested_limit, 1), 200)
+        offset = max(0 if requested_offset is None else requested_offset, 0)
+
+        with connect() as database:
+            row = database.execute(
+                """
+                SELECT id, kind, label, description, content, url, properties
+                FROM objects
+                WHERE id = ?
+                """,
+                (object_id,),
+            ).fetchone()
+            if not row:
+                return jsonify({"error": "Object not found."}), 404
+            identifiers = identifiers_for(database, [object_id]).get(object_id, [])
+            connections, total = connections_for(database, object_id, limit, offset)
+
+        payload = {
+            "object": fetched_object_payload(row, identifiers),
+            "connections": {
+                "items": connections,
+                "limit": limit,
+                "offset": offset,
+                "total": total,
+            },
+        }
+        if representation == "markdown":
+            return markdown_response(fetch_markdown(payload))
+        return jsonify(payload)
 
     @app.get("/api/objects/<route_kind>/<slug>")
     def fetch_object(route_kind: str, slug: str):
@@ -295,7 +781,7 @@ def create_app() -> Flask:
                 END
                 JOIN routes ON routes.object_id = neighbor.id
                 WHERE (edge.source_id = ? OR edge.target_id = ?){kind_filter}
-                ORDER BY neighbor.kind, neighbor.label, edge.id
+                ORDER BY {CONNECTION_KIND_ORDER_SQL}, neighbor.label COLLATE NOCASE, edge.id
                 LIMIT ? OFFSET ?
                 """,
                 parameters,
@@ -316,14 +802,30 @@ def create_app() -> Flask:
                     }
                 )
 
-        relations.sort(
-            key=lambda item: (
-                KIND_ORDER.get(item["object"]["kind"], 999),
-                item["object"]["label"].casefold(),
-                item["id"],
-            )
-        )
         return jsonify({"items": relations, "limit": limit, "offset": offset, "total": count})
+
+    @app.get("/sitemap.xml")
+    def sitemap():
+        paths = {"/", "/blog.html", "/links.html", "/publications.html"}
+        with connect() as database:
+            paths.update(
+                row["url"]
+                for row in database.execute(
+                    "SELECT url FROM objects WHERE url LIKE '/%'"
+                )
+            )
+        locations = "".join(
+            f"<url><loc>{escape(absolute_url(path))}</loc></url>"
+            for path in sorted(paths)
+        )
+        response = Response(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            f"{locations}</urlset>",
+            mimetype="application/xml",
+        )
+        response.headers["Cache-Control"] = "public, max-age=3600"
+        return response
 
     @app.get("/object.html")
     def legacy_object_route():

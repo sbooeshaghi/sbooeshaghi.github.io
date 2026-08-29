@@ -10,7 +10,9 @@ import re
 import sqlite3
 import unicodedata
 from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROUTE_KINDS = {
@@ -23,6 +25,127 @@ ROUTE_KINDS = {
     "source_document": "source",
 }
 MAX_SLUG_LENGTH = 80
+PUBLIC_PROPERTY_KEYS = {
+    "work": {"aliases", "slug", "version_ids"},
+    "publication": {
+        "aliases",
+        "authors",
+        "date",
+        "document_id",
+        "doi",
+        "url",
+        "venue",
+        "work_id",
+        "year",
+    },
+    "person": {"aliases"},
+    "result": {"result_position", "source_publication_id", "source_work_id"},
+    "claim": {"claim_position", "source_publication_id", "source_work_id"},
+    "software": {"aliases", "descriptions"},
+    "source_document": {"document_kind", "page_count", "source_kind", "version_id"},
+}
+
+
+class PostListParser(HTMLParser):
+    """Read the accepted list of published posts from blog.html."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.posts: list[dict[str, str]] = []
+        self.current: dict[str, str | list[str]] | None = None
+        self.fields: list[str | None] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        classes = set((attributes.get("class") or "").split())
+        if self.current is None:
+            if tag == "a" and "post-card" in classes:
+                self.current = {
+                    "path": attributes.get("href") or "",
+                    "title": [],
+                    "description": [],
+                    "date": "",
+                }
+                self.fields = [None]
+            return
+
+        field = self.fields[-1]
+        if "post-card-title" in classes:
+            field = "title"
+        elif "post-card-summary" in classes:
+            field = "description"
+        elif "post-card-date" in classes:
+            field = "date_text"
+            self.current["date"] = attributes.get("datetime") or ""
+            self.current["date_text"] = []
+        self.fields.append(field)
+
+    def handle_data(self, data: str) -> None:
+        if self.current is None or not self.fields or not self.fields[-1]:
+            return
+        field = self.fields[-1]
+        values = self.current.setdefault(field, [])
+        if isinstance(values, list):
+            values.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.current is None:
+            return
+        if self.fields:
+            self.fields.pop()
+        if tag == "a" and not self.fields:
+            post = {
+                key: " ".join(" ".join(value).split()) if isinstance(value, list) else value
+                for key, value in self.current.items()
+            }
+            self.posts.append(post)
+            self.current = None
+
+
+class VisibleTextParser(HTMLParser):
+    """Extract useful visible text from legacy HTML-only posts."""
+
+    SKIPPED = {"head", "script", "style", "nav", "svg"}
+    BLOCKS = {
+        "article",
+        "blockquote",
+        "br",
+        "div",
+        "figcaption",
+        "h1",
+        "h2",
+        "h3",
+        "li",
+        "p",
+        "pre",
+        "section",
+        "td",
+        "th",
+        "tr",
+    }
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+        self.skipped_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in self.SKIPPED:
+            self.skipped_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self.SKIPPED and self.skipped_depth:
+            self.skipped_depth -= 1
+        elif not self.skipped_depth and tag in self.BLOCKS:
+            self.parts.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if not self.skipped_depth:
+            self.parts.append(data)
+
+    def text(self) -> str:
+        lines = [" ".join(line.split()) for line in "".join(self.parts).splitlines()]
+        return "\n".join(line for line in lines if line)
 
 
 def slugify(value: str) -> str:
@@ -64,6 +187,148 @@ def json_text(value: object) -> str:
     return json.dumps(value or {}, separators=(",", ":"), ensure_ascii=False)
 
 
+def public_graph_properties(obj: dict) -> dict:
+    properties = obj.get("properties") or {}
+    return {
+        key: properties[key]
+        for key in sorted(PUBLIC_PROPERTY_KEYS.get(obj["kind"], set()))
+        if key in properties
+    }
+
+
+def content_id(kind: str, identity: str) -> str:
+    digest = hashlib.sha256(identity.encode()).hexdigest()[:20]
+    return f"{kind}:{digest}"
+
+
+def excerpt(value: str, limit: int = 240) -> str:
+    cleaned = " ".join(value.split())
+    if len(cleaned) <= limit:
+        return cleaned
+    return f"{cleaned[: limit - 1].rstrip()}…"
+
+
+def markdown_body(value: str) -> str:
+    match = re.match(r"\A---\s*\r?\n.*?\r?\n---\s*\r?\n", value, flags=re.DOTALL)
+    return value[match.end() :].strip() if match else value.strip()
+
+
+def public_file(site_root: Path, public_path: str) -> Path:
+    relative = urlsplit(public_path).path.lstrip("/")
+    candidate = (site_root / relative).resolve()
+    if candidate != site_root and site_root not in candidate.parents:
+        raise ValueError(f"Public path leaves the site root: {public_path}")
+    return candidate
+
+
+def published_post_objects(site_root: Path) -> list[dict]:
+    parser = PostListParser()
+    parser.feed((site_root / "blog.html").read_text())
+    objects = []
+    for post in parser.posts:
+        path = f"/{urlsplit(post['path']).path.lstrip('/')}"
+        html_path = public_file(site_root, path)
+        if not html_path.is_file():
+            raise ValueError(f"Published post is missing: {path}")
+        markdown_path = html_path.with_suffix(".md")
+        if markdown_path.is_file():
+            content = markdown_body(markdown_path.read_text())
+            content_type = "text/markdown"
+        else:
+            text_parser = VisibleTextParser()
+            text_parser.feed(html_path.read_text())
+            content = text_parser.text()
+            content_type = "text/plain"
+        slug = html_path.stem
+        objects.append(
+            {
+                "id": f"post:{slug}",
+                "kind": "post",
+                "label": post["title"],
+                "description": post["description"],
+                "content": content,
+                "url": path,
+                "properties": {
+                    "date": post["date"],
+                    "content_type": content_type,
+                },
+                "identifiers": [],
+            }
+        )
+    return objects
+
+
+def curated_link_objects(site_root: Path) -> list[dict]:
+    links = json.loads((site_root / "db" / "links.json").read_text())
+    objects = []
+    for link in links:
+        url = str(link.get("url") or "").strip()
+        if not url:
+            raise ValueError("Every curated link requires a URL.")
+        alternates = link.get("alternates") or []
+        objects.append(
+            {
+                "id": content_id("link", url),
+                "kind": "link",
+                "label": str(link.get("title") or url),
+                "description": str(link.get("description") or ""),
+                "content": str(link.get("description") or ""),
+                "url": url,
+                "properties": {"alternates": alternates} if alternates else {},
+                "identifiers": [
+                    {"namespace": "url", "value": item}
+                    for item in [url, *(alternate.get("url") for alternate in alternates)]
+                    if item
+                ],
+            }
+        )
+    return objects
+
+
+def quote_objects(site_root: Path) -> list[dict]:
+    quotes = json.loads((site_root / "db" / "quotes.json").read_text())
+    objects = []
+    for quote in quotes:
+        text = str(quote.get("text") or "").strip()
+        origin = str(quote.get("origin") or "Unknown origin").strip()
+        url = str(quote.get("url") or "").strip()
+        if not text:
+            raise ValueError("Every quote requires literal text.")
+        objects.append(
+            {
+                "id": content_id("quote", f"{text}\0{url}"),
+                "kind": "quote",
+                "label": origin,
+                "description": excerpt(text),
+                "content": text,
+                "url": url or "/links.html",
+                "properties": {
+                    key: value
+                    for key, value in {
+                        "origin": origin,
+                        "format": quote.get("format"),
+                    }.items()
+                    if value
+                },
+                "identifiers": (
+                    [{"namespace": "url", "value": url}] if url else []
+                ),
+            }
+        )
+    return objects
+
+
+def site_content_objects(site_root: Path | None) -> list[dict]:
+    if site_root is None:
+        return []
+    root = site_root.resolve()
+    return [
+        *published_post_objects(root),
+        *curated_link_objects(root),
+        *quote_objects(root),
+    ]
+
+
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 
@@ -77,6 +342,8 @@ CREATE TABLE objects (
   kind TEXT NOT NULL,
   label TEXT NOT NULL,
   description TEXT NOT NULL,
+  content TEXT NOT NULL,
+  url TEXT NOT NULL,
   properties TEXT NOT NULL
 );
 
@@ -119,7 +386,8 @@ CREATE TABLE routes (
   object_id TEXT NOT NULL UNIQUE REFERENCES objects(id) ON DELETE CASCADE
 );
 
-CREATE INDEX objects_kind_idx ON objects(kind);
+CREATE INDEX objects_kind_label_idx ON objects(kind, label COLLATE NOCASE, id);
+CREATE INDEX objects_url_idx ON objects(url);
 CREATE INDEX identifiers_lookup_idx ON identifiers(namespace, value);
 CREATE INDEX connections_source_idx ON connections(source_id);
 CREATE INDEX connections_target_idx ON connections(target_id);
@@ -130,15 +398,50 @@ CREATE VIRTUAL TABLE search_fts USING fts5(
   object_id UNINDEXED,
   kind UNINDEXED,
   label,
-  description
+  description,
+  content,
+  identifiers
 );
 """
 
 
-def build(source_path: Path, output_path: Path) -> None:
+def build(
+    source_path: Path,
+    output_path: Path,
+    site_root: Path | None = None,
+) -> None:
     graph = json.loads(source_path.read_text())
-    objects = graph.get("objects", [])
-    routes = route_candidates(objects)
+    graph_objects = graph.get("objects", [])
+    routes = route_candidates(graph_objects)
+    public_objects = []
+
+    for obj in graph_objects:
+        label = str(obj.get("label") or "")
+        description = (
+            ""
+            if obj["kind"] == "source_document"
+            else str(obj.get("description") or "")
+        )
+        properties = obj.get("properties") or {}
+        public_properties = public_graph_properties(obj)
+        route = routes.get(obj["id"])
+        url = f"/{route[0]}/{route[1]}" if route else ""
+        public_objects.append(
+            {
+                "id": obj["id"],
+                "kind": obj["kind"],
+                "label": label,
+                "description": description,
+                "content": "" if obj["kind"] == "source_document" else description or label,
+                "url": url,
+                "properties": public_properties,
+                "identifiers": properties.get("identifiers") or [],
+                "route": route,
+            }
+        )
+
+    content_objects = site_content_objects(site_root)
+    public_objects.extend(content_objects)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = output_path.with_suffix(f"{output_path.suffix}.tmp")
@@ -149,51 +452,51 @@ def build(source_path: Path, output_path: Path) -> None:
         connection.executescript(SCHEMA)
         connection.execute(
             "INSERT INTO metadata(key, value) VALUES (?, ?)",
-            ("schema_version", "site-index-v1"),
+            ("schema_version", "site-index-v2"),
         )
         connection.execute(
             "INSERT INTO metadata(key, value) VALUES (?, ?)",
             ("source_schema_version", str(graph.get("schema_version", ""))),
         )
 
-        for obj in objects:
-            properties = obj.get("properties") or {}
-            public_properties = {}
-            if obj["kind"] == "work" and properties.get("slug"):
-                public_properties["slug"] = properties["slug"]
+        for obj in public_objects:
             connection.execute(
-                "INSERT INTO objects VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (
                     obj["id"],
                     obj["kind"],
-                    str(obj.get("label") or ""),
-                    ""
-                    if obj["kind"] == "source_document"
-                    else str(obj.get("description") or ""),
-                    json_text(public_properties),
+                    obj["label"],
+                    obj["description"],
+                    obj["content"],
+                    obj["url"],
+                    json_text(obj.get("properties")),
                 ),
             )
-            for identifier in properties.get("identifiers", []):
+            public_identifiers = []
+            for identifier in obj.get("identifiers") or []:
                 namespace = str(identifier.get("namespace") or "")
                 value = str(identifier.get("value") or "")
                 if namespace and namespace != "local" and value:
+                    public_identifiers.append(value)
                     connection.execute(
                         "INSERT OR IGNORE INTO identifiers VALUES (?, ?, ?)",
                         (obj["id"], namespace, value),
                     )
-            if obj["id"] in routes:
-                route_kind, slug = routes[obj["id"]]
+            if obj.get("route"):
+                route_kind, slug = obj["route"]
                 connection.execute(
                     "INSERT INTO routes VALUES (?, ?, ?, ?)",
                     (f"/{route_kind}/{slug}", route_kind, slug, obj["id"]),
                 )
             connection.execute(
-                "INSERT INTO search_fts VALUES (?, ?, ?, ?)",
+                "INSERT INTO search_fts VALUES (?, ?, ?, ?, ?, ?)",
                 (
                     obj["id"],
                     obj["kind"],
-                    str(obj.get("label") or ""),
-                    str(obj.get("description") or ""),
+                    obj["label"],
+                    obj["description"],
+                    obj["content"],
+                    " ".join([obj["url"], *public_identifiers]),
                 ),
             )
 
@@ -256,7 +559,8 @@ def build(source_path: Path, output_path: Path) -> None:
 
     temporary_path.replace(output_path)
     print(
-        f"Built {output_path} with {len(objects)} objects, "
+        f"Built {output_path} with {len(public_objects)} objects "
+        f"({len(graph_objects)} scientific and {len(content_objects)} site content), "
         f"{len(graph.get('connections', []))} connections, and {len(routes)} routes."
     )
 
@@ -265,8 +569,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=Path("db/resource-index.json"))
     parser.add_argument("--output", type=Path, default=Path("build/site-index.sqlite"))
+    parser.add_argument("--site-root", type=Path, default=Path("."))
     args = parser.parse_args()
-    build(args.source, args.output)
+    build(args.source, args.output, args.site_root)
 
 
 if __name__ == "__main__":

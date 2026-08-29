@@ -7,9 +7,38 @@ indexing or agent pipeline.
 ## Runtime boundary
 
 `db/resource-index.json` is the accepted public graph snapshot. The Docker build
-converts it into a site-specific SQLite database, stages public frontend assets,
-and packages both with the website API. Local papers, extracted text, and index
-generation tools are not part of the image.
+combines it with the site's already-public posts, links, and quotes in a
+site-specific SQLite database, stages public frontend assets, and packages both
+with the website API. Local papers, extracted text, and index generation tools
+are not part of the image.
+
+## Public object contract
+
+Every public item is an object. Scientific objects, published posts, curated
+links, and quotes use the same two read-only operations:
+
+```text
+GET /api/search?q=<query>&kind=<optional-kind>&limit=<limit>&offset=<offset>
+GET /api/search?kind=<kind>&limit=<limit>&offset=<offset>
+GET /api/fetch?id=<object-id>&limit=<connection-limit>&offset=<connection-offset>
+```
+
+Search returns only `id`, `kind`, `title`, `description`, and `url` per result,
+plus page-level `limit`, `offset`, and `total`. A kind without a query enumerates
+that collection. Fetch returns the same object envelope with full `text`, a
+safe public `metadata` projection, public `identifiers`, and paginated grounded
+connections. The `url` is the preferred human or citation location and may be
+an external source for a curated link or quote.
+
+JSON is the default representation. Send `Accept: text/markdown` or add
+`format=markdown` to either operation for compact Markdown with direct fetch and
+pagination links. The supported kinds are `work`, `publication`, `person`,
+`result`, `claim`, `software`, `source_document`, `post`, `link`, and `quote`.
+
+`llms.txt` links directly to each Markdown collection. HTTP `Link` headers point
+agents from responses to that description and, where available, to the
+Markdown representation of the same indexed object. `sitemap.xml` contains the
+internal human-readable URLs from the same database.
 
 ## Local development
 

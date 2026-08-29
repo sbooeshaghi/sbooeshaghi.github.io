@@ -13,13 +13,47 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_builder():
-    path = ROOT / "scripts" / "build-site-db.py"
-    spec = importlib.util.spec_from_file_location("build_site_db", path)
+def load_script(name: str):
+    path = ROOT / "scripts" / name
+    module_name = name.removesuffix(".py").replace("-", "_")
+    spec = importlib.util.spec_from_file_location(module_name, path)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader
     spec.loader.exec_module(module)
     return module
+
+
+def load_builder():
+    return load_script("build-site-db.py")
+
+
+class StageTest(unittest.TestCase):
+    def test_stage_excludes_raw_post_markdown(self):
+        stager = load_script("stage-site.py")
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "source"
+            destination = Path(temporary) / "destination"
+            source.mkdir()
+            (destination / "posts").mkdir(parents=True)
+            (destination / "posts" / "stale.md").write_text("stale private draft")
+            (destination / "stale.txt").write_text("stale public file")
+            for name in stager.ROOT_FILES:
+                (source / name).write_text(name)
+            for name in stager.PUBLIC_DIRECTORIES:
+                (source / name).mkdir()
+                (source / name / "public.txt").write_text("public")
+            (source / "posts" / "published.html").write_text("published")
+            (source / "posts" / "draft.md").write_text("unpublished")
+            (source / "db").mkdir()
+            for name in stager.PUBLIC_DATABASE_FILES:
+                (source / "db" / name).write_text("{}")
+
+            stager.copy_site(source, destination)
+
+            self.assertTrue((destination / "posts" / "published.html").is_file())
+            self.assertFalse((destination / "posts" / "draft.md").exists())
+            self.assertFalse((destination / "posts" / "stale.md").exists())
+            self.assertFalse((destination / "stale.txt").exists())
 
 
 class SiteTest(unittest.TestCase):
@@ -31,10 +65,50 @@ class SiteTest(unittest.TestCase):
         cls.site.mkdir()
         (cls.site / "index.html").write_text("home")
         (cls.site / "object.html").write_text("object shell")
+        (cls.site / "llms.txt").write_text("# Test agent index")
         (cls.site / "works").mkdir()
         (cls.site / "works" / "test.html").write_text("rich work page")
+        (cls.site / "posts").mkdir()
+        (cls.site / "posts" / "test-post.html").write_text("published post")
+        (cls.site / "posts" / "test-post.md").write_text(
+            "---\ntitle: Test post\n---\n\nThe orchid lattice appears in this post."
+        )
+        (cls.site / "posts" / "draft.md").write_text(
+            "The unpublished axolotl theorem remains a draft."
+        )
+        (cls.site / "blog.html").write_text(
+            """
+            <a class="post-card" href="posts/test-post.html">
+              <span class="post-card-title">An Indexed Post</span>
+              <time class="post-card-date" datetime="2026-08-28">August 28, 2026</time>
+              <span class="post-card-summary">A concise post description.</span>
+            </a>
+            """
+        )
         (cls.site / "db").mkdir()
         (cls.site / "db" / "publications.json").write_text('{"works": []}')
+        (cls.site / "db" / "links.json").write_text(
+            json.dumps(
+                [
+                    {
+                        "url": "https://example.org/marmot-observatory",
+                        "title": "Marmot Observatory",
+                        "description": "A field guide to observing alpine marmots.",
+                    }
+                ]
+            )
+        )
+        (cls.site / "db" / "quotes.json").write_text(
+            json.dumps(
+                [
+                    {
+                        "text": "The river remembers every careful stone.",
+                        "origin": "Test proverb",
+                        "url": "https://example.org/proverb",
+                    }
+                ]
+            )
+        )
 
         graph = {
             "schema_version": "resource-index-v0",
@@ -44,7 +118,14 @@ class SiteTest(unittest.TestCase):
                     "kind": "work",
                     "label": "A Test Work",
                     "description": "A compact description.",
-                    "properties": {"identifiers": [{"namespace": "local", "value": "work:test"}]},
+                    "properties": {
+                        "aliases": ["Test Work Alias"],
+                        "slug": "test",
+                        "identifiers": [
+                            {"namespace": "local", "value": "local-secret-work"}
+                        ],
+                        "provenance": ["/private/work-provenance.json"],
+                    },
                 },
                 {
                     "id": "person:test",
@@ -52,9 +133,14 @@ class SiteTest(unittest.TestCase):
                     "label": "Test Author",
                     "description": "Test Author",
                     "properties": {
+                        "aliases": ["T. Author"],
                         "identifiers": [
-                            {"namespace": "orcid", "value": "https://orcid.org/0000-0000-0000-0001"}
-                        ]
+                            {
+                                "namespace": "orcid",
+                                "value": "https://orcid.org/0000-0000-0000-0001",
+                            }
+                        ],
+                        "provenance": ["/private/person-provenance.json"],
                     },
                 },
                 {
@@ -62,14 +148,28 @@ class SiteTest(unittest.TestCase):
                     "kind": "claim",
                     "label": "The test has a grounded claim.",
                     "description": "The test has a grounded claim.",
-                    "properties": {"identifiers": [{"namespace": "local", "value": "claim:test"}]},
+                    "properties": {
+                        "claim_position": 7,
+                        "source_work_id": "work:test",
+                        "identifiers": [
+                            {"namespace": "local", "value": "local-secret-claim"}
+                        ],
+                        "provenance": ["/private/claim-provenance.json"],
+                    },
                 },
                 {
                     "id": "document:test",
                     "kind": "source_document",
                     "label": "test-source.pdf",
                     "description": "/private/source/path.txt",
-                    "properties": {"identifiers": [{"namespace": "local", "value": "document:test"}]},
+                    "properties": {
+                        "document_kind": "manuscript",
+                        "page_count": 2,
+                        "pdf_path": "/private/source/test-source.pdf",
+                        "identifiers": [
+                            {"namespace": "local", "value": "local-secret-document"}
+                        ],
+                    },
                 },
             ],
             "connections": [
@@ -109,24 +209,30 @@ class SiteTest(unittest.TestCase):
         source = cls.directory / "graph.json"
         source.write_text(json.dumps(graph))
         database = cls.directory / "site.sqlite"
-        load_builder().build(source, database)
+        load_builder().build(source, database, cls.site)
         with sqlite3.connect(database) as built:
             cls.database_text = " ".join(
                 str(value)
                 for table, column in [
                     ("objects", "description"),
+                    ("objects", "content"),
+                    ("objects", "url"),
                     ("objects", "properties"),
                     ("identifiers", "value"),
                     ("sources", "locator"),
                     ("sources", "properties"),
                     ("connections", "properties"),
                     ("evidence", "properties"),
+                    ("search_fts", "description"),
+                    ("search_fts", "content"),
+                    ("search_fts", "identifiers"),
                 ]
                 for (value,) in built.execute(f"SELECT {column} FROM {table}")
             )
 
         os.environ["SITE_ROOT"] = str(cls.site)
         os.environ["SITE_DATABASE"] = str(database)
+        os.environ["SITE_ORIGIN"] = "https://sina.bio"
         sys.path.insert(0, str(ROOT))
         from backend.app import create_app
 
@@ -161,10 +267,163 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(evidence["source"]["path"], "/source/test-source-pdf")
         self.assertNotIn("/private/", json.dumps(response.json))
 
-    def test_search(self):
-        response = self.client.get("/api/search?q=grounded+claim")
+    def test_search_uses_one_shape_for_every_public_kind(self):
+        cases = [
+            ("grounded claim", "claim"),
+            ("orchid lattice", "post"),
+            ("alpine marmots", "link"),
+            ("careful stone", "quote"),
+        ]
+        for query, kind in cases:
+            with self.subTest(kind=kind):
+                response = self.client.get(
+                    "/api/search", query_string={"q": query, "kind": kind}
+                )
+                self.assertEqual(response.status_code, 200)
+                item = response.json["items"][0]
+                self.assertEqual(item["kind"], kind)
+                self.assertEqual(
+                    set(item), {"id", "kind", "title", "description", "url"}
+                )
+
+    def test_search_lists_a_collection_without_a_query(self):
+        response = self.client.get("/api/search?kind=post")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["items"][0]["kind"], "claim")
+        self.assertEqual(response.json["total"], 1)
+        self.assertEqual(response.json["limit"], 20)
+        self.assertEqual(response.json["offset"], 0)
+        self.assertEqual(response.json["items"][0]["id"], "post:test-post")
+
+    def test_search_requires_a_query_or_collection(self):
+        response = self.client.get("/api/search")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("kind to list", response.json["error"])
+        self.assertEqual(response.json["example"], "/api/search?kind=post")
+
+    def test_search_markdown_is_compact_and_directly_fetchable(self):
+        response = self.client.get(
+            "/api/search?kind=post", headers={"Accept": "text/markdown"}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "text/markdown")
+        self.assertIn("Accept", response.headers["Vary"])
+        self.assertIn("# sina.bio search", response.text)
+        self.assertIn("ID: `post:test-post`", response.text)
+        self.assertIn(
+            "https://sina.bio/api/fetch?id=post%3Atest-post&format=markdown",
+            response.text,
+        )
+
+    def test_unpublished_post_draft_is_not_indexed(self):
+        response = self.client.get("/api/search?q=axolotl+theorem")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["items"], [])
+        self.assertEqual(response.json["total"], 0)
+
+    def test_fetch_returns_full_post_in_the_shared_object_shape(self):
+        response = self.client.get("/api/fetch?id=post:test-post")
+        self.assertEqual(response.status_code, 200)
+        obj = response.json["object"]
+        self.assertEqual(obj["kind"], "post")
+        self.assertEqual(obj["title"], "An Indexed Post")
+        self.assertIn("orchid lattice", obj["text"])
+        self.assertEqual(obj["metadata"]["content_type"], "text/markdown")
+        self.assertEqual(response.json["connections"]["total"], 0)
+
+    def test_fetch_returns_grounded_scientific_connections(self):
+        response = self.client.get("/api/fetch?id=claim:test")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["object"]["id"], "claim:test")
+        connection = response.json["connections"]["items"][0]
+        self.assertEqual(
+            connection["evidence"][0]["span"],
+            "This exact sentence supports the claim.",
+        )
+        self.assertEqual(
+            connection["evidence"][0]["source"],
+            {
+                "id": "document:test",
+                "title": "test-source.pdf",
+                "url": "https://sina.bio/source/test-source-pdf",
+            },
+        )
+
+    def test_fetch_exposes_safe_metadata_but_not_pipeline_provenance(self):
+        claim = self.client.get("/api/fetch?id=claim:test").json["object"]
+        self.assertEqual(
+            claim["metadata"],
+            {"claim_position": 7, "source_work_id": "work:test"},
+        )
+        author = self.client.get("/api/fetch?id=person:test").json["object"]
+        self.assertEqual(author["metadata"], {"aliases": ["T. Author"]})
+        self.assertEqual(
+            author["identifiers"],
+            [
+                {
+                    "namespace": "orcid",
+                    "value": "https://orcid.org/0000-0000-0000-0001",
+                }
+            ],
+        )
+        self.assertNotIn("provenance", json.dumps([claim, author]))
+
+    def test_fetch_markdown_includes_content_connections_and_evidence(self):
+        response = self.client.get(
+            "/api/fetch?id=claim:test&format=markdown"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "text/markdown")
+        self.assertIn('id: "claim:test"', response.text)
+        self.assertIn("## Content", response.text)
+        self.assertIn("## Connections (1)", response.text)
+        self.assertIn("> This exact sentence supports the claim.", response.text)
+        self.assertIn("https://sina.bio/source/test-source-pdf", response.text)
+
+    def test_connection_pagination_has_one_stable_kind_order(self):
+        full = self.client.get("/api/fetch?id=work:test&limit=2").json
+        first = self.client.get("/api/fetch?id=work:test&limit=1").json
+        second = self.client.get(
+            "/api/fetch?id=work:test&limit=1&offset=1"
+        ).json
+        self.assertEqual(
+            [item["object"]["kind"] for item in full["connections"]["items"]],
+            ["person", "claim"],
+        )
+        self.assertEqual(
+            first["connections"]["items"][0]["object"]["kind"], "person"
+        )
+        self.assertEqual(
+            second["connections"]["items"][0]["object"]["kind"], "claim"
+        )
+
+    def test_http_discovery_links_to_llms_and_markdown(self):
+        response = self.client.get("/api/search?q=orchid")
+        link = response.headers["Link"]
+        self.assertIn(
+            '<https://sina.bio/llms.txt>; rel="describedby"; type="text/markdown"',
+            link,
+        )
+        self.assertIn('rel="alternate"; type="text/markdown"', link)
+
+        page = self.client.get("/work/a-test-work")
+        self.assertIn(
+            "https://sina.bio/api/fetch?id=work%3Atest&format=markdown",
+            page.headers["Link"],
+        )
+        page.close()
+
+    def test_fetch_errors_are_json(self):
+        self.assertEqual(self.client.get("/api/fetch").status_code, 400)
+        response = self.client.get("/api/fetch?id=missing")
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json, {"error": "Object not found."})
+
+    def test_sitemap_contains_public_object_pages(self):
+        response = self.client.get("/sitemap.xml")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("https://sina.bio/work/a-test-work", response.text)
+        self.assertIn("https://sina.bio/posts/test-post.html", response.text)
+        self.assertNotIn("example.org/marmot-observatory", response.text)
 
     def test_legacy_object_route_redirects(self):
         response = self.client.get("/object.html?id=person:test")
@@ -191,7 +450,7 @@ class SiteTest(unittest.TestCase):
 
     def test_deployable_database_omits_local_paths_and_identifiers(self):
         self.assertNotIn("/private/", self.database_text)
-        self.assertNotIn("work:test", self.database_text)
+        self.assertNotIn("local-secret", self.database_text)
 
 
 if __name__ == "__main__":
