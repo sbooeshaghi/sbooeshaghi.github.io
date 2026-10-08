@@ -6,7 +6,7 @@ summary: "Decision language models can match papers directly to a scientist's st
 
 The [arXiv](https://arxiv.org/), [bioRxiv](https://www.biorxiv.org/), and [medRxiv](https://www.medrxiv.org/) are free-to-use "preprint servers" where we, scientists, can share and discover science. They connect us to other scientists, to relevant results, and ultimately [move science forward (faster than journals)](https://doi.org/10.1371/journal.pbio.3000959).
 
-But with the rise of AI-produced papers, discovering relevant work on preprint servers is increasingly challenging. arXiv [reported 40,363 submissions in September 2026](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/), nearly twice the number it received two years earlier, and identified AI-assisted production as a contributor to this growth. With so many papers, [we are drowning in data and starved for wisdom](https://www.goodreads.com/quotes/419449-we-are-drowning-in-information-while-starving-for-wisdom-the). Finding a relevant paper takes time and new papers arrive faster than we can read them. How can we stay afloat?
+But with the rise of AI-written papers, discovering relevant work on preprint servers is increasingly challenging. arXiv [reported 40,363 submissions in September 2026](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/), nearly twice the number it received two years earlier, warning that AI tools are making it easier for authors to flood repositories with low-value papers. For scientists, papers arrive faster than we can discover, read, and understand them. [We are drowning in data and starved for wisdom](https://www.goodreads.com/quotes/419449-we-are-drowning-in-information-while-starving-for-wisdom-the). How can we stay afloat?
 
 One solution is to limit the number of papers through submission caps, which is what arXiv chose to do. On October 1, it [announced a limit of two submissions per calendar month](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/) per submitter to reduce the burden on its moderators. The decision was met with criticism. Sabine Hossenfelder [predicted that papers would get longer](https://x.com/skdh/status/2105865508163658240), while others [argued that Euler would not have been able to post his work](https://x.com/predict_addict/status/2106320049422184888) were he alive today. Even if submissions slow, longer papers could leave scientists with just as much to search through.
 
@@ -14,7 +14,7 @@ A second solution is to give scientists ways to find papers relevant to their re
 
 ![Animated homepage demo showing papers being reordered as research interests change between single-cell genomics, cancer immunology, and protein design.](figures/authorlink-ranking.gif)
 
-**Figure 1**: The same papers move up or down the ranking as research interests change. Paper titles and scores are illustrative examples from the homepage demo.
+**Figure 1**: [author.link](https://author.link/) ranks papers against your expertise using a decision language model. As research interests change, paper rankings change.
 
 ## [author.link](https://author.link/) helps you find relevant papers
 
@@ -28,7 +28,7 @@ You describe your research interests (the more descriptive, the better!), and [a
 
 To test how well decision LMs rank relevant papers, I compared Jev (`jev-1.13.0`) with OpenAI's Decisions API (`gpt-6-luna`) on two benchmarks.
 
-The first benchmark consists of 66 papers that I selected to test relevance of them to a fixed description of my research interests. It contains 22 papers I coauthored, 22 keyword-matched controls, and 22 controls without those keyword matches. I use these groups as proxies for high, medium, and low relevance to my research interests, respectively. I call this Sina's Science Relevancy Benchmark (SinSciRelBench). The second benchmark is [RELISH](https://doi.org/10.1093/database/baz085), a dataset of papers judged by humans to be relevant, partially relevant, or irrelevant to other papers. I used 2,998 paper pairs to test whether the models could identify related work from their titles and abstracts.
+The first benchmark consists of 66 papers that I selected to test relevance of them to a fixed description of my research interests. It contains 22 papers I coauthored, 22 keyword-matched controls, and 22 controls without those keyword matches. I use these groups as proxies for high, medium, and low relevance to my research interests, respectively. I call this Sina's Science Relevancy Benchmark (SinSciRelBench). The second benchmark is [RELISH](https://doi.org/10.1093/database/baz085), a dataset of papers judged by humans to be relevant, partially relevant, or irrelevant to other papers.
 
 For each benchmark, both models received the same inputs and relevance criteria. I used Jev's `noul` option and OpenAI's `predicate` option to score relevance. (Note: a score of 0.8 should not be read as an established 80% chance that a reader will find the paper useful.)
 
