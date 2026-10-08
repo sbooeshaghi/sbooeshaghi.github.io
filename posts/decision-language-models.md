@@ -4,13 +4,17 @@ date: 2026-10-08
 summary: "Decision language models can match papers directly to a scientist's stated interests, helping scientists prioritize what to read."
 ---
 
-[arXiv](https://arxiv.org/), [bioRxiv](https://www.biorxiv.org/), and [medRxiv](https://www.medrxiv.org/) are free-to-use "preprint servers" where we, scientists, can share and discover science. They connect us to other scientists, to relevant results, and ultimately [move science forward (faster than journals)](https://doi.org/10.1371/journal.pbio.3000959).
+The [arXiv](https://arxiv.org/), [bioRxiv](https://www.biorxiv.org/), and [medRxiv](https://www.medrxiv.org/) are free-to-use "preprint servers" where we, scientists, can share and discover science. They connect us to other scientists, to relevant results, and ultimately [move science forward (faster than journals)](https://doi.org/10.1371/journal.pbio.3000959).
 
 But with the rise of AI-produced papers, discovering relevant work on preprint servers is increasingly challenging. arXiv [reported 40,363 submissions in September 2026](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/), nearly twice the number it received two years earlier, and identified AI-assisted production as a contributor to this growth. With so many papers, [we are drowning in data and starved for wisdom](https://www.goodreads.com/quotes/419449-we-are-drowning-in-information-while-starving-for-wisdom-the). Finding a relevant paper takes time and new papers arrive faster than we can read them. How can we stay afloat?
 
-One solution is to limit paper production through submission caps, which is what arXiv chose to do. On October 1, it [announced a limit of two submissions per calendar month](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/) per submitter to reduce the burden on its moderators. The decision was met with criticism. Sabine Hossenfelder [predicted that papers would get longer](https://x.com/skdh/status/2105865508163658240), while others [argued that Euler would not have been able to post his work](https://x.com/predict_addict/status/2106320049422184888) were he alive today. Even if submissions slow, longer papers could leave scientists with just as much to search through.
+One solution is to limit the number of papers through submission caps, which is what arXiv chose to do. On October 1, it [announced a limit of two submissions per calendar month](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/) per submitter to reduce the burden on its moderators. The decision was met with criticism. Sabine Hossenfelder [predicted that papers would get longer](https://x.com/skdh/status/2105865508163658240), while others [argued that Euler would not have been able to post his work](https://x.com/predict_addict/status/2106320049422184888) were he alive today. Even if submissions slow, longer papers could leave scientists with just as much to search through.
 
 A second solution is to give scientists ways to find papers relevant to their research interests. Tools such as [arXiv Sanity](https://github.com/karpathy/arxiv-sanity-lite), [Scholar Inbox](https://arxiv.org/abs/2504.08385), and [Prompts & Papers](https://promptsandpapers.com/) already offer personalized paper recommendations with techniques like TF-IDF and learned paper embeddings. I hypothesized that decision language models could match papers directly to a scientist's stated interests with comparable or better accuracy, while remaining fast and inexpensive. I built [author.link](https://author.link/) to test this idea and help scientists prioritize what to read.
+
+![Animated homepage demo showing papers being reordered as research interests change between single-cell genomics, cancer immunology, and protein design.](figures/authorlink-ranking.gif)
+
+**Figure 1**: The same papers move up or down the ranking as research interests change. Paper titles and scores are illustrative examples from the homepage demo.
 
 ## [author.link](https://author.link/) helps you find relevant papers
 
@@ -30,7 +34,7 @@ For each benchmark, both models received the same inputs and relevance criteria.
 
 ![A and B: Jev score distributions for SinSciRelBench and RELISH, ordered from low to high relevance. C: SinSciRelBench Jev versus OpenAI scores, with marginal histograms and Spearman correlation.](figures/decision-language-models-figure-1.png)
 
-**Figure 1**: A and B: Jev score distributions for SinSciRelBench and RELISH, ordered from low to high relevance. Boxes show the median and interquartile range; dots show individual scores. C: Jev versus OpenAI scores for SinSciRelBench, with marginal histograms.
+**Figure 2**: A and B: Jev score distributions for SinSciRelBench and RELISH, ordered from low to high relevance. Boxes show the median and interquartile range; dots show individual scores. C: Jev versus OpenAI scores for SinSciRelBench, with marginal histograms.
 
 Jev and OpenAI's Decisions API largely agreed on the relevance ordering of papers in SinSciRelBench (Spearman correlation 0.945). For separating my papers from the keyword-unmatched controls, Jev achieved an ROC AUC of 0.981 and OpenAI achieved 0.915. Including both control groups made the comparison slightly harder (the AUCs were 0.938 and 0.893, respectively). Interestingly, both models also ranked a keyword-matched control paper, [Gravlax](https://doi.org/10.64898/2026.09.18.752708), highly (0.92 for Jev and 0.98 for OpenAI). Turns out, this paper was authored by Professor Rob Patro, [whose work greatly overlaps with mine](https://www.biorxiv.org/content/10.1101/2021.01.25.428188v2)!
 
