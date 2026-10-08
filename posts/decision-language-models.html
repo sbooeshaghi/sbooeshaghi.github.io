@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-6P1ZQ0CC8F"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-6P1ZQ0CC8F");
+    </script>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Decision language models can match papers directly to a scientist's stated interests, helping scientists prioritize what to read."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <title>A lifejacket for scientists drowning in papers | Sina Booeshaghi</title>
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../blog.html">Blog</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current">A lifejacket for scientists drowning in papers</span>
+    </nav>
+    <article class="post-content">
+      <h1>A lifejacket for scientists drowning in papers</h1>
+      <p class="post-meta">By A. Sina Booeshaghi &middot; October 8, 2026</p>
+
+      <p>
+        <a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>,
+        <a href="https://www.biorxiv.org/" target="_blank" rel="noopener">bioRxiv</a>, and
+        <a href="https://www.medrxiv.org/" target="_blank" rel="noopener">medRxiv</a>
+        are free-to-use "preprint servers" where we, scientists, can share and discover science. They connect us to other scientists, to relevant results, and ultimately
+        <a href="https://doi.org/10.1371/journal.pbio.3000959" target="_blank" rel="noopener">move science forward (faster than journals)</a>.
+      </p>
+
+      <p>
+        But with the rise of AI-produced papers, discovering relevant work on preprint servers is increasingly challenging. arXiv
+        <a href="https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/" target="_blank" rel="noopener">reported 40,363 submissions in September 2026</a>,
+        nearly twice the number it received two years earlier, and identified AI-assisted production as a contributor to this growth. With so many papers,
+        <a href="https://www.goodreads.com/quotes/419449-we-are-drowning-in-information-while-starving-for-wisdom-the" target="_blank" rel="noopener">we are drowning in data and starved for wisdom</a>.
+        Finding a relevant paper takes time and new papers arrive faster than we can read them. How can we stay afloat?
+      </p>
+
+      <p>
+        One solution is to limit paper production through submission caps, which is what arXiv chose to do. On October 1, it
+        <a href="https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/" target="_blank" rel="noopener">announced a limit of two submissions per calendar month</a>
+        per submitter to reduce the burden on its moderators. The decision was met with criticism. Sabine Hossenfelder
+        <a href="https://x.com/skdh/status/2105865508163658240" target="_blank" rel="noopener">predicted that papers would get longer</a>,
+        while others
+        <a href="https://x.com/predict_addict/status/2106320049422184888" target="_blank" rel="noopener">argued that Euler would not have been able to post his work</a>
+        were he alive today. Even if submissions slow, longer papers could leave scientists with just as much to search through.
+      </p>
+
+      <p>
+        A second solution is to give scientists ways to find papers relevant to their research interests. Tools such as
+        <a href="https://github.com/karpathy/arxiv-sanity-lite" target="_blank" rel="noopener">arXiv Sanity</a>,
+        <a href="https://arxiv.org/abs/2504.08385" target="_blank" rel="noopener">Scholar Inbox</a>, and
+        <a href="https://promptsandpapers.com/" target="_blank" rel="noopener">Prompts &amp; Papers</a>
+        already offer personalized paper recommendations with techniques like TF-IDF and learned paper embeddings. I hypothesized that decision language models could match papers directly to a scientist's stated interests with comparable or better accuracy, while remaining fast and inexpensive. I built
+        <a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        to test this idea and help scientists prioritize what to read.
+      </p>
+
+      <h2><a href="https://author.link/" target="_blank" rel="noopener">author.link</a> helps you find relevant papers</h2>
+
+      <p>
+        You describe your research interests (the more descriptive, the better!), and
+        <a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        ranks new papers from bioRxiv, medRxiv, and arXiv by their estimated relevance to you. It checks for new papers every four hours and scores them as they arrive. (You can also opt in to a daily email with a short list of relevant papers.)
+      </p>
+
+      <p>
+        <a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        uses a decision language model (LM) to rank papers. Rather than relying on an LLM to summarize papers and leave you to filter the summaries, a decision LM scores their relevance directly. Given your research interests and a paper's title and abstract, the model returns an estimated probability that the paper is relevant to you.
+        <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank" rel="noopener">Typesafe's Jev</a>
+        provides this interface, as do
+        <a href="https://developers.openai.com/api/docs/guides/decisions" target="_blank" rel="noopener">OpenAI's Decisions API</a>
+        and open-weight models such as
+        <a href="https://huggingface.co/convaiinnovations/laya" target="_blank" rel="noopener">Laya</a>
+        and
+        <a href="https://huggingface.co/Cloudflare/clef" target="_blank" rel="noopener">Cloudflare's Clef</a>.
+      </p>
+
+      <p>
+        <a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        intentionally does not evaluate scientific quality; it's simply a filter for relevance to your interests. A paper can be excellent and completely irrelevant to your work. Another can introduce a method or dataset that is useful to you without being important to everyone else. As I argued in
+        <a href="https://sina.bio/posts/does-your-paper-really-suck.html" target="_blank" rel="noopener">Does your paper really suck?</a>,
+        assigning a universal score for scientific quality is a much stronger claim than helping someone decide what to read next—<a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        does the latter and leaves it up to you, the scientist, to evaluate the work.
+      </p>
+
+      <h2>Decision language models rank relevance</h2>
+
+      <p>
+        To test how well decision LMs rank relevant papers, I compared Jev (<code>jev-1.13.0</code>) with OpenAI's Decisions API (<code>gpt-6-luna</code>) on two benchmarks.
+      </p>
+
+      <p>
+        The first benchmark consists of 66 papers that I selected to test relevance of them to a fixed description of my research interests. It contains 22 papers I coauthored, 22 keyword-matched controls, and 22 controls without those keyword matches. I use these groups as proxies for high, medium, and low relevance to my research interests, respectively. I call this Sina's Science Relevancy Benchmark (SinSciRelBench). The second benchmark is
+        <a href="https://doi.org/10.1093/database/baz085" target="_blank" rel="noopener">RELISH</a>,
+        a dataset of papers judged by humans to be relevant, partially relevant, or irrelevant to other papers. I used 2,998 paper pairs to test whether the models could identify related work from their titles and abstracts.
+      </p>
+
+      <p>
+        For each benchmark, both models received the same inputs and relevance criteria. I used Jev's <code>noul</code> option and OpenAI's <code>predicate</code> option to score relevance. (Note: a score of 0.8 should not be read as an established 80% chance that a reader will find the paper useful.)
+      </p>
+
+      <figure class="post-figure">
+        <img
+          src="figures/decision-language-models-figure-1.png"
+          alt="A and B: Jev score distributions for SinSciRelBench and RELISH, ordered from low to high relevance. C: SinSciRelBench Jev versus OpenAI scores, with marginal histograms and Spearman correlation."
+          width="3120"
+          height="1680"
+        />
+        <figcaption>
+          <strong>Figure 1</strong>: A and B: Jev score distributions for SinSciRelBench and RELISH, ordered from low to high relevance. Boxes show the median and interquartile range; dots show individual scores. C: Jev versus OpenAI scores for SinSciRelBench, with marginal histograms.
+        </figcaption>
+      </figure>
+
+      <p>
+        Jev and OpenAI's Decisions API largely agreed on the relevance ordering of papers in SinSciRelBench (Spearman correlation 0.945). For separating my papers from the keyword-unmatched controls, Jev achieved an ROC AUC of 0.981 and OpenAI achieved 0.915. Including both control groups made the comparison slightly harder (the AUCs were 0.938 and 0.893, respectively). Interestingly, both models also ranked a keyword-matched control paper,
+        <a href="https://doi.org/10.64898/2026.09.18.752708" target="_blank" rel="noopener">Gravlax</a>,
+        highly (0.92 for Jev and 0.98 for OpenAI). Turns out, this paper was authored by Professor Rob Patro,
+        <a href="https://www.biorxiv.org/content/10.1101/2021.01.25.428188v2" target="_blank" rel="noopener">whose work greatly overlaps with mine</a>!
+      </p>
+
+      <p>
+        On RELISH, both decision models outperformed TF-IDF, a baseline that measures similarity using shared words. For separating relevant from irrelevant papers, Jev achieved an average ROC AUC of 0.893 and OpenAI achieved 0.872, compared with 0.721 for TF-IDF. Separating relevant papers from both partially relevant and irrelevant papers was harder (the AUCs were 0.799, 0.785, and 0.653, respectively).
+      </p>
+
+      <p>
+        Both models were fast and inexpensive. OpenAI had the faster median response, while Jev had fewer slow responses and lower cost. At input token rates of $0.042 per million for Jev and $0.10 for OpenAI, OpenAI cost about 1.87 times as much as Jev on SinSciRelBench (output tokens are free).
+      </p>
+
+      <p>
+        SinSciRelBench is, of course, a small, single-person benchmark, and RELISH tests a related but different problem (finding papers relevant to other papers rather than to a scientist's stated interests). The real test is whether
+        <a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        helps other scientists find papers they actually want to read.
+      </p>
+
+      <h2>Give scientists a lifejacket and let them write</h2>
+
+      <p>
+        Limiting scientific production to combat the explosion of submitted papers is like
+        <a href="https://youtu.be/Z_Z6RAd3-ZE?t=823" target="_blank" rel="noopener">bailing buckets of water out of a sinking ship</a>.
+        Instead, we need tools that help scientists discover work relevant to them and make it easier to evaluate that work.
+      </p>
+
+      <p>
+        <a href="https://author.link/" target="_blank" rel="noopener">author.link</a>
+        is my attempt at this solution—a lifejacket to keep scientists afloat, if you will—made possible by fast and cheap decision language models. Scientists can continue to share their work, and readers can find the papers relevant to them.
+      </p>
+
+      <p>
+        Please <a href="https://author.link/" target="_blank" rel="noopener">try author.link</a> and
+        <a href="mailto:feedback@author.link">send me feedback</a>.
+        Does it surface papers you want to read? What does it miss? This is an actively developing project, and your feedback would be very helpful.
+      </p>
+
+      <footer class="post-notes">
+        <p>Thank you to Filip Twarowski, Gennady Gorin, and Ayesha Bajwa for reading drafts of this essay and giving feedback on it.</p>
+      </footer>
+    </article>
+  </body>
+</html>
