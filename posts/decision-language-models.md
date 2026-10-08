@@ -4,7 +4,7 @@ date: 2026-10-08
 summary: "Decision language models can match papers directly to a scientist's stated interests, helping scientists prioritize what to read."
 ---
 
-The [arXiv](https://arxiv.org/), [bioRxiv](https://www.biorxiv.org/), and [medRxiv](https://www.medrxiv.org/) are free-to-use "preprint servers" where we, scientists, can share and discover science. They connect us to other scientists, to relevant results, and ultimately [move science forward (faster than journals)](https://doi.org/10.1371/journal.pbio.3000959).
+The [arXiv](https://arxiv.org/), [bioRxiv](https://www.biorxiv.org/), and [medRxiv](https://www.medrxiv.org/) are free-to-use "preprint servers" where scientists share and discover science. They connect us to other scientists, to relevant results, and ultimately [move science forward (faster than journals)](https://doi.org/10.1371/journal.pbio.3000959).
 
 But with the rise of AI-written papers, discovering relevant work on preprint servers is increasingly challenging. arXiv [reported 40,363 submissions in September 2026](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/), nearly twice the number it received two years earlier, warning that AI tools are making it easier for authors to flood repositories with low-value papers. For scientists, papers arrive faster than we can discover, read, and understand them. [We are drowning in data and starved for wisdom](https://www.goodreads.com/quotes/419449-we-are-drowning-in-information-while-starving-for-wisdom-the). How can we stay afloat?
 
