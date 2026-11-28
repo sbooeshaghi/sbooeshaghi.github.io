@@ -112,6 +112,30 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kite-pancreas-immune-profiling" data-impact-card aria-labelledby="kite-pancreas-immune-profiling-title">
+          <header>
+            <h2 id="kite-pancreas-immune-profiling-title">kITE helped researchers profile immune cells around type 1 diabetes onset</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Golden, Wu, and colleagues used data from the Human Pancreas Analysis Program and adapted kITE to count antibody tags and sample hashtags. The resulting matrices supported sample assignment and immune-cell annotation across lymphatic tissues. The published CITE-seq dataset contained <strong>650,704 cells after quality control from 18 organ donors</strong>: six without diabetes, five autoantibody-positive without diabetes, and seven with type 1 diabetes. That is the dataset size, not a count of successful kITE assignments. Cell Ranger processed the RNA.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kite-pancreas-immune-profiling-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12086209/" target="_blank" rel="noopener noreferrer">Golden et al., Nature Communications (2025), CITEseq preprocessing and immune-profiling Results</a> — “a variation of the kite pipeline”; the Results and Supplementary Table 2 report the cohort and cell count.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12086209/#Fig1" target="_blank" rel="noopener noreferrer">Fig. 1a: example immune-cell maps from pancreatic lymph node and spleen</a></li>
+                <li><a href="https://github.com/betts-lab/scc-proc" target="_blank" rel="noopener noreferrer">Betts lab’s published preprocessing workflow</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="commons-cell-atlas-count-matrices" data-impact-card aria-labelledby="commons-cell-atlas-count-matrices-title">
           <header>
             <h2 id="commons-cell-atlas-count-matrices-title">seqspec and kallisto/bustools help process public single-cell data consistently across studies</h2>
@@ -242,6 +266,28 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="seqspec-biodiversity-cell-atlas" data-impact-card aria-labelledby="seqspec-biodiversity-cell-atlas-title">
+          <header>
+            <h2 id="seqspec-biodiversity-cell-atlas-title">seqspec helps the Biodiversity Cell Atlas process single-cell data consistently across species</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">The Biodiversity Cell Atlas uses seqspec to describe each dataset’s sequencing library, so its Nextflow pipeline can handle different library designs in a common workflow. STARsolo quantifies the reads. The published catalog covered <strong>39 datasets from 33 species across 13 eukaryotic phyla</strong>. Those figures describe the catalog, not how many seqspec files were created or how many times the pipeline ran.</p>
+          <details class="impact-details">
+            <summary aria-describedby="seqspec-biodiversity-cell-atlas-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1093/nar/gkag1160" target="_blank" rel="noopener noreferrer">Biodiversity Cell Atlas database, Nucleic Acids Research (2026), Abstract and Methods: Preprocessing</a> — “the library configuration of each dataset specified through seqspec”; the abstract reports the catalog totals.</li>
+                <li><a href="https://github.com/biodiversitycellatlas/bca_preprocessing#overview" target="_blank" rel="noopener noreferrer">Biodiversity Cell Atlas preprocessing pipeline, Overview</a> — documents seqspec input for additional library designs.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="pflog-scanpy" data-impact-card aria-labelledby="pflog-scanpy-title">
           <header>
             <h2 id="pflog-scanpy-title">PFlog lets Scanpy users apply shifted-CLR normalization to single-cell count data</h2>
@@ -304,6 +350,51 @@
               <ul>
                 <li><a href="https://github.com/scverse/rapids-singlecell/pull/702" target="_blank" rel="noopener noreferrer">rapids-singlecell pull request #702: merged GPU port</a> — credits the Scanpy implementation in the PFlog lineage.</li>
                 <li><a href="https://github.com/scverse/rapids-singlecell/blob/v0.19.0rc2/tests/test_shifted_clr.py" target="_blank" rel="noopener noreferrer">Version 0.19.0rc2: tests against the CPU implementation</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="pflog-dynamo" data-impact-card aria-labelledby="pflog-dynamo-title">
+          <header>
+            <h2 id="pflog-dynamo-title">The early PFlog recipe gives Dynamo another option for normalizing sequencing depth</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Dynamo merged <code>pflog1ppf</code> on June 30, 2026, as an optional way to normalize the main expression matrix using proportional fitting, a log transform, and a second proportional-fitting step. Its development tutorial runs the recipe on <strong>one zebrafish dataset</strong>, retaining <strong>4,167 of 4,181 cells</strong> after preprocessing. This is a merged integration and worked example, not a verified stable release or evidence of user uptake. It is distinct from the later shifted CLR in Scanpy.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-dynamo-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/aristoteleo/dynamo-release/pull/750" target="_blank" rel="noopener noreferrer">Dynamo PR #750, merged June 30, 2026</a> — identifies the early normalization method and the expression matrix it operates on.</li>
+                <li><a href="https://dynamo-release.readthedocs.io/en/latest/tutorials/notebooks/100_tutorial_preprocess.html#applying-pflog1ppf-recipe" target="_blank" rel="noopener noreferrer">Dynamo development tutorial, Applying PFlog1pPF Recipe</a> — zebrafish example and before/after matrix dimensions.</li>
+                <li><a href="https://pypi.org/project/dynamo-release/1.5.3/" target="_blank" rel="noopener noreferrer">Dynamo 1.5.3 release</a> — predates the merge.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="pflog-transformation-benchmark" data-impact-card aria-labelledby="pflog-transformation-benchmark-title">
+          <header>
+            <h2 id="pflog-transformation-benchmark-title">Researchers tested the early PFlog depth correction in an independent single-cell benchmark</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">In a comparison of <strong>22 single-cell RNA-seq transformations</strong>, Ahlmann-Eltze and Huber tested a shifted logarithm with the additional per-cell rescaling proposed in the early normalization preprint. Under their settings, that step did not improve nearest-neighbor recall. The PFlog team’s later preprint reports a corrected reanalysis. This was a critical benchmark of the earlier proposal, not an endorsement or a test of Scanpy’s later shifted CLR.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-transformation-benchmark-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.nature.com/articles/s41592-023-01814-1.pdf" target="_blank" rel="noopener noreferrer">Ahlmann-Eltze and Huber, Nature Methods (2023), Discussion, Extended Data Fig. 1, and reference 19</a> — the additional operation “did not improve the k-NN recall performance”.</li>
+                <li><a href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v4" target="_blank" rel="noopener noreferrer">Normalization preprint v4, update note and reanalysis</a></li>
               </ul>
             </section>
           </details>
@@ -445,9 +536,10 @@
             <h2 id="kallisto-bustools-leukemia-protein-tags-title">kallisto/bustools helps quantify protein tags alongside RNA and chromatin in leukemia studies</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
             </ul>
           </header>
-          <p class="impact-description">The leukemia study used <strong>kallisto 0.48.0</strong>, <strong>bustools 0.41.0</strong>, and kite to count antibody-derived tags. The assay was run on <strong>nine of 12 specimens in the second cohort</strong>; that is the assay scope, not an audited number of successful protein-tag quantifications. RNA and chromatin were processed separately with Cell Ranger ARC.</p>
+          <p class="impact-description">The leukemia study used <strong>kallisto 0.48.0</strong> and <strong>bustools 0.41.0</strong> with kITE’s feature-mapping script to count antibody-derived tags. The assay was run on <strong>nine of 12 specimens in the second cohort</strong>; that is the assay scope, not an audited number of successful protein-tag quantifications. RNA and chromatin were processed separately with Cell Ranger ARC.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-leukemia-protein-tags-title">
               <span class="impact-read-more">Read more</span>
@@ -457,6 +549,70 @@
               <h3>Sources</h3>
               <ul>
                 <li><a href="https://doi.org/10.1038/s41467-026-73334-3" target="_blank" rel="noopener noreferrer">Leukemic epigenomic-state study, Nature Communications (2026), DOGMA-seq data processing and cohort description</a> — specifies which workflow handled the protein tags.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kallisto-bustools-b-cell-leukemia-protein-tags" data-impact-card aria-labelledby="kallisto-bustools-b-cell-leukemia-protein-tags-title">
+          <header>
+            <h2 id="kallisto-bustools-b-cell-leukemia-protein-tags-title">kallisto/bustools produced antibody-tag counts for a study of B-cell leukemia progression</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Rathgeber and colleagues used <strong>kallisto 0.50.1</strong> and <strong>bustools 0.43.2</strong> to turn TotalSeq-A reads into antibody-feature count matrices. They analyzed those matrices in Seurat and custom R scripts to study the transition from monoclonal B-cell lymphocytosis to chronic lymphocytic leukemia. This use is documented for the protein tags; the methods do not give a separate count of samples or cells processed by these tools.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kallisto-bustools-b-cell-leukemia-protein-tags-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://link.springer.com/article/10.1186/s13059-026-04072-4" target="_blank" rel="noopener noreferrer">Rathgeber et al., Genome Biology (2026), Methods: Analysis of single cell chromatin accessibility and protein expression profiles</a> — reports both versions and use of the resulting feature count matrices.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kite-regulatory-t-cells" data-impact-card aria-labelledby="kite-regulatory-t-cells-title">
+          <header>
+            <h2 id="kite-regulatory-t-cells-title">kITE helped track pooled samples and measure surface proteins in a regulatory T-cell study</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Rode, Buus, and colleagues used kITE with kallisto/bustools to count sample hashtags and surface-antibody tags while studying GLP-1 receptor expression. Their induced regulatory T-cell run included <strong>three donors</strong>. Hashsolo assigned cells to samples after tag quantification; kallisto/bustools handled the receptor-enriched libraries separately.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kite-regulatory-t-cells-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.mdpi.com/2073-4409/11/16/2587" target="_blank" rel="noopener noreferrer">Rode, Buus et al., Cells (2022), Methods §2.7: Analysis of Single-Cell Data</a> — names the KITE and Hashsolo steps separately and identifies the three-donor run.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kallisto-bustools-clicktag" data-impact-card aria-labelledby="kallisto-bustools-clicktag-title">
+          <header>
+            <h2 id="kallisto-bustools-clicktag-title">kallisto/bustools preprocessing helped the ClickTag team analyze a pooled single-cell experiment</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Gehring and colleagues demonstrated a <strong>96-plex experiment</strong> using their kITE workflow to separate pooled samples for single-cell analysis. The paper credits Sina Booeshaghi and Páll Melsted with developing kallisto/bustools functions used in preprocessing, and Jase Gehring with developing the study’s kITE demultiplexing workflow. This is a named contribution with collaborator overlap, not independent adoption of the later kITE paper.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kallisto-bustools-clicktag-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1038/s41587-019-0372-z" target="_blank" rel="noopener noreferrer">Gehring et al., Nature Biotechnology (2020 issue), ClickTag experiment</a></li>
+                <li><a href="https://authors.library.caltech.edu/records/m07dw-3jq86" target="_blank" rel="noopener noreferrer">Caltech record: acknowledgments, code availability, and author contributions</a> — credits the “functions used in the preprocessing workflow” separately from the study’s kITE workflow.</li>
               </ul>
             </section>
           </details>
@@ -906,6 +1062,50 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="mouse-motor-cortex-nico" data-impact-card aria-labelledby="mouse-motor-cortex-nico-title">
+          <header>
+            <h2 id="mouse-motor-cortex-nico-title">The mouse motor-cortex atlas gave NiCo a reference for identifying cell types in tissue maps</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Agrawal and colleagues reused a single-cell RNA-seq reference from the NeMO Archive to test NiCo’s spatial cell-type annotation. The reference had <strong>71,183 cells and 20 retained subclass labels</strong>. The separate query was <strong>one MERFISH tissue section with 7,626 cells</strong>. The atlas supplied known cell-type labels for the test; the query size and NiCo’s performance are not attributable to the atlas.</p>
+          <details class="impact-details">
+            <summary aria-describedby="mouse-motor-cortex-nico-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11621405/" target="_blank" rel="noopener noreferrer">Agrawal et al., Nature Communications (2024), Methods: MERFISH mouse primary motor cortex; reference 79</a> — distinguishes the reference cells and labels from the spatial query.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/instance/11621405/bin/41467_2024_54973_MOESM1_ESM.pdf" target="_blank" rel="noopener noreferrer">NiCo comparison, Supplementary Fig. 1a</a> — compares NiCo with four other methods.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="mouse-motor-cortex-online-inmf" data-impact-card aria-labelledby="mouse-motor-cortex-online-inmf-title">
+          <header>
+            <h2 id="mouse-motor-cortex-online-inmf-title">The mouse motor-cortex atlas helped test how to combine molecular datasets without starting over</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Gao and colleagues used the BRAIN Initiative Cell Census Network’s mouse motor-cortex data to show how online iNMF could integrate datasets one at a time. The collection included <strong>eight datasets across four modalities and 786,605 cells</strong>; the main integration used <strong>408,885 neurons</strong>. Joshua D. Welch coauthored both papers, so this is reuse with coauthor overlap.</p>
+          <details class="impact-details">
+            <summary aria-describedby="mouse-motor-cortex-online-inmf-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8355612/" target="_blank" rel="noopener noreferrer">Gao et al., Nature Biotechnology (2021), Fig. 6 and Methods: Mouse primary motor cortex datasets</a> — reports the source-data scope and the neuronal subset used in the integration.</li>
+                <li><a href="https://doi.org/10.1101/2020.02.29.970558" target="_blank" rel="noopener noreferrer">Yao et al., mouse motor-cortex atlas preprint cited by Gao et al. (reference 27)</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="mammalian-motor-cortex-explorer" data-impact-card aria-labelledby="mammalian-motor-cortex-explorer-title">
           <header>
             <h2 id="mammalian-motor-cortex-explorer-title">The mammalian motor-cortex census helps researchers compare cell types across species</h2>
@@ -1044,7 +1244,7 @@
           <header>
             <h2 id="pflog-brisc-title">The early PFlog method gives brisc another option for normalizing sparse counts</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
-              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Normalization for sampled count data · bioRxiv, v1" title="Normalization for sampled count data · bioRxiv, v1">PFlog v1</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
             </ul>
           </header>
           <p class="impact-description">brisc <strong>0.2.6</strong> documents <code>PFlog1pPF</code>, a normalization option that adds a second proportional-fitting step after the log transform. The documentation traces it to <strong>version 1</strong> of the normalization preprint. This is a separate method in the PFlog lineage, not the later shifted CLR shipped in Scanpy.</p>
