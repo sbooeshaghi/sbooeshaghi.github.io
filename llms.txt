@@ -19,7 +19,7 @@ The site exposes one read-only catalog for scientific objects, published essays,
 
 ## Research impact
 
-- [Impact cards](https://sina.bio/api/search?kind=impact&format=markdown): One object per documented downstream use. Fetch a card for structured `metadata.sources`, `metadata.figures`, and `metadata.related_works` with fetchable Work IDs and exact publication links.
+- [Impact cards](https://sina.bio/api/search?kind=impact&format=markdown): One object per documented downstream use, newest first. Fetch a card for `metadata.date` (the date of the cited downstream record, at its available precision), structured sources and figures, and related Work IDs with exact publication links.
 - [Impact page](https://sina.bio/impact.html): The same cards in HTML, with figures and sources under each description.
 
 ## Search and fetch

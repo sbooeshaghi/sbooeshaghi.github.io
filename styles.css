@@ -459,6 +459,13 @@ span[style*="width"] {
   margin-top: 1rem;
 }
 
+.impact-date {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #555;
+  font-size: 0.82rem;
+}
+
 .impact-card h2 {
   margin: 0;
   color: #222;

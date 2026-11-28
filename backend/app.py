@@ -639,7 +639,7 @@ def create_app() -> Flask:
                 order_sql = (
                     "COALESCE(json_extract(properties, '$.date'), '') DESC, "
                     "label COLLATE NOCASE, id"
-                    if object_kind == "post"
+                    if object_kind in {"post", "impact"}
                     else "label COLLATE NOCASE, id"
                 )
                 rows = database.execute(

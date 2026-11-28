@@ -10,6 +10,7 @@ import re
 import sqlite3
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -386,6 +387,23 @@ def publication_work_ids(graph_objects: list[dict]) -> dict[tuple[str, str], set
     return citations
 
 
+def impact_card_date(card: Element) -> str:
+    time = card.find("header/time")
+    stamp = time.get("datetime", "") if time is not None else ""
+    if (
+        re.fullmatch(r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?", stamp)
+        and element_text(time)
+    ):
+        try:
+            date.fromisoformat(stamp + {4: "-01-01", 7: "-01", 10: ""}[len(stamp)])
+            return stamp
+        except ValueError:
+            pass
+    raise ValueError(
+        f"Impact card {card.get('id')!r} requires a valid date (YYYY, YYYY-MM, or YYYY-MM-DD)."
+    )
+
+
 def published_impact_objects(site_root: Path, graph_objects: list[dict]) -> list[dict]:
     parser = ImpactCardParser()
     parser.feed((site_root / "impact.html").read_text())
@@ -394,12 +412,18 @@ def published_impact_objects(site_root: Path, graph_objects: list[dict]) -> list
         raise ValueError("impact.html must contain complete published Impact cards.")
     work_ids = publication_work_ids(graph_objects)
     objects = []
+    previous_date = None
     for card in parser.cards:
         slug = card.get("id", "")
         title = element_text(card.find("header/h2"))
         description = element_text(card.find("p[@class='impact-description']"))
         if not (re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) and title and description):
             raise ValueError(f"Impact card requires a slug, title and description: {slug!r}")
+
+        stamp = impact_card_date(card)
+        if previous_date is not None and stamp > previous_date:
+            raise ValueError(f"Impact cards must be ordered newest first: {slug!r} is out of order.")
+        previous_date = stamp
 
         sources = []
         for item in card.findall(".//section[@class='impact-sources']/ul/li"):
@@ -468,6 +492,7 @@ def published_impact_objects(site_root: Path, graph_objects: list[dict]) -> list
                 "content": description,
                 "url": f"/impact.html#{slug}",
                 "properties": {
+                    "date": stamp,
                     "sources": sources,
                     "figures": figures,
                     "related_works": related_works,

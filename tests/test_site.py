@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree.ElementTree import fromstring
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,8 +72,20 @@ class SiteTest(unittest.TestCase):
         (cls.site / "impact.html").write_text(
             """
             <p>Collection introduction.</p>
+            <article class="impact-card" id="versioned-method" data-impact-card>
+              <header>
+                <time class="impact-date" datetime="2026-09-14">September 14, 2026</time>
+                <h2>Version one helped a team validate a method</h2>
+                <a class="impact-paper-pill" href="https://www.biorxiv.org/content/10.1101/2026.08.14.123456v1">Test Work v1</a>
+              </header>
+              <p class="impact-description">The team used the preprint method.</p>
+              <section class="impact-sources">
+                <ul><li><a href="https://example.org/method">Methods</a></li></ul>
+              </section>
+            </article>
             <article class="impact-card" id="chamber-testing" data-impact-card>
               <header>
+                <time class="impact-date" datetime="2026-08">August 2026</time>
                 <h2>A Test Work helped researchers test a chamber</h2>
                 <a class="impact-paper-pill" title="A Test Work · Journal, 2026"
                    href="https://doi.org/10.1234/TEST">Test Work</a>
@@ -91,16 +104,6 @@ class SiteTest(unittest.TestCase):
                   </ul>
                 </section>
               </details>
-            </article>
-            <article class="impact-card" id="versioned-method" data-impact-card>
-              <header>
-                <h2>Version one helped a team validate a method</h2>
-                <a class="impact-paper-pill" href="https://www.biorxiv.org/content/10.1101/2026.08.14.123456v1">Test Work v1</a>
-              </header>
-              <p class="impact-description">The team used the preprint method.</p>
-              <section class="impact-sources">
-                <ul><li><a href="https://example.org/method">Methods</a></li></ul>
-              </section>
             </article>
             """
         )
@@ -351,13 +354,13 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.json["offset"], 0)
         self.assertEqual(response.json["items"][0]["id"], "post:test-post")
 
-    def test_search_lists_and_paginates_impact_cards(self):
+    def test_search_lists_and_paginates_impact_cards_newest_first(self):
         cards = self.client.get("/api/search?kind=impact&limit=1").json
         self.assertEqual(cards["total"], 2)
-        self.assertEqual(cards["items"][0]["id"], "impact:chamber-testing")
-        self.assertEqual(cards["items"][0]["url"], "https://sina.bio/impact.html#chamber-testing")
+        self.assertEqual(cards["items"][0]["id"], "impact:versioned-method")
+        self.assertEqual(cards["items"][0]["url"], "https://sina.bio/impact.html#versioned-method")
         next_page = self.client.get("/api/search?kind=impact&limit=1&offset=1").json
-        self.assertEqual(next_page["items"][0]["id"], "impact:versioned-method")
+        self.assertEqual(next_page["items"][0]["id"], "impact:chamber-testing")
         introduction = self.client.get("/api/search?kind=impact&q=collection+introduction").json
         self.assertEqual(introduction["total"], 0)
 
@@ -403,6 +406,7 @@ class SiteTest(unittest.TestCase):
         obj = response.json["object"]
         self.assertEqual(obj["text"], "The team built three pilot chambers.")
         metadata = obj["metadata"]
+        self.assertEqual(metadata["date"], "2026-08")
         self.assertEqual(
             metadata["sources"],
             [
@@ -427,6 +431,7 @@ class SiteTest(unittest.TestCase):
 
     def test_impact_preserves_versioned_citation_and_supports_markdown(self):
         card = self.client.get("/api/fetch?id=impact:versioned-method").json["object"]
+        self.assertEqual(card["metadata"]["date"], "2026-09-14")
         self.assertEqual(card["metadata"]["figures"], [])
         work = card["metadata"]["related_works"][0]
         self.assertEqual(work["id"], "work:test")
@@ -439,8 +444,28 @@ class SiteTest(unittest.TestCase):
         self.assertIn(work["citation_url"], response.text)
 
     def test_impact_builder_rejects_unresolved_related_works(self):
-        with self.assertRaisesRegex(ValueError, "chamber-testing.*expected one Work"):
+        with self.assertRaisesRegex(ValueError, "versioned-method.*expected one Work"):
             load_builder().published_impact_objects(self.site, [])
+
+    def test_impact_card_date_preserves_precision_and_rejects_invalid_calendar_dates(self):
+        date_for = load_builder().impact_card_date
+        for stamp in ("2026", "2026-08", "2026-09-14"):
+            card = fromstring(f'<article><header><time datetime="{stamp}">Date</time></header></article>')
+            self.assertEqual(date_for(card), stamp)
+        for stamp in ("", "2026-13", "2025-02-29"):
+            card = fromstring(f'<article><header><time datetime="{stamp}">Date</time></header></article>')
+            with self.assertRaisesRegex(ValueError, "requires a valid date"):
+                date_for(card)
+
+    def test_impact_builder_rejects_cards_out_of_date_order(self):
+        graph = json.loads((self.directory / "graph.json").read_text())
+        html = (self.site / "impact.html").read_text()
+        later_chamber_date = html.replace('datetime="2026-08"', 'datetime="2026-10"')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "impact.html").write_text(later_chamber_date)
+            with self.assertRaisesRegex(ValueError, "newest first.*chamber-testing"):
+                load_builder().published_impact_objects(root, graph["objects"])
 
     def test_fetch_returns_grounded_scientific_connections(self):
         response = self.client.get("/api/fetch?id=claim:test")
@@ -544,6 +569,7 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.mimetype, "text/html")
             self.assertIn('id="chamber-testing"', response.text)
+            self.assertIn('<time class="impact-date" datetime="2026-08">August 2026</time>', response.text)
 
     def test_legacy_object_route_redirects(self):
         response = self.client.get("/object.html?id=person:test")
