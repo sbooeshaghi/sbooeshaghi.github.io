@@ -2,7 +2,7 @@
 
 > Sina Booeshaghi's personal website and public object index.
 
-The site exposes one read-only catalog for scientific objects, published essays, curated links, and quotes. Search results are intentionally small; fetch returns one object's complete public projection. Every result has a stable `id`, a `kind`, and a preferred human or citation `url`, which may be an external source.
+The site exposes one read-only catalog for scientific objects, published essays, curated links, quotes, and documented research impacts. Search results are intentionally small; fetch returns one object's complete public projection. Every result has a stable `id`, a `kind`, and a preferred human or citation `url`, which may be an external source.
 
 ## Collections
 
@@ -19,7 +19,8 @@ The site exposes one read-only catalog for scientific objects, published essays,
 
 ## Research impact
 
-- [Impact](https://sina.bio/impact.html): Documented downstream uses of Sina's work, with evidence, direct sources, and links to the related papers. The full collection is available in the page HTML without running JavaScript.
+- [Impact cards](https://sina.bio/api/search?kind=impact&format=markdown): One object per documented downstream use. Fetch a card for structured `metadata.sources`, `metadata.figures`, and `metadata.related_works` with fetchable Work IDs and exact publication links.
+- [Impact page](https://sina.bio/impact.html): The same cards in HTML, with figures and sources under each description.
 
 ## Search and fetch
 

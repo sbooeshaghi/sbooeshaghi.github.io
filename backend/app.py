@@ -30,6 +30,7 @@ PUBLIC_KINDS = {
     "post",
     "link",
     "quote",
+    "impact",
 }
 ROUTE_KIND_TO_OBJECT_KIND = {
     "work": "work",
@@ -54,6 +55,7 @@ KIND_ORDER = {
             "post",
             "link",
             "quote",
+            "impact",
         ]
     )
 }
@@ -282,10 +284,14 @@ def fetch_markdown(payload: dict) -> str:
 
 
 def fetched_object_payload(row: sqlite3.Row, identifiers: list[dict]) -> dict:
+    metadata = json.loads(row["properties"] or "{}")
+    if row["kind"] == "impact":
+        for figure in metadata["figures"]:
+            figure["url"] = absolute_url(figure["url"])
     return {
         **search_payload(row),
         "text": row["content"],
-        "metadata": json.loads(row["properties"] or "{}"),
+        "metadata": metadata,
         "identifiers": identifiers,
     }
 
@@ -811,7 +817,7 @@ def create_app() -> Flask:
             paths.update(
                 row["url"]
                 for row in database.execute(
-                    "SELECT url FROM objects WHERE url LIKE '/%'"
+                    "SELECT url FROM objects WHERE url LIKE '/%' AND instr(url, '#') = 0"
                 )
             )
         locations = "".join(

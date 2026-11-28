@@ -9,10 +9,11 @@ import json
 import re
 import sqlite3
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree.ElementTree import Element, TreeBuilder
 
 
 ROUTE_KINDS = {
@@ -146,6 +147,39 @@ class VisibleTextParser(HTMLParser):
     def text(self) -> str:
         lines = [" ".join(line.split()) for line in "".join(self.parts).splitlines()]
         return "\n".join(line for line in lines if line)
+
+
+class ImpactCardParser(HTMLParser):
+    """Read the published card elements, without indexing the rest of the page."""
+
+    VOID_TAGS = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.cards: list[Element] = []
+        self.tree: TreeBuilder | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = {key: value or "" for key, value in attrs}
+        if self.tree is None:
+            if tag != "article" or "data-impact-card" not in attributes:
+                return
+            self.tree = TreeBuilder()
+        self.tree.start(tag, attributes)
+        if tag in self.VOID_TAGS:
+            self.tree.end(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.tree is None or tag in self.VOID_TAGS:
+            return
+        self.tree.end(tag)
+        if tag == "article":
+            self.cards.append(self.tree.close())
+            self.tree = None
+
+    def handle_data(self, data: str) -> None:
+        if self.tree is not None:
+            self.tree.data(data)
 
 
 def slugify(value: str) -> str:
@@ -318,7 +352,133 @@ def quote_objects(site_root: Path) -> list[dict]:
     return objects
 
 
-def site_content_objects(site_root: Path | None) -> list[dict]:
+def element_text(element: Element | None) -> str:
+    return " ".join("".join(element.itertext()).split()) if element is not None else ""
+
+
+def impact_link_url(link: Element | None) -> str:
+    url = (link.get("href") or "").strip() if link is not None else ""
+    parsed = urlsplit(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError(f"Impact references require a public HTTP(S) URL: {url!r}")
+    return url
+
+
+def citation_key(url: str) -> tuple[str, str]:
+    parsed = urlsplit(url)
+    host, path = parsed.netloc.lower(), parsed.path.rstrip("/")
+    return host, path.lower() if host == "doi.org" else path
+
+
+def publication_work_ids(graph_objects: list[dict]) -> dict[tuple[str, str], set[str]]:
+    """Resolve publication citations to accepted Work IDs, never by title guessing."""
+    works = {obj["id"] for obj in graph_objects if obj["kind"] == "work"}
+    citations: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for obj in graph_objects:
+        properties = obj.get("properties") or {}
+        work_id = properties.get("work_id")
+        if obj["kind"] != "publication" or work_id not in works:
+            continue
+        if url := properties.get("url"):
+            citations[citation_key(url)].add(work_id)
+        if doi := properties.get("doi"):
+            citations[citation_key(f"https://doi.org/{doi}")].add(work_id)
+    return citations
+
+
+def published_impact_objects(site_root: Path, graph_objects: list[dict]) -> list[dict]:
+    parser = ImpactCardParser()
+    parser.feed((site_root / "impact.html").read_text())
+    parser.close()
+    if parser.tree is not None or not parser.cards:
+        raise ValueError("impact.html must contain complete published Impact cards.")
+    work_ids = publication_work_ids(graph_objects)
+    objects = []
+    for card in parser.cards:
+        slug = card.get("id", "")
+        title = element_text(card.find("header/h2"))
+        description = element_text(card.find("p[@class='impact-description']"))
+        if not (re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) and title and description):
+            raise ValueError(f"Impact card requires a slug, title and description: {slug!r}")
+
+        sources = []
+        for item in card.findall(".//section[@class='impact-sources']/ul/li"):
+            link = item.find("a")
+            source_title = element_text(link)
+            note = element_text(item).removeprefix(source_title).strip()
+            sources.append(
+                {
+                    "title": source_title,
+                    "url": impact_link_url(link),
+                    "note": note.removeprefix("—").strip(),
+                }
+            )
+
+        figures = []
+        for figure in card.findall(".//figure[@class='impact-figure']"):
+            image = figure.find("a/img")
+            if image is None:
+                raise ValueError(f"Impact card {slug!r} has a figure without a linked image.")
+            image_url = image.get("src", "")
+            image_path = public_file(site_root, image_url)
+            if not (
+                image_url.startswith("/img/")
+                and image_path.is_relative_to(site_root / "img")
+                and image_path.is_file()
+            ):
+                raise ValueError(f"Impact card {slug!r} requires a public image: {image_url!r}")
+            figures.append(
+                {
+                    "url": image_url,
+                    "alt": image.get("alt", ""),
+                    "caption": element_text(figure.find("figcaption")),
+                    "source_url": impact_link_url(figure.find("a")),
+                    "caption_links": [
+                        {"title": element_text(link), "url": impact_link_url(link)}
+                        for link in figure.findall("figcaption/a")
+                    ],
+                }
+            )
+
+        related_works = []
+        for pill in card.findall(".//a[@class='impact-paper-pill']"):
+            url = impact_link_url(pill)
+            matches = work_ids.get(citation_key(url), set())
+            if len(matches) != 1:
+                raise ValueError(
+                    f"Impact card {slug!r}: expected one Work for {url!r}, found {sorted(matches)}"
+                )
+            related_works.append(
+                {
+                    "id": next(iter(matches)),
+                    "label": element_text(pill),
+                    "citation": pill.get("title", ""),
+                    "citation_url": url,
+                }
+            )
+
+        if not sources or not related_works:
+            raise ValueError(f"Impact card {slug!r} requires sources and related works.")
+        objects.append(
+            {
+                "id": f"impact:{slug}",
+                "kind": "impact",
+                "label": title,
+                "description": description,
+                "content": description,
+                "url": f"/impact.html#{slug}",
+                "properties": {
+                    "sources": sources,
+                    "figures": figures,
+                    "related_works": related_works,
+                },
+                "identifiers": [],
+            }
+        )
+    return objects
+
+
+def site_content_objects(site_root: Path | None, graph_objects: list[dict]) -> list[dict]:
     if site_root is None:
         return []
     root = site_root.resolve()
@@ -326,6 +486,7 @@ def site_content_objects(site_root: Path | None) -> list[dict]:
         *published_post_objects(root),
         *curated_link_objects(root),
         *quote_objects(root),
+        *published_impact_objects(root, graph_objects),
     ]
 
 
@@ -440,7 +601,7 @@ def build(
             }
         )
 
-    content_objects = site_content_objects(site_root)
+    content_objects = site_content_objects(site_root, graph_objects)
     public_objects.extend(content_objects)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

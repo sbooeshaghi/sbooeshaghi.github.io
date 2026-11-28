@@ -66,7 +66,44 @@ class SiteTest(unittest.TestCase):
         cls.site = cls.directory / "site"
         cls.site.mkdir()
         (cls.site / "index.html").write_text("home")
-        (cls.site / "impact.html").write_text("Impact")
+        (cls.site / "img" / "impact").mkdir(parents=True)
+        (cls.site / "img" / "impact" / "test-figure.png").touch()
+        (cls.site / "impact.html").write_text(
+            """
+            <p>Collection introduction.</p>
+            <article class="impact-card" id="chamber-testing" data-impact-card>
+              <header>
+                <h2>A Test Work helped researchers test a chamber</h2>
+                <a class="impact-paper-pill" title="A Test Work · Journal, 2026"
+                   href="https://doi.org/10.1234/TEST">Test Work</a>
+              </header>
+              <p class="impact-description">The team built <strong>three</strong> pilot chambers.</p>
+              <details>
+                <figure class="impact-figure">
+                  <a href="https://example.org/paper#fig1"><img src="/img/impact/test-figure.png" alt="Pilot chamber." /></a>
+                  <figcaption>One chamber. <a href="https://example.org/paper#fig1">Fig. 1</a> ·
+                    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                  </figcaption>
+                </figure>
+                <section class="impact-sources">
+                  <ul>
+                    <li><a href="https://example.org/paper">An <em>independent</em> study</a> — “three pilot chambers”.</li>
+                  </ul>
+                </section>
+              </details>
+            </article>
+            <article class="impact-card" id="versioned-method" data-impact-card>
+              <header>
+                <h2>Version one helped a team validate a method</h2>
+                <a class="impact-paper-pill" href="https://www.biorxiv.org/content/10.1101/2026.08.14.123456v1">Test Work v1</a>
+              </header>
+              <p class="impact-description">The team used the preprint method.</p>
+              <section class="impact-sources">
+                <ul><li><a href="https://example.org/method">Methods</a></li></ul>
+              </section>
+            </article>
+            """
+        )
         (cls.site / "object.html").write_text("object shell")
         (cls.site / "llms.txt").write_text("# Test agent index")
         (cls.site / "works").mkdir()
@@ -144,6 +181,22 @@ class SiteTest(unittest.TestCase):
                             }
                         ],
                         "provenance": ["/private/person-provenance.json"],
+                    },
+                },
+                {
+                    "id": "publication:test",
+                    "kind": "publication",
+                    "label": "A Test Work (journal)",
+                    "properties": {"work_id": "work:test", "doi": "10.1234/test"},
+                },
+                {
+                    "id": "publication:test-v1",
+                    "kind": "publication",
+                    "label": "A Test Work (v1)",
+                    "properties": {
+                        "work_id": "work:test",
+                        "doi": "10.1101/2026.08.14.123456",
+                        "url": "https://www.biorxiv.org/content/10.1101/2026.08.14.123456v1?versioned=true",
                     },
                 },
                 {
@@ -276,6 +329,7 @@ class SiteTest(unittest.TestCase):
             ("orchid lattice", "post"),
             ("alpine marmots", "link"),
             ("careful stone", "quote"),
+            ("pilot chambers", "impact"),
         ]
         for query, kind in cases:
             with self.subTest(kind=kind):
@@ -296,6 +350,16 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.json["limit"], 20)
         self.assertEqual(response.json["offset"], 0)
         self.assertEqual(response.json["items"][0]["id"], "post:test-post")
+
+    def test_search_lists_and_paginates_impact_cards(self):
+        cards = self.client.get("/api/search?kind=impact&limit=1").json
+        self.assertEqual(cards["total"], 2)
+        self.assertEqual(cards["items"][0]["id"], "impact:chamber-testing")
+        self.assertEqual(cards["items"][0]["url"], "https://sina.bio/impact.html#chamber-testing")
+        next_page = self.client.get("/api/search?kind=impact&limit=1&offset=1").json
+        self.assertEqual(next_page["items"][0]["id"], "impact:versioned-method")
+        introduction = self.client.get("/api/search?kind=impact&q=collection+introduction").json
+        self.assertEqual(introduction["total"], 0)
 
     def test_search_requires_a_query_or_collection(self):
         response = self.client.get("/api/search")
@@ -332,6 +396,51 @@ class SiteTest(unittest.TestCase):
         self.assertIn("orchid lattice", obj["text"])
         self.assertEqual(obj["metadata"]["content_type"], "text/markdown")
         self.assertEqual(response.json["connections"]["total"], 0)
+
+    def test_fetch_impact_returns_structured_sources_figures_and_related_works(self):
+        response = self.client.get("/api/fetch?id=impact:chamber-testing")
+        self.assertEqual(response.status_code, 200)
+        obj = response.json["object"]
+        self.assertEqual(obj["text"], "The team built three pilot chambers.")
+        metadata = obj["metadata"]
+        self.assertEqual(
+            metadata["sources"],
+            [
+                {
+                    "title": "An independent study",
+                    "url": "https://example.org/paper",
+                    "note": "“three pilot chambers”.",
+                }
+            ],
+        )
+        figure = metadata["figures"][0]
+        self.assertEqual(figure["url"], "https://sina.bio/img/impact/test-figure.png")
+        self.assertEqual(figure["alt"], "Pilot chamber.")
+        self.assertEqual(figure["caption"], "One chamber. Fig. 1 · CC BY 4.0")
+        self.assertEqual(figure["source_url"], "https://example.org/paper#fig1")
+        self.assertEqual(figure["caption_links"][-1]["url"], "https://creativecommons.org/licenses/by/4.0/")
+        work = metadata["related_works"][0]
+        self.assertEqual(work["id"], "work:test")
+        self.assertEqual(work["citation_url"], "https://doi.org/10.1234/TEST")
+        related = self.client.get("/api/fetch", query_string={"id": work["id"]})
+        self.assertEqual(related.json["object"]["title"], "A Test Work")
+
+    def test_impact_preserves_versioned_citation_and_supports_markdown(self):
+        card = self.client.get("/api/fetch?id=impact:versioned-method").json["object"]
+        self.assertEqual(card["metadata"]["figures"], [])
+        work = card["metadata"]["related_works"][0]
+        self.assertEqual(work["id"], "work:test")
+        self.assertEqual(
+            work["citation_url"], "https://www.biorxiv.org/content/10.1101/2026.08.14.123456v1"
+        )
+        response = self.client.get("/api/fetch?id=impact:versioned-method&format=markdown")
+        self.assertEqual(response.mimetype, "text/markdown")
+        self.assertIn('id: "impact:versioned-method"', response.text)
+        self.assertIn(work["citation_url"], response.text)
+
+    def test_impact_builder_rejects_unresolved_related_works(self):
+        with self.assertRaisesRegex(ValueError, "chamber-testing.*expected one Work"):
+            load_builder().published_impact_objects(self.site, [])
 
     def test_fetch_returns_grounded_scientific_connections(self):
         response = self.client.get("/api/fetch?id=claim:test")
@@ -427,13 +536,14 @@ class SiteTest(unittest.TestCase):
         self.assertIn("https://sina.bio/work/a-test-work", response.text)
         self.assertIn("https://sina.bio/posts/test-post.html", response.text)
         self.assertIn("https://sina.bio/impact.html", response.text)
+        self.assertNotIn("https://sina.bio/impact.html#", response.text)
         self.assertNotIn("example.org/marmot-observatory", response.text)
 
     def test_impact_page_is_served_as_public_html(self):
         with self.client.get("/impact.html") as response:
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.mimetype, "text/html")
-            self.assertEqual(response.text, "Impact")
+            self.assertIn('id="chamber-testing"', response.text)
 
     def test_legacy_object_route_redirects(self):
         response = self.client.get("/object.html?id=person:test")
