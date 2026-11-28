@@ -50,6 +50,8 @@ class StageTest(unittest.TestCase):
 
             stager.copy_site(source, destination)
 
+            self.assertTrue((destination / "impact.html").is_file())
+            self.assertTrue((destination / "impact.js").is_file())
             self.assertTrue((destination / "posts" / "published.html").is_file())
             self.assertFalse((destination / "posts" / "draft.md").exists())
             self.assertFalse((destination / "posts" / "stale.md").exists())
@@ -64,6 +66,7 @@ class SiteTest(unittest.TestCase):
         cls.site = cls.directory / "site"
         cls.site.mkdir()
         (cls.site / "index.html").write_text("home")
+        (cls.site / "impact.html").write_text("Impact")
         (cls.site / "object.html").write_text("object shell")
         (cls.site / "llms.txt").write_text("# Test agent index")
         (cls.site / "works").mkdir()
@@ -423,7 +426,14 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("https://sina.bio/work/a-test-work", response.text)
         self.assertIn("https://sina.bio/posts/test-post.html", response.text)
+        self.assertIn("https://sina.bio/impact.html", response.text)
         self.assertNotIn("example.org/marmot-observatory", response.text)
+
+    def test_impact_page_is_served_as_public_html(self):
+        with self.client.get("/impact.html") as response:
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.mimetype, "text/html")
+            self.assertEqual(response.text, "Impact")
 
     def test_legacy_object_route_redirects(self):
         response = self.client.get("/object.html?id=person:test")

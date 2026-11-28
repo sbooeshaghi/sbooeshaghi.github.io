@@ -806,7 +806,7 @@ def create_app() -> Flask:
 
     @app.get("/sitemap.xml")
     def sitemap():
-        paths = {"/", "/blog.html", "/links.html", "/publications.html"}
+        paths = {"/", "/blog.html", "/impact.html", "/links.html", "/publications.html"}
         with connect() as database:
             paths.update(
                 row["url"]

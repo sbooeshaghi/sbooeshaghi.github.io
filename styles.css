@@ -428,17 +428,220 @@ span[style*="width"] {
   list-style: none;
 }
 
-.publication-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 0.7rem;
-  align-items: start;
+.publication-card,
+.impact-card {
   padding: 0.8rem 0.85rem;
   background: #fafafa;
   border-top: 1px solid #ddd;
   border-right: 1px solid #ccc;
   border-bottom: 1px solid #ccc;
   border-left: 3px solid #d0d0d0;
+}
+
+.publication-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.7rem;
+  align-items: start;
+}
+
+.impact-page {
+  padding-bottom: 1.5rem;
+}
+
+.impact-page [hidden] {
+  display: none;
+}
+
+.impact-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.impact-card h2 {
+  margin: 0;
+  color: #222;
+  font-size: 1.13rem;
+  line-height: 1.35;
+}
+
+.impact-paper-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.impact-paper-list .impact-paper-pill {
+  --impact-paper-fill: #e9f2fd;
+  --impact-paper-ink: #244b72;
+  --impact-paper-edge: #cbdcf2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.13rem 0.57rem;
+  border: 1px solid var(--impact-paper-edge);
+  border-radius: 999px;
+  background: var(--impact-paper-fill);
+  color: var(--impact-paper-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.impact-paper-pill[data-work-kind="hardware"] {
+  --impact-paper-fill: #fff2e5;
+  --impact-paper-ink: #7b401c;
+  --impact-paper-edge: #efd2b6;
+}
+
+.impact-paper-pill[data-work-kind="dataset"] {
+  --impact-paper-fill: #e8f5ee;
+  --impact-paper-ink: #245638;
+  --impact-paper-edge: #c5e4d0;
+}
+
+.impact-paper-pill[data-work-kind="method"] {
+  --impact-paper-fill: #f1ebfc;
+  --impact-paper-ink: #53347f;
+  --impact-paper-edge: #ded0f2;
+}
+
+.impact-paper-list .impact-paper-pill:hover,
+.impact-paper-list .impact-paper-pill:focus-visible {
+  border: 1px solid currentColor;
+  text-decoration: underline;
+}
+
+.impact-description {
+  margin: 0.8rem 0 0;
+}
+
+.impact-details {
+  margin-top: 0.55rem;
+}
+
+.impact-details > summary {
+  width: fit-content;
+  padding: 0.15rem 0;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.impact-details > summary:hover {
+  color: red;
+}
+
+.impact-details[open] > summary .impact-read-more,
+.impact-details:not([open]) > summary .impact-read-less {
+  display: none;
+}
+
+.impact-figure {
+  margin: 0.8rem 0 0;
+}
+
+.impact-figure > a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.35rem;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.impact-figure > a:hover {
+  border-color: #888;
+}
+
+.impact-figure img {
+  width: auto;
+  max-height: 25rem;
+  object-fit: contain;
+}
+
+.is-impact-carousel .impact-figure > a {
+  height: clamp(12rem, 54vw, 23rem);
+}
+
+.is-impact-carousel .impact-figure img {
+  max-height: 100%;
+}
+
+.impact-figure figcaption,
+.impact-figure-count {
+  color: #555;
+  font-size: 0.82rem;
+}
+
+.impact-figure figcaption {
+  margin-top: 0.35rem;
+}
+
+.impact-figure-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem 0.6rem;
+  margin-top: 0.65rem;
+}
+
+.impact-button {
+  min-height: 2.25rem;
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  font-size: 0.87rem;
+  cursor: pointer;
+}
+
+.impact-button:hover {
+  color: red;
+}
+
+.impact-button:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .impact-button,
+  .impact-details > summary,
+  .impact-paper-list .impact-paper-pill {
+    min-height: 44px;
+  }
+
+  .impact-details > summary {
+    padding-block: 0.65rem;
+  }
+}
+
+.impact-sources {
+  margin-top: 0.8rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #ddd;
+}
+
+.impact-sources h3 {
+  margin: 0;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.impact-sources ul {
+  margin: 0.28rem 0 0;
+  padding-left: 1.2rem;
+  color: #444;
+  font-size: 0.87rem;
+}
+
+.impact-sources li + li {
+  margin-top: 0.3rem;
 }
 
 .publication-title {
@@ -1980,7 +2183,8 @@ body.graph-mock-page {
     padding: 0.65rem 0.7rem;
   }
 
-  .publication-card {
+  .publication-card,
+  .impact-card {
     padding: 0.65rem 0.7rem;
   }
 

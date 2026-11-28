@@ -17,6 +17,10 @@ The site exposes one read-only catalog for scientific objects, published essays,
 - [Software](https://sina.bio/api/search?kind=software&format=markdown): Software connected to indexed work.
 - [Sources](https://sina.bio/api/search?kind=source_document&format=markdown): Public source objects used for evidence.
 
+## Research impact
+
+- [Impact](https://sina.bio/impact.html): Documented downstream uses of Sina's work, with evidence, direct sources, and links to the related papers. The full collection is available in the page HTML without running JavaScript.
+
 ## Search and fetch
 
 - [Search example](https://sina.bio/api/search?q=single-cell&format=markdown): Search every kind; add `kind` to narrow the results.

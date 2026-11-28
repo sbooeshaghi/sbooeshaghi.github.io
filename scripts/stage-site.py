@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT_FILES = [
     "404.html",
     "blog.html",
+    "impact.html",
+    "impact.js",
     "index.html",
     "links.html",
     "llms.txt",
