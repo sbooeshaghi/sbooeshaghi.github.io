@@ -27,6 +27,16 @@ ROUTE_KINDS = {
     "source_document": "source",
 }
 MAX_SLUG_LENGTH = 80
+FIGURE_ASSET = re.compile(r"/img/work-figures/[a-z0-9-]+\.(?:jpe?g|png|webp)")
+FIGURE_FIELDS = {
+    "label", "caption", "url", "source_url", "publication_doi", "credit",
+    "license_url", "width", "height",
+}
+FIGURE_LICENSES = {
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://creativecommons.org/licenses/by-nd/4.0/",
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+}
 PUBLIC_PROPERTY_KEYS = {
     "work": {"aliases", "slug", "version_ids"},
     "publication": {
@@ -387,6 +397,74 @@ def publication_work_ids(graph_objects: list[dict]) -> dict[tuple[str, str], set
     return citations
 
 
+def work_figures(site_root: Path | None, graph_objects: list[dict]) -> dict[str, list[dict]]:
+    """Load the reviewed figure snapshot, never the extraction inputs."""
+    if site_root is None:
+        return {}
+    root = site_root.resolve()
+    manifest = root / "db" / "work-figures.json"
+    if not manifest.is_file():
+        return {}
+    snapshot = json.loads(manifest.read_text(encoding="utf-8"))
+    if (
+        not isinstance(snapshot, dict)
+        or set(snapshot) != {"schema_version", "works"}
+        or snapshot["schema_version"] != "work-figures-v1"
+        or not isinstance(snapshot["works"], dict)
+    ):
+        raise ValueError("Invalid Work figure snapshot")
+
+    works = {obj["id"] for obj in graph_objects if obj["kind"] == "work"}
+    publication_dois: dict[str, set[str]] = defaultdict(set)
+    for obj in graph_objects:
+        properties = obj.get("properties") or {}
+        if (
+            obj["kind"] == "publication"
+            and properties.get("work_id") in works
+            and (doi := properties.get("doi"))
+        ):
+            publication_dois[properties["work_id"]].add(doi.casefold())
+    asset_dir = root / "img" / "work-figures"
+    used_assets = set()
+    for work_id, figures in snapshot["works"].items():
+        if work_id not in works or not isinstance(figures, list) or not figures:
+            raise ValueError(f"Invalid figure list for {work_id}")
+        labels = set()
+        for figure in figures:
+            if not isinstance(figure, dict) or set(figure) != FIGURE_FIELDS:
+                raise ValueError(f"Unexpected figure fields for {work_id}")
+            if any(
+                not isinstance(figure[key], str) or not figure[key].strip()
+                for key in FIGURE_FIELDS - {"width", "height"}
+            ):
+                raise ValueError(f"Missing figure text or provenance for {work_id}")
+            if figure["publication_doi"].casefold() not in publication_dois[work_id]:
+                raise ValueError(f"Figure DOI is not listed for {work_id}")
+            if figure["label"] in labels:
+                raise ValueError(f"Duplicate figure label for {work_id}: {figure['label']}")
+            labels.add(figure["label"])
+            source = urlsplit(figure["source_url"])
+            if source.scheme != "https" or not source.hostname or source.username or source.password:
+                raise ValueError(f"Invalid figure source URL for {work_id}")
+            if figure["license_url"] not in FIGURE_LICENSES:
+                raise ValueError(f"Unsupported figure license for {work_id}")
+            if any(
+                type(figure[key]) is not int or figure[key] <= 0
+                for key in ("width", "height")
+            ):
+                raise ValueError(f"Invalid figure dimensions for {work_id}")
+            url = figure["url"]
+            if not FIGURE_ASSET.fullmatch(url):
+                raise ValueError(f"Invalid figure asset URL for {work_id}")
+            asset = root / url.lstrip("/")
+            if asset.resolve() != asset or not asset.is_file():
+                raise ValueError(f"Missing or redirected figure asset {url}")
+            used_assets.add(asset)
+    if asset_dir.exists() and set(asset_dir.iterdir()) != used_assets:
+        raise ValueError("Work figure assets must exactly match the public manifest")
+    return snapshot["works"]
+
+
 def impact_card_date(card: Element) -> str:
     time = card.find("header/time")
     stamp = time.get("datetime", "") if time is not None else ""
@@ -599,6 +677,7 @@ def build(
     graph = json.loads(source_path.read_text())
     graph_objects = graph.get("objects", [])
     routes = route_candidates(graph_objects)
+    figures_by_work = work_figures(site_root, graph_objects)
     public_objects = []
 
     for obj in graph_objects:
@@ -610,6 +689,8 @@ def build(
         )
         properties = obj.get("properties") or {}
         public_properties = public_graph_properties(obj)
+        if figures := figures_by_work.get(obj["id"]):
+            public_properties["figures"] = figures
         route = routes.get(obj["id"])
         url = f"/{route[0]}/{route[1]}" if route else ""
         public_objects.append(

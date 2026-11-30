@@ -4,20 +4,30 @@
   if (!root || !dataElement) return;
 
   const data = JSON.parse(dataElement.textContent);
-  const relationTypes = data.relationTypes || [];
+  const relationTypes = [...(data.relationTypes || [])];
+  const versionTab = relationTypes.findIndex((type) => type.id === "versions");
+  relationTypes.splice(versionTab === -1 ? relationTypes.length : versionTab + 1, 0, {
+    id: "figures",
+    label: "Figures",
+  });
   const connections = data.connections || [];
   const sourceConnections = new Map(
     connections
       .filter((connection) => connection.type === "sources" && connection.objectId)
       .map((connection) => [connection.objectId, connection])
   );
-  let selectedType =
+  let selectedType = window.location.hash === "#figures" ? "figures" : (
     relationTypes.find((type) => connections.some((connection) => connection.type === type.id))
-      ?.id || relationTypes[0]?.id || "";
+      ?.id || relationTypes[0]?.id || ""
+  );
   let selectedId = connections.find((connection) => connection.type === selectedType)?.id || "";
+  let figures;
+  let figureRequest;
+  let figureLoadFailed = false;
 
   const relationTabs = root.querySelector("[data-relation-tabs]");
   const relationList = root.querySelector("[data-relation-list]");
+  const relationDetail = root.querySelector(".relationship-detail");
   const detailLabel = root.querySelector("[data-relation-label]");
   const detailTitle = root.querySelector("[data-relation-title]");
   const detailIdentifiers = root.querySelector("[data-relation-identifiers]");
@@ -106,7 +116,9 @@
   function renderTabs() {
     relationTabs.innerHTML = relationTypes
       .map((type) => {
-        const count = connections.filter((connection) => connection.type === type.id).length;
+        const count = type.id === "figures"
+          ? figures?.length
+          : connections.filter((connection) => connection.type === type.id).length;
         const selected = type.id === selectedType;
         return `
           <button
@@ -117,17 +129,84 @@
             data-relation-type="${escapeHTML(type.id)}"
           >
             <span>${escapeHTML(type.label)}</span>
-            <span class="relation-tab-count">${count}</span>
+            ${count === undefined ? "" : `<span class="relation-tab-count">${count}</span>`}
           </button>`;
       })
       .join("");
 
     relationTabs.querySelectorAll("[data-relation-type]").forEach((button) => {
       button.addEventListener("click", () => {
-        selectedType = button.dataset.relationType;
-        selectedId = visibleConnections()[0]?.id || "";
-        render();
+        selectTab(button.dataset.relationType, true);
       });
+    });
+  }
+
+  function selectTab(type, focus = false) {
+    selectedType = type;
+    selectedId = visibleConnections()[0]?.id || "";
+    if (type === "figures" && window.location.hash !== "#figures") {
+      window.history.replaceState(null, "", "#figures");
+    } else if (type !== "figures" && window.location.hash === "#figures") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    render();
+    if (focus) relationTabs.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
+  }
+
+  function renderFigures() {
+    if (figures === undefined) {
+      relationList.innerHTML = figureLoadFailed
+        ? '<p class="relation-empty" role="status">The figure gallery could not be loaded. <button type="button" data-retry-figures>Try again</button></p>'
+        : '<p class="relation-empty" role="status">Loading figures…</p>';
+      relationList.querySelector("[data-retry-figures]")?.addEventListener("click", () => {
+        figureLoadFailed = false;
+        selectTab("figures", true);
+      });
+      if (!figureRequest && !figureLoadFailed) {
+        figureRequest = fetch("../db/work-figures.json")
+          .then((response) => {
+            if (!response.ok) throw new Error("Figure manifest unavailable");
+            return response.json();
+          })
+          .then((manifest) => {
+            if (manifest.schema_version !== "work-figures-v1") throw new Error("Unknown figure manifest");
+            figures = manifest.works[data.work.id] || [];
+            const count = document.createElement("span");
+            count.className = "relation-tab-count";
+            count.textContent = figures.length;
+            relationTabs.querySelector('[data-relation-type="figures"]')?.append(count);
+          })
+          .catch(() => { figureLoadFailed = true; })
+          .finally(() => {
+            figureRequest = null;
+            if (selectedType === "figures") renderFigures();
+          });
+      }
+      return;
+    }
+
+    relationList.innerHTML = figures.length
+      ? figures.map((figure) => {
+          const imageUrl = escapeHTML(`..${figure.url}`);
+          const label = escapeHTML(figure.label);
+          return `
+            <figure class="work-figure">
+              <a class="work-figure-image" href="${imageUrl}" aria-label="Open ${label} at full size">
+                <img src="${imageUrl}" alt="${label}" width="${escapeHTML(figure.width)}" height="${escapeHTML(figure.height)}" loading="lazy" decoding="async">
+              </a>
+              <figcaption>
+                <p class="work-figure-caption"><strong>${label}</strong> ${escapeHTML(figure.caption)}</p>
+                <p class="work-figure-credit">
+                  ${escapeHTML(figure.credit)} ·
+                  <a href="${escapeHTML(figure.source_url)}">Source</a> ·
+                  <a href="${escapeHTML(figure.license_url)}">License</a>
+                </p>
+              </figcaption>
+            </figure>`;
+        }).join("")
+      : '<p class="relation-empty">No figures are hosted here yet. See <button type="button" data-figure-versions>Versions</button> for the original publication.</p>';
+    relationList.querySelector("[data-figure-versions]")?.addEventListener("click", () => {
+      selectTab("versions", true);
     });
   }
 
@@ -260,9 +339,16 @@
   }
 
   function render() {
+    const showingFigures = selectedType === "figures";
+    root.classList.toggle("showing-work-figures", showingFigures);
+    relationDetail.hidden = showingFigures;
     renderTabs();
-    renderList();
-    renderDetail();
+    if (showingFigures) {
+      renderFigures();
+    } else {
+      renderList();
+      renderDetail();
+    }
   }
 
   copyBibTeX.addEventListener("click", async () => {

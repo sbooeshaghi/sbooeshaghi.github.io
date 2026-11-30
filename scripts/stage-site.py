@@ -31,6 +31,7 @@ PUBLIC_DATABASE_FILES = [
     "publication-authors.json",
     "publications.json",
     "quotes.json",
+    "work-figures.json",
 ]
 
 

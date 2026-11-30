@@ -53,6 +53,7 @@ class StageTest(unittest.TestCase):
 
             self.assertTrue((destination / "impact.html").is_file())
             self.assertTrue((destination / "impact.js").is_file())
+            self.assertTrue((destination / "db" / "work-figures.json").is_file())
             self.assertTrue((destination / "posts" / "published.html").is_file())
             self.assertFalse((destination / "posts" / "draft.md").exists())
             self.assertFalse((destination / "posts" / "stale.md").exists())
@@ -67,6 +68,20 @@ class SiteTest(unittest.TestCase):
         cls.site = cls.directory / "site"
         cls.site.mkdir()
         (cls.site / "index.html").write_text("home")
+        figure_path = cls.site / "img" / "work-figures" / "test-figure-1.png"
+        figure_path.parent.mkdir(parents=True)
+        figure_path.write_bytes(b"test image")
+        cls.work_figure = {
+            "label": "Figure 1",
+            "caption": "An exact source caption with < and & characters.",
+            "url": "/img/work-figures/test-figure-1.png",
+            "source_url": "https://example.org/paper#fig1",
+            "publication_doi": "10.1234/test",
+            "credit": "Test Author (2026)",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "width": 1000,
+            "height": 600,
+        }
         (cls.site / "img" / "impact").mkdir(parents=True)
         (cls.site / "img" / "impact" / "test-figure.png").touch()
         (cls.site / "impact.html").write_text(
@@ -265,6 +280,12 @@ class SiteTest(unittest.TestCase):
                 }
             ],
         }
+        (cls.site / "db" / "work-figures.json").write_text(
+            json.dumps({
+                "schema_version": "work-figures-v1",
+                "works": {"work:test": [cls.work_figure]},
+            })
+        )
         source = cls.directory / "graph.json"
         source.write_text(json.dumps(graph))
         database = cls.directory / "site.sqlite"
@@ -485,6 +506,17 @@ class SiteTest(unittest.TestCase):
             },
         )
 
+    def test_fetch_work_returns_figure_caption_and_citable_provenance(self):
+        response = self.client.get("/api/fetch?id=work:test")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json["object"]["metadata"]["figures"],
+            [{**self.work_figure, "url": f"https://sina.bio{self.work_figure['url']}"}],
+        )
+        with self.client.get(self.work_figure["url"]) as image:
+            self.assertEqual(image.status_code, 200)
+            self.assertEqual(image.mimetype, "image/png")
+
     def test_fetch_exposes_safe_metadata_but_not_pipeline_provenance(self):
         claim = self.client.get("/api/fetch?id=claim:test").json["object"]
         self.assertEqual(
@@ -597,6 +629,65 @@ class SiteTest(unittest.TestCase):
     def test_deployable_database_omits_local_paths_and_identifiers(self):
         self.assertNotIn("/private/", self.database_text)
         self.assertNotIn("local-secret", self.database_text)
+
+
+class WorkFigureTest(unittest.TestCase):
+    def test_figure_manifest_rejects_unrelated_or_unapproved_inputs(self):
+        builder = load_builder()
+        objects = [
+            {"kind": "work", "id": "work:test"},
+            {
+                "kind": "publication",
+                "id": "publication:test",
+                "properties": {"work_id": "work:test", "doi": "10.1234/test"},
+            },
+        ]
+        figure = {
+            "label": "Figure 1",
+            "caption": "Source caption.",
+            "url": "/img/work-figures/test-image.jpg",
+            "source_url": "https://example.org/paper#fig1",
+            "publication_doi": "10.1234/test",
+            "credit": "Test Author (2026)",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "width": 800,
+            "height": 600,
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            asset = root / figure["url"].lstrip("/")
+            asset.parent.mkdir(parents=True)
+            asset.touch()
+            manifest = root / "db" / "work-figures.json"
+            manifest.parent.mkdir()
+
+            def write_figures(*records):
+                manifest.write_text(json.dumps({
+                    "schema_version": "work-figures-v1",
+                    "works": {"work:test": records},
+                }))
+
+            for changes, problem in [
+                ({"publication_doi": "10.1234/different"}, "DOI is not listed"),
+                ({"source_path": "/private/author-copy.pdf"}, "Unexpected figure fields"),
+                ({"source_url": "file:///private/author-copy.pdf"}, "Invalid figure source URL"),
+                ({"license_url": "https://example.org/rights"}, "Unsupported figure license"),
+                ({"url": "/img/work-figures/missing.jpg"}, "Missing or redirected figure asset"),
+                ({"url": "/img/work-figures/source.pdf"}, "Invalid figure asset URL"),
+            ]:
+                with self.subTest(changes=changes):
+                    write_figures({**figure, **changes})
+                    with self.assertRaisesRegex(ValueError, problem):
+                        builder.work_figures(root, objects)
+
+            write_figures(figure, figure)
+            with self.assertRaisesRegex(ValueError, "Duplicate figure label"):
+                builder.work_figures(root, objects)
+
+            write_figures(figure)
+            asset.with_name("unreviewed.png").touch()
+            with self.assertRaisesRegex(ValueError, "exactly match"):
+                builder.work_figures(root, objects)
 
 
 if __name__ == "__main__":

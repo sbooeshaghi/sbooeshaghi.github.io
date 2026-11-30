@@ -42,6 +42,32 @@ This rebuilds `db/cited-by.json`, regenerates `works/*.html`, and verifies that
 every rendered row traces back to API data or the Google Scholar overlay. It also
 verifies that every work page has author metadata for each listed DOI version.
 
+## Work figures
+
+`db/work-figures.json` is the reviewed public figure snapshot. It maps authored
+Work IDs to figures in source order. Each entry has a `label`, the original
+`caption`, `width` and `height`, a local image `url`, the concrete source's
+`publication_doi` and `source_url`, and its `credit` and `license_url`. A Work
+can use a different source version for a corrected figure. Caption line breaks
+and notation may be normalized for display; the wording is not summarized.
+
+Use original images and captions from the publisher or the
+[PMC Cloud archive](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/) for figures that
+can be redistributed. Keep figure-specific credits. Check for corrections and
+third-party exceptions instead of assuming an article license covers every panel.
+For separate supplements, match each image to its labeled caption. If the only
+source is a PDF and its license permits it, render just the figure and record
+that in the credit. Large images may be encoded losslessly for the browser.
+Keep source PDFs, article XML, supplemental documents, and unreviewed assets
+outside the public tree. Only the reviewed images in `img/work-figures/` and
+the manifest ship with the site. The site database build checks that those
+files match the manifest and that each DOI belongs to its Work.
+
+The Figures tab loads the manifest on demand. `/api/fetch` exposes the same
+records as `object.metadata.figures`. Missing records mean nothing is hosted
+yet, not that a paper has no figures. A gallery can draw on an earlier
+redistributable version and need not include figures from every version.
+
 ## Site-wide object catalog
 
 `scripts/build-site-db.py` compiles one read-only object catalog from four

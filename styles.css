@@ -1519,6 +1519,62 @@ body.graph-mock-page {
   align-items: start;
 }
 
+.relationship-inspector.showing-work-figures {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.work-figure {
+  margin: 0;
+  padding: clamp(0.65rem, 2vw, 1.2rem);
+  background: #fff;
+  border: 1px solid #d8d8d8;
+}
+
+.work-figure-image {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.work-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.work-figure figcaption {
+  margin: 0.8rem auto 0;
+  max-width: 84ch;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.work-figure figcaption p {
+  margin: 0;
+}
+
+.work-figure-caption {
+  white-space: pre-line;
+}
+
+.work-figure figcaption .work-figure-credit {
+  margin-top: 0.35rem;
+  color: #666;
+  font-size: 0.78rem;
+}
+
+.relation-empty button {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .study-impact-main {
   display: grid;
   gap: 0.85rem;
