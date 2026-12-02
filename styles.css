@@ -185,6 +185,18 @@ span[style*="width"] {
   margin-top: 1.25rem;
 }
 
+.discovery-links,
+.work-discovery {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+.work-discovery summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
 #siteLinks {
   display: grid;
   gap: 0.45rem;

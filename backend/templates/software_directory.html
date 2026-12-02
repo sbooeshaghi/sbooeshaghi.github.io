@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Software in the scientific index | Sina Booeshaghi</title>
+    <link rel="stylesheet" href="/styles.css"><link rel="canonical" href="{{ origin }}/software">
+    <link rel="alternate" type="application/json" href="/api/search?kind=software">
+    <link rel="alternate" type="text/markdown" href="/api/search?kind=software&amp;format=markdown">
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools.html">Tools</a> / Software index</nav>
+    <main class="collection-page">
+      <h1>Software in the scientific index</h1>
+      <p>These projects are connected to papers in the index. Some are third-party tools; a connection does not imply authorship.</p>
+      <ul>{% for s in software %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ul>
+    </main>
+  </body>
+</html>

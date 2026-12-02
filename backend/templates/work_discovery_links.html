@@ -1,0 +1,14 @@
+<details class="work-discovery">
+  <summary>Publication versions, figures, software and downstream uses</summary>
+  {% if versions %}<h3>Citable versions</h3><ul>{% for v in versions %}
+    <li><a href="{{ v.url }}">{{ v.label }}</a> — {{ v.venue }}{% if v.date %} ({{ v.date }}){% endif %}{% if v.doi %} · <a href="https://doi.org/{{ v.doi }}">{{ v.doi }}</a>{% endif %}
+      {% if v.description and v.description != v.label %}<p>{{ v.description }}</p>{% endif %}</li>
+  {% endfor %}</ul>{% endif %}
+  {% if software %}<h3>Software connected to this work</h3><ul>{% for s in software %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ul>{% endif %}
+  {% if figures %}<h3>Figures and source captions</h3><ol>{% for f in figures %}
+    <li><a href="{{ f.url }}">{{ f.label }}</a> — {{ f.caption }}
+      <a href="{{ f.source_url }}">Original figure</a> · {{ f.credit }} · <a href="{{ f.license_url }}">License</a></li>
+  {% endfor %}</ol>{% endif %}
+  {% if impacts %}<h3>Documented downstream uses</h3><ul>{% for i in impacts %}<li><a href="{{ i.url }}">{{ i.label }}</a></li>{% endfor %}</ul>{% endif %}
+  <p>Explore the complete record: <a href="{{ api }}">JSON</a> · <a href="{{ api }}&amp;format=markdown">Markdown</a>.</p>
+</details>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="A. Sina Booeshaghi" />
+    <meta name="description" content="Research tools by task: check single-cell FASTQ reads against their barcode and UMI layout, find sequencing metadata, or reuse open syringe pump hardware. Find code, evidence, and what to cite." />
+    <link rel="canonical" href="https://sina.bio/tools.html" />
+    <link rel="alternate" type="application/json" href="/api/fetch?id=guide%3Atools" />
+    <link rel="alternate" type="text/markdown" href="/api/fetch?id=guide%3Atools&amp;format=markdown" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Research tools by task | Sina Booeshaghi</title>
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">Tools</span>
+    </nav>
+    <main class="collection-page">
+      <h1>Research tools by task</h1>
+      <p>Start with a question, or <a href="/software">browse all software connected to the indexed papers</a>.</p>
+      <nav aria-label="Choose a task">
+        <ul>
+          <li><a href="#seqcheck">Check FASTQ reads against an assay layout</a></li>
+          <li><a href="#seqspec">Describe a library and its read structure</a></li>
+          <li><a href="#seqgen">Generate test reads with known errors</a></li>
+          <li><a href="#kb-python">Turn RNA-seq reads into a count matrix</a></li>
+          <li><a href="#concordex">Find tissue regions with similar cell-type composition</a></li>
+          <li><a href="#ffq">Find metadata and file locations for a sequencing accession</a></li>
+          <li><a href="#poseidon">Find an open syringe pump design and see what others built with it</a></li>
+        </ul>
+      </nav>
+
+      <section id="seqcheck" aria-labelledby="seqcheck-heading">
+        <h2 id="seqcheck-heading">Do my FASTQ reads match the expected barcode and UMI layout?</h2>
+        <p>
+          Use <a href="https://github.com/sbooeshaghi/seqcheck">seqcheck</a>.
+          Run <code>seqcheck check</code> with the FASTQ files, the assay’s
+          <a href="#seqspec">seqspec</a>, and the modality to check (for example, RNA).
+          Its report shows whether
+          reads cover each expected region, whether barcodes match the supplied
+          list exactly, and how diverse the observed sequences are in a UMI
+          region declared random. A random UMI has no single expected sequence.
+        </p>
+        <p>
+          The <a href="https://github.com/sbooeshaghi/seqcheck#quick-start">seqcheck quick start</a>
+          runs the checks on example data and shows how to turn the JSON results
+          into an HTML report. To build the revision below, its
+          <a href="https://github.com/sbooeshaghi/seqcheck/blob/d2d03420b42362c041cdbf0edc487f9036b1cd6f/Cargo.toml">build file</a>
+          expects a <code>seqspec</code> source checkout next to <code>seqcheck</code>.
+        </p>
+        <p>
+          <strong>Cite the validator as software.</strong> The project does not list
+          a separate paper in its README. Link to the revision you ran; for example:
+          S. Booeshaghi (2026), <cite>seqcheck</cite>,
+          <a href="https://github.com/sbooeshaghi/seqcheck/commit/d2d03420b42362c041cdbf0edc487f9036b1cd6f">commit d2d0342</a>.
+          The paper below is the citation for the format, not for the validator.
+        </p>
+      </section>
+
+      <section id="seqspec" aria-labelledby="seqspec-heading">
+        <h2 id="seqspec-heading">How do I describe a library and check its specification?</h2>
+        <p>
+          <a href="https://github.com/pachterlab/seqspec">seqspec</a> is a
+          machine-readable format for recording which parts of each read should
+          contain a cell barcode, a unique molecular identifier (UMI), or a
+          biological sequence. <code>seqspec check</code> checks the declaration
+          itself. A valid declaration can still put the barcode in the wrong
+          read; use <a href="#seqcheck">seqcheck</a> to test it against your data.
+        </p>
+        <p>
+          The <a href="https://igvf.org/news/seqspec/">IGVF Consortium describes how it uses seqspec</a>
+          to document the design of submitted datasets and distinguishes it from
+          seqcheck’s read-based quality control. The <a href="/software/seqspec">seqspec software record</a>
+          links the format to the research that uses it.
+        </p>
+        <p>
+          <strong>Cite the format:</strong> A. S. Booeshaghi, X. Chen, and L. Pachter.
+          <a href="https://doi.org/10.1093/bioinformatics/btae168">A machine-readable specification for genomics assays</a>.
+          <cite>Bioinformatics</cite> 40(4), btae168 (2024).
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11009023/">Open full text</a>
+          · <a href="/work/a-machine-readable-specification-for-genomics-assays">Figures and publication record</a>.
+          For use outside the consortium, the <a href="/impact/seqspec-biodiversity-cell-atlas">Biodiversity Cell Atlas</a> documents how its pipeline uses the format.
+        </p>
+      </section>
+
+      <section id="seqgen" aria-labelledby="seqgen-heading">
+        <h2 id="seqgen-heading">How do I generate test reads with known errors?</h2>
+        <p>
+          <a href="https://github.com/sbooeshaghi/seqgen">seqgen</a> takes a
+          seqspec and a simulation profile and produces synthetic FASTQs with a
+          record of the changes it introduced. Use it to test a pipeline when
+          you need to know the right answer in advance.
+        </p>
+      </section>
+
+      <section id="kb-python" aria-labelledby="kb-python-heading">
+        <h2 id="kb-python-heading">How do I turn single-cell RNA-seq reads into counts?</h2>
+        <p>
+          <a href="https://github.com/pachterlab/kb_python">kb-python</a> runs
+          <a href="/software/kallisto">kallisto</a> and
+          <a href="/software/bustools">bustools</a> to generate count matrices from reads. The
+          <a href="/work/kallisto-bustools-and-kb-python-for-quantifying-bulk-single-cell-and-si-9744bcce">RNA-seq quantification protocol</a>
+          covers single cells, single nuclei, and bulk RNA-seq.
+        </p>
+      </section>
+
+      <section id="concordex" aria-labelledby="concordex-heading">
+        <h2 id="concordex-heading">Which tissue regions have similar cell-type composition?</h2>
+        <p>
+          <a href="https://github.com/pachterlab/concordex">concordex</a>
+          compares the mix of cell types in local neighborhoods to identify
+          regions in spatial tissue data. See the
+          <a href="/work/characterization-of-spatial-homogeneous-regions-in-tissues-with-concordex">concordex paper and tissue figures</a>.
+        </p>
+      </section>
+      <section id="ffq" aria-labelledby="ffq-heading">
+        <h2 id="ffq-heading">How do I find sequencing metadata and download links for an accession?</h2>
+        <p><a href="/software/ffq">ffq</a> retrieves metadata and file links from sequencing archives.
+          The <a href="https://github.com/pachterlab/ffq">repository</a> has usage examples;
+          the <a href="/work/metadata-retrieval-from-sequence-databases-with-ffq">ffq work page</a> links to the published paper, its figures, and studies that used it.</p>
+      </section>
+      <section id="poseidon" aria-labelledby="poseidon-heading">
+        <h2 id="poseidon-heading">Is there an open syringe pump design I can adapt for a research instrument?</h2>
+        <p><a href="https://pachterlab.github.io/poseidon/">Poseidon</a> is an open syringe pump and microscope design.
+          Cite <a href="https://doi.org/10.1038/s41598-019-48815-9">the original hardware paper</a> for the design.
+          For an independent adaptation, see <a href="/impact/poseidon-protein-crystal-structures">how Whitman College researchers used the pumps to study protein crystals</a>, with the downstream paper and deposited structure.</p>
+      </section>
+    </main>
+  </body>
+</html>

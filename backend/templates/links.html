@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-6P1ZQ0CC8F"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-6P1ZQ0CC8F");
+    </script>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Links and quotes collected by A. Sina Booeshaghi."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="canonical" href="{{ origin }}/links.html" />
+    <title>Links & Quotes | Sina Booeshaghi</title>
+    <script>
+      async function copyText(value) {
+        try {
+          await navigator.clipboard.writeText(value);
+          return true;
+        } catch {
+          const textarea = document.createElement("textarea");
+          textarea.value = value;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          textarea.remove();
+          return copied;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        for (const button of document.querySelectorAll(".quote-copy-button")) {
+          button.hidden = false;
+          button.addEventListener("click", async () => {
+            window.clearTimeout(button.resetTimer);
+            const copied = await copyText(button.previousElementSibling.textContent);
+            button.textContent = copied ? "Copied" : "Copy failed";
+            button.setAttribute("aria-label", copied ? "Quote copied" : "Could not copy quote");
+            button.resetTimer = window.setTimeout(() => {
+              button.textContent = "Copy";
+              button.setAttribute("aria-label", "Copy quote");
+            }, 1200);
+          });
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current">Links &amp; Quotes</span>
+    </nav>
+    <main class="collection-page">
+      <h1>Links &amp; Quotes</h1>
+      <section aria-labelledby="links-heading">
+        <h2 id="links-heading">Links</h2>
+        <ul id="linkList" class="curated-links">
+          {% for link in links %}
+          <li class="curated-link"><a class="curated-link-title" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% if link.description %}: <span class="curated-link-description">{{ link.description }}</span>{% endif %}{% for alt in link.alternates %} <a class="curated-link-alternate" href="{{ alt.url }}" target="_blank" rel="noopener">[{{ alt.label }}]</a>{% endfor %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section aria-labelledby="quotes-heading">
+        <h2 id="quotes-heading">Quotes</h2>
+        <div id="quoteList" class="quote-list">
+          {% for quote in quotes %}
+          <figure class="quote-item">
+            <blockquote{% if quote.url %} cite="{{ quote.url }}"{% endif %}>
+              {% if quote.format == 'fasta' %}<pre class="quote-sequence">{{ quote.text }}</pre>{% else %}<p>{{ quote.text }}</p>{% endif %}
+              <button type="button" class="quote-copy-button" aria-label="Copy quote" aria-live="polite" hidden>Copy</button>
+            </blockquote>
+            <figcaption>— {% if quote.url %}<a href="{{ quote.url }}" target="_blank" rel="noopener">{{ quote.origin }}</a>{% else %}{{ quote.origin }}{% endif %}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

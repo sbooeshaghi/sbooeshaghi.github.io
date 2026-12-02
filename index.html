@@ -26,6 +26,14 @@
 
     <!-- Title -->
     <title>Sina Booeshaghi</title>
+    <link rel="canonical" href="https://sina.bio/" />
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"ProfilePage","url":"https://sina.bio/",
+       "mainEntity":{"@type":"Person","@id":"https://sina.bio/author/a-sina-booeshaghi",
+       "name":"A. Sina Booeshaghi","alternateName":"Sina Booeshaghi","url":"https://sina.bio/",
+       "sameAs":["https://orcid.org/0000-0002-6442-4502","https://github.com/sbooeshaghi"]}}
+    </script>
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css" />
@@ -60,7 +68,7 @@
       <div id="authorInfo">
         <!-- Credit Name -->
         <h3 style="text-align: center">
-          <span id="creditName">A. Sina Booeshaghi</span>,
+          <a id="creditName" href="/author/a-sina-booeshaghi">A. Sina Booeshaghi</a>,
           <span id="degree">Ph.D.</span>
         </h3>
 
@@ -145,6 +153,9 @@
         <a class="button site-link" href="publications.html"
           ><i class="fa fa-book"></i> Works</a
         >
+        <a class="button site-link" href="/tools.html"
+          ><i class="fa fa-wrench" aria-hidden="true"></i> Tools</a
+        >
         <a class="button site-link" href="blog.html"
           ><i class="fa fa-comment"></i> Blog</a
         >
@@ -155,6 +166,7 @@
           ><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Impact</a
         >
       </div>
+      <p class="discovery-links"><a href="/llms.txt">Agent guide and API</a></p>
       <div id="externalLinks">
         <a
           class="button external-link"

@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from xml.etree.ElementTree import Element, TreeBuilder
 
 
@@ -158,6 +158,49 @@ class VisibleTextParser(HTMLParser):
     def text(self) -> str:
         lines = [" ".join(line.split()) for line in "".join(self.parts).splitlines()]
         return "\n".join(line for line in lines if line)
+
+
+class GuideParser(VisibleTextParser):
+    """Index the public tools guide itself, including its citable links."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_main = False
+        self.in_title = False
+        self.title = ""
+        self.description = ""
+        self.href = ""
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if tag == "meta" and fields.get("name") == "description":
+            self.description = fields["content"]
+        if tag == "main":
+            self.in_main = True
+        if self.in_main:
+            super().handle_starttag(tag, attrs)
+            if not self.skipped_depth and tag == "h1":
+                self.in_title = True
+            if not self.skipped_depth and tag == "a" and fields.get("href"):
+                self.href = urljoin("https://sina.bio/tools.html", fields["href"])
+                self.parts.append("[")
+
+    def handle_data(self, data):
+        if self.in_main:
+            super().handle_data(data)
+            if self.in_title:
+                self.title += data
+
+    def handle_endtag(self, tag):
+        if self.in_main:
+            if tag == "a" and self.href:
+                self.parts.append(f"]({self.href})")
+                self.href = ""
+            super().handle_endtag(tag)
+            if tag == "h1":
+                self.in_title = False
+            if tag == "main":
+                self.in_main = False
 
 
 class ImpactCardParser(HTMLParser):
@@ -568,7 +611,8 @@ def published_impact_objects(site_root: Path, graph_objects: list[dict]) -> list
                 "label": title,
                 "description": description,
                 "content": description,
-                "url": f"/impact.html#{slug}",
+                "url": f"/impact/{slug}",
+                "route": ("impact", slug),
                 "properties": {
                     "date": stamp,
                     "sources": sources,
@@ -585,7 +629,15 @@ def site_content_objects(site_root: Path | None, graph_objects: list[dict]) -> l
     if site_root is None:
         return []
     root = site_root.resolve()
+    guide = GuideParser()
+    guide.feed((root / "tools.html").read_text())
+    guide.close()
+    if not (guide.title and guide.description and guide.text()):
+        raise ValueError("tools.html must have a visible titled guide and a meta description.")
     return [
+        {"id": "guide:tools", "kind": "guide", "label": guide.title.strip(),
+         "description": guide.description, "content": guide.text(), "url": "/tools.html",
+         "properties": {}, "identifiers": []},
         *published_post_objects(root),
         *curated_link_objects(root),
         *quote_objects(root),
@@ -819,6 +871,7 @@ def build(
                 )
 
         connection.commit()
+        route_count = connection.execute("SELECT COUNT(*) FROM routes").fetchone()[0]
         connection.execute("PRAGMA optimize")
         connection.commit()
     finally:
@@ -828,7 +881,7 @@ def build(
     print(
         f"Built {output_path} with {len(public_objects)} objects "
         f"({len(graph_objects)} scientific and {len(content_objects)} site content), "
-        f"{len(graph.get('connections', []))} connections, and {len(routes)} routes."
+        f"{len(graph.get('connections', []))} connections, and {route_count} routes."
     )
 
 

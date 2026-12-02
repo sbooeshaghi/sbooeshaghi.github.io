@@ -9,7 +9,8 @@ The site exposes one read-only catalog for scientific objects, published essays,
 - [Blog posts](https://sina.bio/api/search?kind=post&format=markdown): Published essays, newest first.
 - [Curated links](https://sina.bio/api/search?kind=link&format=markdown): Saved resources with concise summaries.
 - [Quotes](https://sina.bio/api/search?kind=quote&format=markdown): Verbatim quotations and their origins.
-- [Works](https://sina.bio/api/search?kind=work&format=markdown): Stable groupings of Sina's scientific work.
+- [Sina’s works](https://sina.bio/api/search?kind=work&scope=authored&format=markdown): The curated works on the [Works page](https://sina.bio/publications.html). Without `scope=authored`, the Work collection also includes papers that cite these works.
+- [Research tools by task](https://sina.bio/tools.html): Choose software by what you want to do, with maintained repositories, documentation and what to cite.
 - [Publications](https://sina.bio/api/search?kind=publication&format=markdown): Concrete citable versions of works.
 - [Authors](https://sina.bio/api/search?kind=person&format=markdown): People connected to indexed science.
 - [Claims](https://sina.bio/api/search?kind=claim&format=markdown): Atomic statements grounded in exact evidence.
@@ -20,7 +21,7 @@ The site exposes one read-only catalog for scientific objects, published essays,
 ## Research impact
 
 - [Impact cards](https://sina.bio/api/search?kind=impact&format=markdown): One object per documented downstream use, newest first. Fetch a card for `metadata.date` (the date of the cited downstream record, at its available precision), structured sources and figures, and related Work IDs with exact publication links.
-- [Impact page](https://sina.bio/impact.html): The same cards in HTML, with figures and sources under each description.
+- [Impact page](https://sina.bio/impact.html): Every card links to its own permanent HTML page with the evidence, figures when available, and related work. Cite the individual card or, for a downstream finding, its primary source.
 
 ## Search and fetch
 
@@ -28,5 +29,7 @@ The site exposes one read-only catalog for scientific objects, published essays,
 - Fetch an object with `GET https://sina.bio/api/fetch?id=<result-id>`.
 
 Both operations return JSON by default. Request `text/markdown` with the HTTP `Accept` header or add `format=markdown` for a compact Markdown representation. Both support `limit` and `offset`; responses report `total`. Search also supports a `kind` without `q`, which enumerates that collection.
+
+If you already have a work, publication, software, impact, essay or tool-guide page URL, request it directly with `Accept: text/markdown` or `Accept: application/json`. Ordinary browsers receive the HTML. The [tools guide in the catalog](https://sina.bio/api/fetch?id=guide%3Atools&format=markdown) includes links to code and citations for each task.
 
 Scientific connections include their explanatory statement and any verbatim evidence spans. Evidence links to its source object. Generated candidates, private papers, local paths, credentials, and ingestion provenance are excluded from this accepted public snapshot.

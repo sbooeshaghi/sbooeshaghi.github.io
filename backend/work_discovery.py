@@ -1,0 +1,102 @@
+"""HTML discovery over the published catalog, not the much larger citing corpus."""
+
+import json
+import re
+import unicodedata
+from functools import lru_cache
+from urllib.parse import urlencode
+
+from flask import render_template
+
+
+def _read(root, name):
+    return json.loads((root / "db" / name).read_text())
+
+
+def _words(text):
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", ascii_text.lower()).strip()
+
+
+@lru_cache(maxsize=4)
+def selected_works(root):
+    # The authored catalog, in editorial order. Do not infer authorship from a
+    # search hit, a citation edge, or the name of an indexed software project.
+    return {
+        "work:" + _words(item["title"].replace("&", " and ")).replace(" ", "-"): item
+        for item in _read(root, "publications.json")
+    }
+
+
+@lru_cache(maxsize=4)
+def _metrics(root):
+    citations = {slug: len(row.get("cited_by", []))
+                 for slug, row in _read(root, "cited-by.json")["works"].items()}
+    coauthors = set()
+    for work in _read(root, "publication-authors.json")["works"].values():
+        for version in work.get("versions", []):
+            for author in version.get("authors", []):
+                name = _words(author.get("name") or "")
+                orcid = (author.get("orcid") or "").rstrip("/").split("/")[-1].upper()
+                if (name and name not in {"a sina booeshaghi", "ali s booeshaghi",
+                                          "sina booeshaghi", "ali sina booeshaghi"}
+                        and orcid != "0000-0002-6442-4502"):
+                    coauthors.add(orcid or name)
+    return citations, len(coauthors)
+
+
+def render_works(database, root, origin):
+    selected = selected_works(root)
+    rows = dict(database.execute(
+        "SELECT id, url FROM objects WHERE id IN (SELECT value FROM json_each(?))",
+        (json.dumps(list(selected)),),
+    ).fetchall())
+    counts, coauthors = _metrics(root)
+    works = []
+    for work_id, item in selected.items():
+        works.append({
+            "title": item["title"], "summary": item["summary"], "url": rows[work_id],
+            "versions": item.get("versions") or item.get("links", []),
+            "citations": counts.get(work_id.removeprefix("work:"), 0),
+        })
+    ranked = sorted((w["citations"] for w in works), reverse=True)
+    metrics = [(len(works), "works"), (coauthors, "coauthors"), (sum(ranked), "citations"),
+               (sum(n >= rank for rank, n in enumerate(ranked, 1)), "h-index")]
+    return render_template("publications.html", works=works, metrics=metrics, origin=origin)
+
+
+def render_rich_work(database, selected, path, origin):
+    # Keep the generated, interactive article. Add ordinary links using the
+    # actual canonical routes in the current snapshot (some slugs are hashed).
+    html = path.read_text()
+    properties = json.loads(selected["properties"])
+    version_ids = properties.get("version_ids", [])
+    parameters = (json.dumps(version_ids),)
+    versions = database.execute("""
+        SELECT o.url, json_extract(o.properties, '$.venue') AS venue,
+               json_extract(o.properties, '$.date') AS date,
+               json_extract(o.properties, '$.doi') AS doi, o.label, o.description
+        FROM objects o WHERE kind = 'publication' AND id IN (SELECT value FROM json_each(?))
+        ORDER BY date DESC, id
+    """, parameters).fetchall()
+    software = database.execute("""
+        SELECT DISTINCT o.label, o.url FROM connections c JOIN objects o ON o.id = c.target_id
+        WHERE o.kind = 'software' AND c.source_id IN (SELECT value FROM json_each(?))
+        ORDER BY o.label COLLATE NOCASE
+    """, parameters).fetchall()
+    impacts = database.execute("""
+        SELECT o.label, o.url FROM objects o, json_each(o.properties, '$.related_works') w
+        WHERE o.kind = 'impact' AND json_extract(w.value, '$.id') = ?
+        ORDER BY json_extract(o.properties, '$.date') DESC, o.id
+    """, (selected["id"],)).fetchall()
+    canonical = origin + selected["path"]
+    api = "/api/fetch?" + urlencode({"id": selected["id"]})
+    head = render_template("work_discovery_head.html", canonical=canonical, api=api,
+                           title=selected["label"], description=selected["description"])
+    details = render_template("work_discovery_links.html", versions=versions, software=software,
+                              impacts=impacts, figures=properties.get("figures", []), api=api)
+    # Put links before the (sometimes large) embedded inspector JSON, so even
+    # clients that read only the start of an article reach its citable records.
+    marker = '<section class="relationship-inspector"'
+    insertion = marker if marker in html else "</article>"
+    return html.replace("</head>", head + "</head>", 1).replace(insertion, details + insertion, 1)

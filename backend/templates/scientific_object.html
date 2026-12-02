@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ description or (kind_label ~ ': ' ~ title) }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="describedby" href="/llms.txt">
+    <link rel="alternate" type="application/json" href="{{ representations.json }}">
+    <link rel="alternate" type="text/markdown" href="{{ representations.markdown }}">
+    <script type="application/ld+json">{{ schema | tojson }}</script>
+    {% if kind == 'publication' %}
+    <meta name="citation_title" content="{{ title }}">
+    {% for author in authors %}<meta name="citation_author" content="{{ author }}">
+    {% endfor %}
+    {% if date %}<meta name="citation_publication_date" content="{{ date }}">{% endif %}
+    {% if doi %}<meta name="citation_doi" content="{{ doi }}">{% endif %}
+    {% endif %}
+    <link rel="stylesheet" href="/styles.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6P1ZQ0CC8F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date()); gtag("config", "G-6P1ZQ0CC8F");
+    </script>
+  </head>
+  <body class="object-detail-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <span>Scientific index</span> <span aria-hidden="true">/</span>
+      <span>{{ kind_label }}</span> <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current">{{ title }}</span>
+    </nav>
+    <main class="work-page study-graph-page">
+      <section class="study-focus" aria-label="Selected object">
+        <div>
+          <span class="study-label">{{ kind_label }}</span>
+          <h1>{{ title }}</h1>
+          {% if kind == 'publication' and (note or authors) %}
+          <p><strong>Cite this version:</strong>
+            {% if authors %}{{ authors[:8] | join(', ') }}{% if authors|length > 8 %} and {{ authors|length - 8 }} others{% endif %}. {% endif %}{{ note }}</p>
+          {% endif %}
+          {% if description %}<p>{{ description }}</p>{% endif %}
+          {% if links %}<div class="relation-identifiers study-object-identifiers">
+            {% for link in links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+          </div>{% endif %}
+        </div>
+        <dl class="study-stats">
+          <div><dt>Relations</dt><dd>{{ counts.values() | sum }}</dd></div>
+          <div><dt>Kinds</dt><dd>{{ counts | length }}</dd></div>
+        </dl>
+      </section>
+      {% if context_links %}
+      <section class="relationship-list-panel">
+        <h2>{% if kind == 'work' %}Citable versions{% elif kind == 'publication' %}Version of{% else %}Indexed in{% endif %}</h2>
+        <ul>{% for link in context_links %}
+          <li><a href="{{ link.path }}">{{ link.title }}</a> — {{ link.note or link.kind }}</li>
+        {% endfor %}</ul>
+      </section>
+      {% endif %}
+      <section class="relationship-list-panel" id="connected-records" aria-labelledby="connections-heading">
+        <h2 id="connections-heading">Connected records</h2>
+        {% if expanded %}<p><a href="{{ path }}#connected-records">Back to all relation types</a></p>{% endif %}
+        {% for group in groups %}
+        <section>
+          <h3>{{ group.label }} ({{ group.count }})</h3>
+          {% if expanded %}<p>Showing {{ group.start }}–{{ group.start + group["items"]|length - 1 }}.</p>{% endif %}
+          <ul>{% for item in group["items"] %}
+            <li><a href="{{ item.path }}">{{ item.title }}</a>{% if item.note %} — {{ item.note }}{% endif %}
+              {% if item.statement %}<p>{{ item.statement }}</p>{% endif %}
+              {% if item.evidence %}
+              <details><summary>Evidence</summary>
+                <blockquote>{{ item.evidence.quote }}</blockquote>
+                <p>Source: <a href="{{ item.evidence.path }}">{{ item.evidence.label }}</a></p>
+              </details>
+              {% endif %}
+            </li>
+          {% endfor %}</ul>
+          {% if group.all %}<p><a href="{{ group.all }}">Browse all {{ group.count }} {{ group.label|lower }}</a></p>{% endif %}
+          {% if group.previous %}<a rel="prev" href="{{ group.previous }}">Previous {{ group.label|lower }}</a>{% endif %}
+          {% if group.next %}<a rel="next" href="{{ group.next }}">Next {{ group.label|lower }}</a>{% endif %}
+        </section>
+        {% else %}<p>No indexed relations.</p>{% endfor %}
+      </section>
+      {% if counts %}
+      <p data-object-status role="status" hidden></p>
+      <details class="relationship-list-panel" data-object-content data-object-counts='{{ counts | tojson }}' hidden>
+        <summary>Explore relations interactively</summary>
+        <section class="relationship-inspector" aria-label="Interactive relation inspector">
+          <section class="relationship-list-panel" aria-label="Relations">
+            <div class="relation-tabs" role="tablist" aria-label="Related object kinds" data-object-tabs></div>
+            <div class="reason-list" data-object-relations></div>
+          </section>
+          <aside class="evidence-panel relationship-detail" aria-live="polite">
+            <span class="study-label" data-relation-kind>Relation</span>
+            <h2 data-relation-title></h2>
+            <div class="relation-identifiers" data-relation-identifiers hidden></div>
+            <p class="selected-relation-statement" data-relation-statement></p>
+            <details class="relationship-evidence" data-relation-evidence>
+              <summary>Evidence <span class="evidence-summary" data-evidence-summary></span></summary>
+              <table class="relationship-evidence-table">
+                <thead><tr><th>Span</th><th>Source</th></tr></thead>
+                <tbody data-evidence-rows></tbody>
+              </table>
+            </details>
+          </aside>
+        </section>
+      </details>
+      <script defer src="/object-page.js"></script>
+      {% endif %}
+      <footer>
+        <nav aria-label="Explore the site"><a href="/publications.html">Selected works</a> ·
+          <a href="/tools.html">Tools guide</a> · <a href="/impact.html">Documented impact</a></nav>
+        <p>Read this record as <a href="{{ representations.json }}">JSON</a> or
+          <a href="{{ representations.markdown }}">Markdown</a>. <a href="/llms.txt">Catalog guide</a>.</p>
+      </footer>
+    </main>
+  </body>
+</html>

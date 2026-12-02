@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }} | Impact | Sina Booeshaghi</title>
+    <meta name="description" content="{{ description }}" />
+    <link rel="canonical" href="{{ canonical }}" />
+    <link rel="alternate" type="application/json" href="{{ fetch_url }}&amp;format=json" />
+    <link rel="alternate" type="text/markdown" href="{{ fetch_url }}&amp;format=markdown" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <a href="/impact.html">Impact</a><span aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">Case study</span>
+    </nav>
+    <main class="impact-page">
+      <article>
+        <header>
+          <time class="impact-date" datetime="{{ date }}">{{ date }}</time>
+          <h1>{{ title }}</h1>
+        </header>
+        <p class="impact-description">{{ description }}</p>
+        <section aria-labelledby="related-work">
+          <h2 id="related-work">Related work</h2>
+          <ul>
+            {% for work in works %}
+            <li>
+              <a href="{{ work.path }}">{{ work.label }}</a> —
+              <a href="{{ work.citation_url }}">{{ work.citation or "Cited publication" }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section aria-labelledby="sources">
+          <h2 id="sources">Sources</h2>
+          <ul>
+            {% for source in sources %}
+            <li><a href="{{ source.url }}">{{ source.title }}</a>{% if source.note %} — {{ source.note }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% if figures %}
+        <section aria-labelledby="figures">
+          <h2 id="figures">Evidence figures</h2>
+          {% for figure in figures %}
+          <figure class="impact-figure">
+            <a href="{{ figure.source_url }}"><img src="{{ figure.url }}" alt="{{ figure.alt }}" loading="lazy" /></a>
+            <figcaption>{% for text, href in figure.caption_parts %}{% if href %}<a href="{{ href }}">{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}</figcaption>
+          </figure>
+          {% endfor %}
+        </section>
+        {% endif %}
+      </article>
+    </main>
+  </body>
+</html>

@@ -14,14 +14,13 @@ ROOT_FILES = [
     "impact.html",
     "impact.js",
     "index.html",
-    "links.html",
     "llms.txt",
     "object-page.js",
     "object.html",
-    "publications.html",
     "robots.txt",
     "script.js",
     "styles.css",
+    "tools.html",
     "work-relations.js",
 ]
 PUBLIC_DIRECTORIES = ["img", "posts", "tools", "works"]

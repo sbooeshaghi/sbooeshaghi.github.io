@@ -68,6 +68,10 @@ class SiteTest(unittest.TestCase):
         cls.site = cls.directory / "site"
         cls.site.mkdir()
         (cls.site / "index.html").write_text("home")
+        (cls.site / "tools.html").write_text(
+            '<meta name="description" content="Research tool guide"><main><h1>Tools</h1>'
+            '<p>A tool for <a href="https://example.org/barcode">barcode checks</a>.</p></main>'
+        )
         figure_path = cls.site / "img" / "work-figures" / "test-figure-1.png"
         figure_path.parent.mkdir(parents=True)
         figure_path.write_bytes(b"test image")
@@ -144,7 +148,11 @@ class SiteTest(unittest.TestCase):
             """
         )
         (cls.site / "db").mkdir()
-        (cls.site / "db" / "publications.json").write_text('{"works": []}')
+        (cls.site / "db" / "publications.json").write_text(
+            '[{"title":"Test","summary":"A selected work.","links":[]}]'
+        )
+        for name in ("cited-by.json", "publication-authors.json"):
+            (cls.site / "db" / name).write_text('{"works": {}}')
         (cls.site / "db" / "links.json").write_text(
             json.dumps(
                 [
@@ -349,6 +357,7 @@ class SiteTest(unittest.TestCase):
 
     def test_search_uses_one_shape_for_every_public_kind(self):
         cases = [
+            ("barcode checks", "guide"),
             ("grounded claim", "claim"),
             ("orchid lattice", "post"),
             ("alpine marmots", "link"),
@@ -379,7 +388,7 @@ class SiteTest(unittest.TestCase):
         cards = self.client.get("/api/search?kind=impact&limit=1").json
         self.assertEqual(cards["total"], 2)
         self.assertEqual(cards["items"][0]["id"], "impact:versioned-method")
-        self.assertEqual(cards["items"][0]["url"], "https://sina.bio/impact.html#versioned-method")
+        self.assertEqual(cards["items"][0]["url"], "https://sina.bio/impact/versioned-method")
         next_page = self.client.get("/api/search?kind=impact&limit=1&offset=1").json
         self.assertEqual(next_page["items"][0]["id"], "impact:chamber-testing")
         introduction = self.client.get("/api/search?kind=impact&q=collection+introduction").json
@@ -390,6 +399,34 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("kind to list", response.json["error"])
         self.assertEqual(response.json["example"], "/api/search?kind=post")
+
+    def test_selected_works_and_explicit_scope(self):
+        for params in ({"kind": "work", "scope": "authored"},
+                       {"kind": "work", "scope": "authored", "q": "test"}):
+            page = self.client.get("/api/search", query_string=params).json
+            self.assertEqual([row["id"] for row in page["items"]], ["work:test"])
+        self.assertEqual(self.client.get("/api/search?kind=post&scope=authored").status_code, 400)
+        self.assertIn('href="/work/a-test-work"', self.client.get("/publications.html").text)
+
+    def test_representations_on_the_canonical_url(self):
+        path = "/work/a-test-work"
+        raw = self.client.get(path, headers={"Accept": "text/html, */*;q=0.8"})
+        self.assertEqual(raw.mimetype, "text/html")
+        self.assertIn("Accept", raw.vary)
+        data = self.client.get(path, headers={"Accept": "application/json"})
+        self.assertEqual(data.json, self.client.get("/api/fetch?id=work:test").json)
+        self.assertIn('type="text/html"', data.headers["Link"])
+        markdown = self.client.get(path + "?limit=1", headers={"Accept": "text/markdown"})
+        self.assertEqual(markdown.mimetype, "text/markdown")
+        self.assertIn("id=work%3Atest", markdown.text.split("Next connections:")[-1])
+        self.assertEqual(self.client.get("/work/missing", headers={"Accept": "application/json"}).status_code, 404)
+
+    def test_script_free_collections(self):
+        html = self.client.get("/links.html").text
+        self.assertIn('class="curated-link-title" href="https://example.org/marmot-observatory"', html)
+        self.assertIn('class="quote-copy-button"', html)
+        guide = self.client.get("/tools.html", headers={"Accept": "text/markdown"})
+        self.assertIn("[barcode checks](https://example.org/barcode)", guide.text)
 
     def test_search_markdown_is_compact_and_directly_fetchable(self):
         response = self.client.get(
@@ -569,7 +606,7 @@ class SiteTest(unittest.TestCase):
         response = self.client.get("/api/search?q=orchid")
         link = response.headers["Link"]
         self.assertIn(
-            '<https://sina.bio/llms.txt>; rel="describedby"; type="text/markdown"',
+            '<https://sina.bio/llms.txt>; rel="describedby"; type="text/plain"',
             link,
         )
         self.assertIn('rel="alternate"; type="text/markdown"', link)
@@ -608,10 +645,11 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.status_code, 308)
         self.assertEqual(response.headers["Location"], "/author/test-author")
 
-    def test_clean_route_serves_object_shell(self):
+    def test_clean_route_serves_readable_object(self):
         response = self.client.get("/author/test-author")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.text, "object shell")
+        self.assertIn("Test Author", response.text)
+        self.assertNotIn("object shell", response.text)
         response.close()
 
     def test_clean_work_route_preserves_rich_work_page(self):
@@ -623,7 +661,7 @@ class SiteTest(unittest.TestCase):
     def test_two_segment_static_asset_is_not_treated_as_object_route(self):
         response = self.client.get("/db/publications.json")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, {"works": []})
+        self.assertEqual(response.json[0]["title"], "Test")
         response.close()
 
     def test_deployable_database_omits_local_paths_and_identifiers(self):

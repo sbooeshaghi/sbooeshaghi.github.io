@@ -49,15 +49,26 @@
   }
 
   function identifierHref(identifier) {
-    if (identifier.namespace === "doi") return `https://doi.org/${identifier.value}`;
-    if (identifier.namespace === "orcid") return identifier.value;
-    if (["url", "repository"].includes(identifier.namespace) && /^https?:\/\//.test(identifier.value)) {
-      return identifier.value;
+    if (identifier.namespace === "doi" && /^10\.\d{4,9}\/[^\s\\]+$/i.test(identifier.value)) {
+      return `https://doi.org/${identifier.value}`;
     }
-    if (identifier.namespace === "pmid") {
+    if (identifier.namespace === "orcid") {
+      const match = /^(?:https?:\/\/orcid\.org\/)?(\d{4}-\d{4}-\d{4}-\d{3}[\dX])$/i.exec(identifier.value);
+      return match ? `https://orcid.org/${match[1]}` : "";
+    }
+    if (["url", "repository", "package_registry"].includes(identifier.namespace)) {
+      if (!/^https?:\/\//i.test(identifier.value) || /[\s\\]/.test(identifier.value)) return "";
+      try {
+        const url = new URL(identifier.value);
+        return url.hostname && !url.username && !url.password ? identifier.value : "";
+      } catch {
+        return "";
+      }
+    }
+    if (identifier.namespace === "pmid" && /^\d+$/.test(identifier.value)) {
       return `https://pubmed.ncbi.nlm.nih.gov/${identifier.value}/`;
     }
-    if (identifier.namespace === "arxiv") {
+    if (identifier.namespace === "arxiv" && /^(?:arXiv:)?[\w./-]+$/i.test(identifier.value)) {
       return `https://arxiv.org/abs/${identifier.value.replace(/^arXiv:/i, "")}`;
     }
     return "";
@@ -72,18 +83,19 @@
 
   function renderIdentifiers(container, identifiers) {
     container.replaceChildren();
-    container.hidden = !identifiers.length;
+    const shown = new Set();
     for (const identifier of identifiers) {
       const href = identifierHref(identifier);
-      const element = document.createElement(href ? "a" : "span");
+      if (!href || shown.has(href)) continue;
+      shown.add(href);
+      const element = document.createElement("a");
       element.textContent = identifierLabel(identifier);
-      if (href) {
-        element.href = href;
-        element.target = "_blank";
-        element.rel = "noopener noreferrer";
-      }
+      element.href = href;
+      element.target = "_blank";
+      element.rel = "noopener noreferrer";
       container.append(element);
     }
+    container.hidden = !shown.size;
   }
 
   function visibleRelations() {
@@ -123,7 +135,7 @@
         renderTabs();
         relationList.textContent = "Loading relations...";
         renderDetail();
-        await loadRelations(kind);
+        await loadRelations(kind).catch(reportError);
       });
       tabs.append(button);
     }
@@ -215,7 +227,7 @@
         sourceLink.textContent = item.source.label;
         sourceCell.append(sourceLink);
       } else {
-        sourceCell.textContent = item.source?.label || "Source text";
+        sourceCell.textContent = "No linked public source";
       }
       row.append(spanCell, sourceCell);
       evidenceRows.append(row);
@@ -245,22 +257,32 @@
       items.push(...page.items);
       total = page.total;
       offset += page.items.length;
+      if (!page.items.length) break;
     } while (offset < total);
 
     if (requestId !== relationRequest || kind !== selectedKind) return;
     view.relations = items;
     selectedRelationId = items[0]?.id || "";
+    status.hidden = true;
     renderRelations();
   }
 
-  function renderObject() {
-    const object = view.object;
+  function initializeRelations() {
     const kinds = new Set(Object.keys(relationCounts));
     selectedKind = [...kinds].sort(
       (left, right) => kindDetails(left).order - kindDetails(right).order
     )[0] || "";
     selectedRelationId = "";
 
+    renderTabs();
+    relationList.textContent = selectedKind ? "Loading relations..." : "No indexed relations yet.";
+    renderDetail();
+    status.hidden = true;
+    content.hidden = false;
+  }
+
+  function renderObject() {
+    const object = view.object;
     document.title = `${object.label} | Scientific index | Sina Booeshaghi`;
     breadcrumb.textContent = object.label;
     breadcrumb.title = object.label;
@@ -271,16 +293,25 @@
     objectDescription.hidden = !object.description;
     renderIdentifiers(objectIdentifiers, object.identifiers || []);
     relationCount.textContent = String(Object.values(relationCounts).reduce((sum, count) => sum + count, 0));
-    kindCount.textContent = String(kinds.size);
-    renderTabs();
-    relationList.textContent = selectedKind ? "Loading relations..." : "No indexed relations yet.";
-    renderDetail();
-
-    status.hidden = true;
-    content.hidden = false;
+    kindCount.textContent = String(Object.keys(relationCounts).length);
+    initializeRelations();
   }
 
   async function load() {
+    if (content.dataset.objectCounts) {
+      // The server supplied the record and its ordinary links. Start the optional
+      // explorer only when opened; a failed request never hides those records.
+      view = { relations: [] };
+      relationCounts = JSON.parse(content.dataset.objectCounts);
+      initializeRelations();
+      const firstOpen = () => {
+        if (!content.open) return;
+        content.removeEventListener("toggle", firstOpen);
+        if (selectedKind) loadRelations(selectedKind).catch(reportError);
+      };
+      content.addEventListener("toggle", firstOpen);
+      return;
+    }
     const response = await fetch(`/api/objects${window.location.pathname}`, { cache: "no-store" });
     if (response.status === 404) throw new Error("This object is not in the current index.");
     if (!response.ok) throw new Error("The object index is unavailable.");
@@ -291,8 +322,11 @@
     if (selectedKind) await loadRelations(selectedKind);
   }
 
-  load().catch((error) => {
+  function reportError(error) {
     status.classList.add("object-page-error");
     status.textContent = error.message;
-  });
+    status.hidden = false;
+  }
+
+  load().catch(reportError);
 })();

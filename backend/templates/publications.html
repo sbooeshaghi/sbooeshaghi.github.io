@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Works | Sina Booeshaghi</title>
+    <meta name="description" content="Scientific works by A. Sina Booeshaghi, with citable publication versions, software, figures and documented downstream uses.">
+    <link rel="canonical" href="{{ origin }}/publications.html">
+    <link rel="alternate" type="application/json" href="/api/search?kind=work&amp;scope=authored">
+    <link rel="alternate" type="text/markdown" href="/api/search?kind=work&amp;scope=authored&amp;format=markdown">
+    <link rel="stylesheet" href="/styles.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6P1ZQ0CC8F"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6P1ZQ0CC8F");</script>
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span class="breadcrumb-current">Works</span></nav>
+    <h1>Works</h1>
+    <section class="works-summary" id="worksSummary" aria-label="Works summary">
+      {% for value, label in metrics %}
+      <div class="works-summary-item"><span class="works-summary-number">{{ "{:,}".format(value) }}</span><span class="works-summary-label">{{ label }}</span></div>
+      {% endfor %}
+    </section>
+    <ul class="publication-list" id="publicationList">
+      {% for work in works %}
+      <li class="publication-item"><article class="publication-card">
+        <h2 class="publication-title"><a class="publication-page-link" href="{{ work.url }}">{{ work.title }}</a></h2>
+        <div class="publication-citation-metric" aria-label="{{ work.citations }} citations"><span class="publication-citation-number">{{ "{:,}".format(work.citations) }}</span><span class="publication-citation-label">citations</span></div>
+        <p class="publication-summary">{{ work.summary }}</p>
+        {% if work.versions %}
+        <div class="publication-card-versions"><span class="publication-card-versions-label">Versions:</span>
+          {% for version in work.versions %}
+            {% set href = version.url or version.doi %}{% if href %}<a class="publication-card-version-link" href="{{ href }}">{% endif %}{{ version.name or 'Version' }} ({{ (version.date or 'n.d.')[:4] }}){% if href %}</a>{% endif %}{{ ", " if not loop.last }}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article></li>
+      {% endfor %}
+    </ul>
+    <footer class="discovery-links"><a href="/tools.html">Find a research tool by task</a> · <a href="/impact.html">Explore downstream uses</a> · <a href="/llms.txt">Agent guide and API</a></footer>
+  </body>
+</html>

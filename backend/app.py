@@ -13,7 +13,11 @@ from pathlib import Path
 from urllib.parse import urlencode, urljoin
 from xml.sax.saxutils import escape
 
-from flask import Flask, Response, abort, jsonify, redirect, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory
+
+from .impact_discovery import render_impact_page
+from .object_discovery import render_object_page
+from .work_discovery import render_rich_work, render_works, selected_works
 
 
 ROOT = Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parents[1])).resolve()
@@ -31,6 +35,7 @@ PUBLIC_KINDS = {
     "link",
     "quote",
     "impact",
+    "guide",
 }
 ROUTE_KIND_TO_OBJECT_KIND = {
     "work": "work",
@@ -40,6 +45,7 @@ ROUTE_KIND_TO_OBJECT_KIND = {
     "claim": "claim",
     "software": "software",
     "source": "source_document",
+    "impact": "impact",
 }
 KIND_ORDER = {
     kind: position
@@ -56,6 +62,7 @@ KIND_ORDER = {
             "link",
             "quote",
             "impact",
+            "guide",
         ]
     )
 }
@@ -275,6 +282,7 @@ def fetch_markdown(payload: dict) -> str:
     if next_offset < total:
         next_url = api_url(
             "/api/fetch",
+            id=obj["id"],
             offset=next_offset,
             limit=connections["limit"],
             format="markdown",
@@ -497,18 +505,42 @@ def connections_for(
 def create_app() -> Flask:
     app = Flask(__name__, static_folder=None)
 
+    def is_record_path():
+        prefix = request.path.split("/", 2)[1]
+        return (prefix in ROUTE_KIND_TO_OBJECT_KIND or request.path == "/tools.html"
+                or (prefix == "posts" and request.path.endswith(".html")))
+
+    @app.before_request
+    def negotiate_record():
+        # Match the browser's preference, not its user agent. Wildcard clients
+        # and ordinary browsers still receive the same HTML links and evidence.
+        if request.method not in {"GET", "HEAD"} or not is_record_path():
+            return None
+        preferred = request.accept_mimetypes.best_match(
+            ["text/html", "text/markdown", "application/json"], default="text/html"
+        )
+        if preferred == "text/html":
+            return None
+        with connect() as database:
+            row = database.execute("SELECT id FROM objects WHERE url = ?", (request.path,)).fetchone()
+        if row:
+            return fetch_record(row["id"], "markdown" if preferred == "text/markdown" else "json")
+        return None
+
     @app.after_request
     def add_discovery_headers(response: Response) -> Response:
         links = []
         is_agent_entrypoint = request.path.startswith("/api/") or (
             response.mimetype == "text/html"
         )
-        if request.path != "/llms.txt" and is_agent_entrypoint:
+        if request.path != "/llms.txt" and (is_agent_entrypoint or is_record_path()):
             links.append(
                 f'<{SITE_ORIGIN}/llms.txt>; rel="describedby"; '
-                'type="text/markdown"'
+                'type="text/plain"'
             )
 
+        if is_record_path():
+            response.vary.add("Accept")
         if request.path in {"/api/search", "/api/fetch"}:
             response.vary.add("Accept")
             if response.mimetype != "text/markdown":
@@ -516,7 +548,7 @@ def create_app() -> Flask:
                     f'<{api_url(request.path, format="markdown")}>; '
                     'rel="alternate"; type="text/markdown"'
                 )
-        elif response.mimetype == "text/html":
+        elif response.mimetype == "text/html" and response.status_code == 200:
             try:
                 with connect() as database:
                     row = database.execute(
@@ -526,6 +558,11 @@ def create_app() -> Flask:
             except (RuntimeError, sqlite3.Error):
                 row = None
             if row:
+                links.append(f'<{absolute_url(request.path)}>; rel="canonical"')
+                links.append(
+                    f'<{SITE_ORIGIN}/api/fetch?{urlencode({"id": row["id"]})}>; '
+                    'rel="alternate"; type="application/json"'
+                )
                 parameters = urlencode({"id": row["id"], "format": "markdown"})
                 links.append(
                     f'<{SITE_ORIGIN}/api/fetch?{parameters}>; '
@@ -565,6 +602,11 @@ def create_app() -> Flask:
         query = request.args.get("q", "").strip()
         requested_kind = request.args.get("kind", "").strip()
         object_kind = ROUTE_KIND_TO_OBJECT_KIND.get(requested_kind, requested_kind)
+        scope = request.args.get("scope", "").strip()
+        if scope and (scope != "authored" or object_kind != "work"):
+            return jsonify({"error": "Use scope=authored with kind=work to search Sina's works."}), 400
+        scope_filter = " AND o.id IN (SELECT value FROM json_each(?))" if scope else ""
+        scope_args = [json.dumps(list(selected_works(ROOT)))] if scope else []
         if object_kind and object_kind not in PUBLIC_KINDS:
             return (
                 jsonify(
@@ -614,6 +656,8 @@ def create_app() -> Flask:
                     if object_kind:
                         source_sql += " AND o.kind = ?"
                         parameters.append(object_kind)
+                    source_sql += scope_filter
+                    parameters.extend(scope_args)
                     total = database.execute(
                         f"SELECT COUNT(*) {source_sql}", parameters
                     ).fetchone()[0]
@@ -634,7 +678,8 @@ def create_app() -> Flask:
                     ).fetchall()
             else:
                 total = database.execute(
-                    "SELECT COUNT(*) FROM objects WHERE kind = ?", (object_kind,)
+                    f"SELECT COUNT(*) FROM objects o WHERE o.kind = ?{scope_filter}",
+                    [object_kind, *scope_args],
                 ).fetchone()[0]
                 order_sql = (
                     "COALESCE(json_extract(properties, '$.date'), '') DESC, "
@@ -645,12 +690,12 @@ def create_app() -> Flask:
                 rows = database.execute(
                     f"""
                     SELECT id, kind, label, description, url
-                    FROM objects
-                    WHERE kind = ?
+                    FROM objects o
+                    WHERE o.kind = ?{scope_filter}
                     ORDER BY {order_sql}
                     LIMIT ? OFFSET ?
                     """,
-                    (object_kind, limit, offset),
+                    [object_kind, *scope_args, limit, offset],
                 ).fetchall()
 
         items = [search_payload(row) for row in rows]
@@ -691,6 +736,9 @@ def create_app() -> Flask:
         except ValueError as error:
             return jsonify({"error": str(error)}), 400
 
+        return fetch_record(object_id, representation)
+
+    def fetch_record(object_id, representation):
         requested_limit = request.args.get("limit", type=int)
         requested_offset = request.args.get("offset", type=int)
         limit = min(max(100 if requested_limit is None else requested_limit, 1), 200)
@@ -719,9 +767,10 @@ def create_app() -> Flask:
                 "total": total,
             },
         }
-        if representation == "markdown":
-            return markdown_response(fetch_markdown(payload))
-        return jsonify(payload)
+        response = markdown_response(fetch_markdown(payload)) if representation == "markdown" else jsonify(payload)
+        if row["url"].startswith("/"):
+            response.headers["Link"] = f'<{absolute_url(row["url"])}>; rel="alternate"; type="text/html"'
+        return response
 
     @app.get("/api/objects/<route_kind>/<slug>")
     def fetch_object(route_kind: str, slug: str):
@@ -812,7 +861,7 @@ def create_app() -> Flask:
 
     @app.get("/sitemap.xml")
     def sitemap():
-        paths = {"/", "/blog.html", "/impact.html", "/links.html", "/publications.html"}
+        paths = {"/", "/blog.html", "/impact.html", "/links.html", "/publications.html", "/tools.html", "/software"}
         with connect() as database:
             paths.update(
                 row["url"]
@@ -833,6 +882,34 @@ def create_app() -> Flask:
         response.headers["Cache-Control"] = "public, max-age=3600"
         return response
 
+    @app.get("/publications.html")
+    def publications():
+        with connect() as database:
+            return render_works(database, ROOT, SITE_ORIGIN)
+
+    @app.get("/links.html")
+    def links_and_quotes():
+        return render_template("links.html", origin=SITE_ORIGIN,
+                               links=json.loads((ROOT / "db/links.json").read_text()),
+                               quotes=json.loads((ROOT / "db/quotes.json").read_text()))
+
+    @app.get("/software")
+    def software_directory():
+        with connect() as database:
+            software = database.execute(
+                "SELECT label, url FROM objects WHERE kind = 'software' ORDER BY label COLLATE NOCASE"
+            ).fetchall()
+        return render_template("software_directory.html", software=software, origin=SITE_ORIGIN)
+
+    @app.get("/works/<slug>.html")
+    def legacy_work_page(slug: str):
+        with connect() as database:
+            row = database.execute("SELECT path FROM routes WHERE object_id = ?",
+                                   (f"work:{slug}",)).fetchone()
+        if not row:
+            abort(404)
+        return redirect(row["path"], code=308)
+
     @app.get("/object.html")
     def legacy_object_route():
         object_id = request.args.get("id", "")
@@ -843,7 +920,8 @@ def create_app() -> Flask:
                 ).fetchone()
             if row:
                 return redirect(row["path"], code=308)
-        return send_from_directory(ROOT, "object.html")
+            abort(404)
+        return redirect("/publications.html", code=308)
 
     @app.get("/<route_kind>/<slug>")
     def object_page(route_kind: str, slug: str):
@@ -857,13 +935,15 @@ def create_app() -> Flask:
             selected = route_row(database, route_kind, slug)
             if not selected:
                 abort(404)
-        if route_kind == "work":
-            properties = json.loads(selected["properties"] or "{}")
-            work_slug = properties.get("slug") or selected["id"].removeprefix("work:")
-            work_page = ROOT / "works" / f"{work_slug}.html"
-            if work_page.is_file():
-                return send_from_directory(ROOT / "works", f"{work_slug}.html")
-        return send_from_directory(ROOT, "object.html")
+            if route_kind == "impact":
+                return render_impact_page(database, selected, SITE_ORIGIN)
+            if route_kind == "work":
+                properties = json.loads(selected["properties"] or "{}")
+                work_slug = properties.get("slug") or selected["id"].removeprefix("work:")
+                work_page = ROOT / "works" / f"{work_slug}.html"
+                if work_page.is_file() and ROOT / "works" in work_page.resolve().parents:
+                    return render_rich_work(database, selected, work_page, SITE_ORIGIN)
+            return render_object_page(database, selected, origin=SITE_ORIGIN, evidence_for=evidence_for)
 
     @app.get("/", defaults={"asset_path": "index.html"})
     @app.get("/<path:asset_path>")
