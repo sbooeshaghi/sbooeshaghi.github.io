@@ -234,9 +234,10 @@
             <h2 id="seqspec-caltech-training-title">seqspec gives Caltech’s bioinformatics guides a common starting point for different assays</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
             </ul>
           </header>
-          <p class="impact-description">Caltech’s Bioinformatics Resource Center starts <strong>two analysis guides</strong> with a seqspec file so assay, library, and read structure are recorded consistently. The guides cover <strong>five configurations</strong>: 10x Chromium Next GEM v3 and GEM X v4, plus Parse Evercode WT v2 single-index, v2 dual-index, and v3. This is training material from a center advised by seqspec coauthor Lior Pachter, not an audit of datasets, trainees, or institution-wide enforcement.</p>
+          <p class="impact-description">Caltech’s Bioinformatics Resource Center starts <strong>two analysis guides</strong> with a seqspec file so assay, library, and read structure are recorded consistently. The guides cover <strong>five configurations</strong>: 10x Chromium Next GEM v3 and GEM X v4, plus Parse Evercode WT v2 single-index, v2 dual-index, and v3. Both link to Maya Caskey’s notebook, which demonstrates kb-python preprocessing on <strong>one public human blood-cell dataset</strong> before Scanpy analysis. Caskey credits earlier versions by Sina Booeshaghi and colleagues, including center adviser and seqspec coauthor Lior Pachter. This is teaching material with original-team overlap, not independent adoption or evidence of class attendance.</p>
           <details class="impact-details">
             <summary aria-describedby="seqspec-caltech-training-title">
               <span class="impact-read-more">Read more</span>
@@ -247,8 +248,34 @@
               <ul>
                 <li><a href="https://caltech-bioinformatics-resource-center.github.io/Tutorials/pages/technologies/10x.html#step-0-get-started-with-seqspec" target="_blank" rel="noopener noreferrer">Caltech Bioinformatics Resource Center, 10x guide, Step 0</a></li>
                 <li><a href="https://caltech-bioinformatics-resource-center.github.io/Tutorials/pages/technologies/parse.html#step-0-get-started-with-seqspec" target="_blank" rel="noopener noreferrer">Caltech Bioinformatics Resource Center, Parse guide, Step 0</a></li>
+                <li><a href="https://caltech-bioinformatics-resource-center.github.io/Tutorials/notebooks/sc_workflow.html#step-1-read-pseudoalignment" target="_blank" rel="noopener noreferrer">Maya Caskey, introductory single-cell analysis notebook, credit and Step 1</a> — demonstrates kb-python on the public 10x Genomics 1k Human PBMCs dataset.</li>
                 <li><a href="https://github.com/caltech-bioinformatics-resource-center/Tutorials/commit/a2ca97d83b8901f19f440ab9add03b09151533b5" target="_blank" rel="noopener noreferrer">Dated edition of the two guides</a></li>
                 <li><a href="https://beckmaninstitute.caltech.edu/resource-centers/bioinformatics-resource-center" target="_blank" rel="noopener noreferrer">Center profile, Faculty Advisor</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="seqspec-dogme-fastq" data-impact-card aria-labelledby="seqspec-dogme-fastq-title">
+          <header>
+            <time class="impact-date" datetime="2026-09-28">September 28, 2026</time>
+            <h2 id="seqspec-dogme-fastq-title">seqspec lets DOGME generate validated read metadata alongside FASTQs</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Mortazavi lab’s DOGME <strong>v1.4.2</strong> can generate a seqspec file alongside the FASTQ it produces from an unmapped BAM. An assay template describes the read structure, and the workflow measures file properties from the new FASTQ and runs <code>seqspec check</code>. This is a released software integration; it does not establish how often the feature was run.</p>
+          <details class="impact-details">
+            <summary aria-describedby="seqspec-dogme-fastq-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/mortazavilab/dogme/blob/d157bc54fc719ebe7bd42a3493b70b0d6e5cae75/README.md#seqspec-generation-for-generated-fastqs" target="_blank" rel="noopener noreferrer">DOGME v1.4.2 README: Seqspec generation for generated FASTQs</a> — distinguishes the template-defined structure from measurements of the generated FASTQ.</li>
+                <li><a href="https://github.com/mortazavilab/dogme/blob/d157bc54fc719ebe7bd42a3493b70b0d6e5cae75/nanoporeModule.nf#L952-L963" target="_blank" rel="noopener noreferrer">Tagged Nextflow workflow: unmapped BAM to FASTQ and seqspec</a></li>
+                <li><a href="https://github.com/mortazavilab/dogme/blob/d157bc54fc719ebe7bd42a3493b70b0d6e5cae75/scripts/generate_seqspec.py#L86-L97" target="_blank" rel="noopener noreferrer">Tagged generator: validation with seqspec check</a></li>
+                <li><a href="https://github.com/mortazavilab/dogme/releases/tag/v1.4.2" target="_blank" rel="noopener noreferrer">DOGME v1.4.2 release, September 28, 2026</a></li>
               </ul>
             </section>
           </details>
@@ -276,6 +303,34 @@
                 <li><a href="https://github.com/pachterlab/RP_2026_2/blob/882aecb8bfd96b5f9e50becd1ce76442ba937b94/scripts/study/build_subset_lung.py" target="_blank" rel="noopener noreferrer">Benchmark code: lung sample list</a></li>
                 <li><a href="https://github.com/cellatlas/human" target="_blank" rel="noopener noreferrer">Human Commons Cell Atlas, the data repository named in the benchmark</a></li>
                 <li><a href="https://github.com/pachterlab/BHGP_2022" target="_blank" rel="noopener noreferrer">PFlog analysis and reference implementation</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kallisto-bustools-perinatal-mouse-heart" data-impact-card aria-labelledby="kallisto-bustools-perinatal-mouse-heart-title">
+          <header>
+            <time class="impact-date" datetime="2026-09-11">September 11, 2026</time>
+            <h2 id="kallisto-bustools-perinatal-mouse-heart-title">kallisto/bustools helped build a single-cell atlas of the developing mouse heart</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Feulner, Wünnemann, and colleagues used kallisto and bustools through <strong>kb-python 0.24.4</strong> to preprocess sequencing reads for <strong>36 mouse heart samples across six developmental time points</strong>, including <strong>six previously published embryonic day 14.5 replicates</strong> they reprocessed. The software produced the count matrices; the final atlas contained <strong>49,769 cells</strong> after the authors’ quality control and exclusions.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kallisto-bustools-perinatal-mouse-heart-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <figure class="impact-figure">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13602375/#BIO062493F1" target="_blank" rel="noopener noreferrer"><img src="/img/impact/feulner-figure-1.webp" width="1600" height="1928" loading="lazy" alt="Mouse heart atlas showing 49,769 cells, cell-type proportions across six developmental stages, and marker-gene expression." /></a>
+              <figcaption>The final mouse heart atlas shows the retained cells by cell type and developmental time point. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13602375/#BIO062493F1" target="_blank" rel="noopener noreferrer">Feulner, Wünnemann et al., Biology Open (2026), Fig. 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13602375/#s4d" target="_blank" rel="noopener noreferrer">Feulner, Wünnemann et al., Biology Open (2026), Methods: Processing and annotation of single-cell RNA-seq data</a> — identifies kb-python 0.24.4, the previously published FASTQs, and subsequent filtering.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13602375/#BIO062493F1" target="_blank" rel="noopener noreferrer">Fig. 1: sample design and final atlas</a> — counts the samples, developmental time points, and retained cells.</li>
+                <li><a href="https://github.com/larafeulner/Perinatal_Mouse_Heart_scRNAseq" target="_blank" rel="noopener noreferrer">Authors’ companion code</a></li>
               </ul>
             </section>
           </details>
@@ -749,6 +804,29 @@
               <ul>
                 <li><a href="https://secretourproject.eu/news/machine-readable-heritage-good" target="_blank" rel="noopener noreferrer">SECreTour, machine-readable heritage pilot: reported outputs</a></li>
                 <li><a href="https://secretourproject.eu/news/parsing-and-chunking-heritage-knowledge-community-benefit" target="_blank" rel="noopener noreferrer">SECreTour, prototype description and its connection to machine-readable science</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kb-python-human-brain-metastases" data-impact-card aria-labelledby="kb-python-human-brain-metastases-title">
+          <header>
+            <time class="impact-date" datetime="2025-12-10">December 10, 2025</time>
+            <h2 id="kb-python-human-brain-metastases-title">kb-python supplied gene-expression counts for the human arm of a brain metastasis study</h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Tsuji and colleagues report using kallisto through <strong>kb-python 0.26.4</strong> to make a gene-expression count matrix for each of <strong>six human samples</strong>. They then merged the matrices in Scanpy and applied quality control. The paper also mentions Cell Ranger elsewhere in Methods; the documented kb-python use is the six-sample step, not the full atlas or the animal experiments.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-human-brain-metastases-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13012254/#s2-8" target="_blank" rel="noopener noreferrer">Tsuji et al., Cancer Research (online 2025; March 2026 issue), Methods: Quality control of scRNA-seq data</a> — identifies kb-python (RRID: SCR_024202), one matrix per sample, and the separate Scanpy step.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13012254/#s2-7" target="_blank" rel="noopener noreferrer">Methods: Sample collection and scRNA-seq library preparation</a> — separately reports Cell Ranger.</li>
               </ul>
             </section>
           </details>
@@ -1479,7 +1557,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">nf-core packages ffq as a Nextflow module. A workflow can pass it a public sequencing accession and reuse the returned metadata and download locations, rather than implementing database lookup itself. The published module documents availability, not how many pipelines ran it.</p>
+          <p class="impact-description">nf-core packages ffq as a Nextflow module. A workflow can pass it a public sequencing accession and reuse the returned metadata and download locations. In November 2026, nf-core moved this module from Quay to Seqera Containers as part of an <strong>11-module migration</strong>. It kept <strong>ffq 0.2.1</strong> after a proposed update to 0.3.1 changed a test JSON checksum. The move documents module maintenance, not how many pipelines ran it.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-nf-core-title">
               <span class="impact-read-more">Read more</span>
@@ -1491,6 +1569,8 @@
                 <li><a href="https://nf-co.re/modules/ffq" target="_blank" rel="noopener noreferrer">nf-core module catalog: ffq, inputs and outputs</a></li>
                 <li><a href="https://raw.githubusercontent.com/nf-core/modules/master/modules/nf-core/ffq/meta.yml" target="_blank" rel="noopener noreferrer">nf-core’s ffq module specification</a> — documents the contribution at the workflow interface.</li>
                 <li><a href="https://github.com/nf-core/modules/commit/b96066565a52fdd42901f62e03c4ff5551980b43" target="_blank" rel="noopener noreferrer">nf-core commit adding the ffq module</a></li>
+                <li><a href="https://github.com/nf-core/modules/pull/13813" target="_blank" rel="noopener noreferrer">nf-core PR #13813, merged November 30, 2026</a> — documents the container migration and the decision to keep 0.2.1. A checksum change alone does not establish incorrect results.</li>
+                <li><a href="https://github.com/nf-core/modules/commit/8a4d97586618eb307937d3abcb4e21b746c439fe" target="_blank" rel="noopener noreferrer">Merged commit updating the ffq module’s container configuration</a></li>
               </ul>
             </section>
           </details>
