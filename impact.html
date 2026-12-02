@@ -27,7 +27,7 @@
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">UK vendor Science Engineered Ltd credits the open-source Poseidon design as the basis for its research syringe pump, SKU 211858. On November 28, 2026, the product page showed it <strong>in stock at £399 before VAT</strong>. This documents <strong>one commercial derivative offered for sale</strong>, not verified sales or named customers.</p>
+          <p class="impact-description">UK vendor Science Engineered Ltd based its research syringe pump (SKU 211858) on the open-source Poseidon design. On November 28, 2026, the vendor listed the pump <strong>in stock at £399 before VAT</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-commercial-research-pump-title">
               <span class="impact-read-more">Read more</span>
@@ -45,13 +45,13 @@
         <article class="impact-card" id="commons-cell-atlas-count-matrices" data-impact-card aria-labelledby="commons-cell-atlas-count-matrices-title">
           <header>
             <time class="impact-date" datetime="2026-11-17">November 17, 2026</time>
-            <h2 id="commons-cell-atlas-count-matrices-title">seqspec and kallisto/bustools help process public single-cell data consistently across studies</h2>
+            <h2 id="commons-cell-atlas-count-matrices-title">seqspec and kallisto/bustools gave researchers a common starting point across 67 BioProjects</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Commons Cell Atlas team used seqspec and kallisto/bustools through kb to process data from <strong>656 public samples</strong> spanning <strong>67 BioProjects and 27 tissues</strong>, totaling <strong>3,619,814 cells</strong>. The resulting Caltech deposit provides count matrices with consistent preprocessing. This is one team’s deposit, not adoption by the 67 projects supplying the inputs.</p>
+          <p class="impact-description">The Commons Cell Atlas team used seqspec to describe sequencing libraries and kallisto/bustools through kb to generate matrices from <strong>656 public samples</strong>. Its Caltech deposit gives researchers consistently processed counts for <strong>3,619,814 cells</strong> from <strong>67 BioProjects across 27 tissues</strong>, without asking them to rerun each experiment’s raw-read processing.</p>
           <details class="impact-details">
             <summary aria-describedby="commons-cell-atlas-count-matrices-title">
               <span class="impact-read-more">Read more</span>
@@ -73,7 +73,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
             </ul>
           </header>
-          <p class="impact-description">brisc <strong>0.2.6</strong> documents <code>PFlog1pPF</code>, a normalization option that adds a second proportional-fitting step after the log transform. The documentation traces it to <strong>version 1</strong> of the normalization preprint. This is a separate method in the PFlog lineage, not the later shifted CLR shipped in Scanpy.</p>
+          <p class="impact-description">brisc <strong>0.2.6</strong> documents <code>PFlog1pPF</code>, a way to normalize counts by applying proportional fitting before and after a log transform. The recipe comes from <strong>version 1</strong> of the normalization preprint. Scanpy implements the later shifted CLR, a different transform.</p>
           <details class="impact-details">
             <summary aria-describedby="pflog-brisc-title">
               <span class="impact-read-more">Read more</span>
@@ -97,7 +97,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v4" target="_blank" rel="noopener noreferrer" aria-label="PFlog: Normalization for sampled count data · bioRxiv, v4" title="Normalization for sampled count data · bioRxiv, v4">PFlog</a></li>
             </ul>
           </header>
-          <p class="impact-description">Scanpy shipped the PFlog shifted centered log-ratio method in stable release <strong>1.13.0</strong> on <strong>November 13, 2026</strong>, exposing it as <code>scanpy.pp.normalize_shifted_clr()</code>. This made the method available in the toolkit without a separate implementation.</p>
+          <p class="impact-description">Scanpy added PFlog’s shifted centered log-ratio method in stable release <strong>1.13.0</strong> on <strong>November 13, 2026</strong>. Users can apply it to single-cell counts with <code>scanpy.pp.normalize_shifted_clr()</code>.</p>
           <details class="impact-details">
             <summary aria-describedby="pflog-scanpy-title">
               <span class="impact-read-more">Read more</span>
@@ -120,7 +120,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Biodiversity Cell Atlas uses seqspec to describe each dataset’s sequencing library, so its Nextflow pipeline can handle different library designs in a common workflow. STARsolo quantifies the reads. The published catalog covered <strong>39 datasets from 33 species across 13 eukaryotic phyla</strong>. Those figures describe the catalog, not how many seqspec files were created or how many times the pipeline ran.</p>
+          <p class="impact-description">The Biodiversity Cell Atlas describes each dataset’s sequencing library with seqspec. Its Nextflow pipeline reads that description to handle different library designs in the same workflow, and STARsolo quantifies the reads. The published catalog listed <strong>39 datasets from 33 species across 13 eukaryotic phyla</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="seqspec-biodiversity-cell-atlas-title">
               <span class="impact-read-more">Read more</span>
@@ -143,7 +143,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v4" target="_blank" rel="noopener noreferrer" aria-label="PFlog: Normalization for sampled count data · bioRxiv, v4" title="Normalization for sampled count data · bioRxiv, v4">PFlog</a></li>
             </ul>
           </header>
-          <p class="impact-description">Version <strong>1.0.0</strong> of sparse-count-pca implements the count-scale shifted CLR and credits PFlog. The authors maintain a separate dense PFlog implementation as a test reference, so the sparse implementation can be checked against it. Its composition-scale option is a different transform.</p>
+          <p class="impact-description">Version <strong>1.0.0</strong> of sparse-count-pca implements the count-scale shifted CLR and credits PFlog. The developers test the sparse implementation against a separate dense PFlog implementation. The package’s composition-scale option uses a different transform.</p>
           <details class="impact-details">
             <summary aria-describedby="pflog-sparse-count-pca-title">
               <span class="impact-read-more">Read more</span>
@@ -161,12 +161,12 @@
         <article class="impact-card" id="pflog-rapids-singlecell" data-impact-card aria-labelledby="pflog-rapids-singlecell-title">
           <header>
             <time class="impact-date" datetime="2026-11-02">November 2, 2026</time>
-            <h2 id="pflog-rapids-singlecell-title">PFlog’s shifted CLR reaches GPU-based single-cell workflows</h2>
+            <h2 id="pflog-rapids-singlecell-title">rapids-singlecell made a GPU version of PFlog’s shifted CLR available in a prerelease</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v4" target="_blank" rel="noopener noreferrer" aria-label="PFlog: Normalization for sampled count data · bioRxiv, v4" title="Normalization for sampled count data · bioRxiv, v4">PFlog</a></li>
             </ul>
           </header>
-          <p class="impact-description">rapids-singlecell ported the method through Scanpy and made it available in prerelease <strong>0.19.0rc2</strong>. Its tests compare GPU output with the CPU implementation on <strong>three input layouts</strong>: dense, CSR, and CSC. This is a derivative implementation and prerelease, not a measured speedup or verified user uptake.</p>
+          <p class="impact-description">rapids-singlecell ported Scanpy’s PFlog implementation for GPUs and shipped it in prerelease <strong>0.19.0rc2</strong>. The tests check its output against the CPU version for <strong>three input layouts</strong> (dense, CSR, and CSC).</p>
           <details class="impact-details">
             <summary aria-describedby="pflog-rapids-singlecell-title">
               <span class="impact-read-more">Read more</span>
@@ -184,12 +184,12 @@
         <article class="impact-card" id="poseidon-flying-bee-feeder" data-impact-card aria-labelledby="poseidon-flying-bee-feeder-title">
           <header>
             <time class="impact-date" datetime="2026-10-26">October 26, 2026</time>
-            <h2 id="poseidon-flying-bee-feeder-title">Poseidon helps researchers control feeding conditions in studies of free-flying bees</h2>
+            <h2 id="poseidon-flying-bee-feeder-title">Poseidon helped bring controlled foraging experiments outdoors</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">The FloBuzz team adapted Poseidon for <strong>one subsystem</strong>: the pump that delivered food to free-flying bees during repeated outdoor trials. The adaptation gave the team a controlled way to supply food in its behavioral experiments. The use is of the feeder pump, not the entire instrument.</p>
+          <p class="impact-description">The FloBuzz team adapted Poseidon to refill an artificial flower automatically as free-flying honeybees consumed the food reward. With that steady food supply, the team could test how bees respond to a deterrent outdoors. Across <strong>nine experimental blocks</strong>, fewer bees occupied the feeder as the strength of the deterrent increased.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-flying-bee-feeder-title">
               <span class="impact-read-more">Read more</span>
@@ -207,12 +207,12 @@
         <article class="impact-card" id="package-versioning-truecell" data-impact-card aria-labelledby="package-versioning-truecell-title">
           <header>
             <time class="impact-date" datetime="2026-10-07">October 7, 2026</time>
-            <h2 id="package-versioning-truecell-title">The single-cell package versioning study gives developers shared measures for comparing analysis tools</h2>
+            <h2 id="package-versioning-truecell-title">Truecell reused four evaluation metrics from the single-cell package versioning study</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1016/j.cels.2026.101560" target="_blank" rel="noopener noreferrer" aria-label="Package versioning: The impact of package selection and versioning on single-cell RNA-seq analysis · Cell Systems, 2026" title="The impact of package selection and versioning on single-cell RNA-seq analysis · Cell Systems, 2026">Package versioning</a></li>
             </ul>
           </header>
-          <p class="impact-description">Ismail and colleagues selected <strong>four</strong> metrics from the coauthored package selection and versioning study to compare Truecell with Seurat across <strong>three datasets</strong>. They plotted the earlier study’s results alongside their own for context. That reused the evaluation design, not the earlier code or experimental protocol.</p>
+          <p class="impact-description">Ismail and colleagues chose <strong>four metrics</strong> from the coauthored package selection and versioning study to compare Truecell with Seurat on <strong>three datasets</strong>. They plotted the earlier study’s results next to their new measurements for context.</p>
           <details class="impact-details">
             <summary aria-describedby="package-versioning-truecell-title">
               <span class="impact-read-more">Read more</span>
@@ -237,7 +237,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
             </ul>
           </header>
-          <p class="impact-description">Caltech’s Bioinformatics Resource Center starts <strong>two analysis guides</strong> with a seqspec file so assay, library, and read structure are recorded consistently. The guides cover <strong>five configurations</strong>: 10x Chromium Next GEM v3 and GEM X v4, plus Parse Evercode WT v2 single-index, v2 dual-index, and v3. Both link to Maya Caskey’s notebook, which demonstrates kb-python preprocessing on <strong>one public human blood-cell dataset</strong> before Scanpy analysis. Caskey credits earlier versions by Sina Booeshaghi and colleagues, including center adviser and seqspec coauthor Lior Pachter. This is teaching material with original-team overlap, not independent adoption or evidence of class attendance.</p>
+          <p class="impact-description">Caltech’s Bioinformatics Resource Center begins <strong>two guides</strong> with seqspec files that describe the sequencing libraries. The guides cover <strong>five configurations</strong>: 10x Chromium Next GEM v3 and GEM X v4, plus Parse Evercode WT v2 single-index, v2 dual-index, and v3. Both link to Maya Caskey’s notebook, which uses kb-python to generate counts from <strong>one public human blood-cell dataset</strong> before analysis in Scanpy. Caskey credits earlier tutorials by Sina Booeshaghi and colleagues, including center adviser and seqspec coauthor Lior Pachter.</p>
           <details class="impact-details">
             <summary aria-describedby="seqspec-caltech-training-title">
               <span class="impact-read-more">Read more</span>
@@ -263,7 +263,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
             </ul>
           </header>
-          <p class="impact-description">Mortazavi lab’s DOGME <strong>v1.4.2</strong> can generate a seqspec file alongside the FASTQ it produces from an unmapped BAM. An assay template describes the read structure, and the workflow measures file properties from the new FASTQ and runs <code>seqspec check</code>. This is a released software integration; it does not establish how often the feature was run.</p>
+          <p class="impact-description">When Mortazavi lab’s DOGME <strong>v1.4.2</strong> converts an unmapped BAM to FASTQ, it can write a seqspec file alongside the reads. DOGME describes their structure from an assay template, measures file properties from the FASTQ, and checks the output with <code>seqspec check</code>. The exported reads come with a machine-readable description for downstream pipelines, so users do not have to reconstruct it from scratch.</p>
           <details class="impact-details">
             <summary aria-describedby="seqspec-dogme-fastq-title">
               <span class="impact-read-more">Read more</span>
@@ -289,7 +289,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v4" target="_blank" rel="noopener noreferrer" aria-label="PFlog: Normalization for sampled count data · bioRxiv, v4" title="Normalization for sampled count data · bioRxiv, v4">PFlog</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Pachter lab’s public benchmark code lists <strong>24 blood (PBMC) samples from 10 studies</strong> and <strong>52 lung samples from nine GEO series</strong>. It compares preprocessing across scGPT, Geneformer, and scFoundation, with scVI trained from scratch as a comparator and whole studies held out for testing. It includes PFlog’s shifted CLR via scclr. This is same-lab reuse documented in code; it does not establish independent replication or a match to the separate CaltechDATA count-matrix deposit.</p>
+          <p class="impact-description">The Pachter lab’s public benchmark code uses the Human Commons Cell Atlas to compare preprocessing choices for scGPT, Geneformer, and scFoundation, with scVI trained from scratch as a comparator. The code lists <strong>24 blood (PBMC) samples from 10 studies</strong> and <strong>52 lung samples from nine GEO series</strong>. It holds out entire studies for testing and includes PFlog’s shifted CLR through <code>scclr</code>. This is reuse within the original lab; the link to the separate CaltechDATA deposit has not been verified.</p>
           <details class="impact-details">
             <summary aria-describedby="commons-cell-atlas-preprocessing-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -310,12 +310,12 @@
         <article class="impact-card" id="kallisto-bustools-perinatal-mouse-heart" data-impact-card aria-labelledby="kallisto-bustools-perinatal-mouse-heart-title">
           <header>
             <time class="impact-date" datetime="2026-09-11">September 11, 2026</time>
-            <h2 id="kallisto-bustools-perinatal-mouse-heart-title">kallisto/bustools helped build a single-cell atlas of the developing mouse heart</h2>
+            <h2 id="kallisto-bustools-perinatal-mouse-heart-title">kallisto/bustools helped researchers trace how mouse heart cells mature around birth</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Feulner, Wünnemann, and colleagues used kallisto and bustools through <strong>kb-python 0.24.4</strong> to preprocess sequencing reads for <strong>36 mouse heart samples across six developmental time points</strong>, including <strong>six previously published embryonic day 14.5 replicates</strong> they reprocessed. The software produced the count matrices; the final atlas contained <strong>49,769 cells</strong> after the authors’ quality control and exclusions.</p>
+          <p class="impact-description">Feulner, Wünnemann, and colleagues used <strong>kb-python 0.24.4</strong> to generate count matrices from <strong>36 mouse heart samples at six developmental time points</strong>, reprocessing <strong>six previously published embryonic day 14.5 replicates</strong> alongside their own samples. In the atlas of <strong>49,769 cells after quality control</strong>, the team found that H19 expression fell during maturation in most cell types but stayed relatively stable in cells lining the heart and its valves.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-perinatal-mouse-heart-title">
               <span class="impact-read-more">Read more</span>
@@ -343,7 +343,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Malva team ran the kallisto/bustools workflow, reported as <strong>v0.28.2</strong>, as an alignment-based comparator in indexing and preprocessing benchmarks. That gave the authors a comparison with a conventional workflow; Malva’s own large-index sizes and throughput figures are not kallisto/bustools results.</p>
+          <p class="impact-description">The Malva team used kallisto/bustools (reported as <strong>v0.28.2</strong>) as a comparator in its indexing and preprocessing benchmarks. The large-index sizes and throughput figures in the paper describe Malva’s runs.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-malva-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -360,12 +360,12 @@
         <article class="impact-card" id="lr-kallisto-guppy-isoforms" data-impact-card aria-labelledby="lr-kallisto-guppy-isoforms-title">
           <header>
             <time class="impact-date" datetime="2026-08-14">August 14, 2026</time>
-            <h2 id="lr-kallisto-guppy-isoforms-title">lr-kallisto helps researchers compare transcript isoform expression across sexes and tissues</h2>
+            <h2 id="lr-kallisto-guppy-isoforms-title">lr-kallisto helped researchers separate RNA isoform diversity from potential protein diversity</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1371/journal.pcbi.1013692" target="_blank" rel="noopener noreferrer" aria-label="lr-kallisto: Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025" title="Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025">lr-kallisto</a></li>
             </ul>
           </header>
-          <p class="impact-description">Sherin and colleagues used lr-kallisto to quantify isoform expression from long reads in a comparative guppy study. The preprint reports <strong>84 guppies</strong> sampled in <strong>24 tissue pools</strong> across gonad and tail muscle. The tool supplied expression estimates for the comparison; the downstream study interpreted what those differences meant.</p>
+          <p class="impact-description">Sherin and colleagues used lr-kallisto to estimate isoform expression from long reads across <strong>84 guppies</strong> in <strong>24 pools of gonad and tail muscle tissue</strong>. The preprint reports more RNA isoforms in males in both tissues, but a smaller share with distinct protein-coding sequences. More RNA variants, the study suggests, did not necessarily mean more proteins.</p>
           <details class="impact-details">
             <summary aria-describedby="lr-kallisto-guppy-isoforms-title">
               <span class="impact-read-more">Read more</span>
@@ -390,7 +390,7 @@
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">Wei and colleagues used a mouse motor-cortex MERFISH dataset with <strong>6,963 cells and 254 measured genes</strong> and a separate 10x Chromium reference. They supplied <strong>200 shared genes</strong> as input and held out <strong>52 other shared, measured genes</strong> for prediction. The study cites Booeshaghi et al. for the datasets, which come from the BICCN consortium. This does not establish that the query was the same tissue slice used in any other benchmark.</p>
+          <p class="impact-description">Wei and colleagues tested R4ST on a mouse motor-cortex MERFISH map of <strong>6,963 cells and 254 measured genes</strong>, paired with a 10x Chromium reference. They trained on <strong>200 shared genes</strong> and checked predictions for <strong>52 other shared genes</strong> against their actual measurements. The paired data let the team test whether it could fill in missing gene expression while preserving recognizable cell types. The datasets are from the BICCN consortium; the authors cite Booeshaghi et al. for them.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-motor-cortex-r4st-title">
               <span class="impact-read-more">Read more</span>
@@ -413,7 +413,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">nf-core/scrnaseq <strong>4.2.0</strong> includes the kb workflow as an optional quantification branch. The integration handles both reference preparation and counting within the same pipeline, so teams can choose it without wiring a separate workflow. It is an option, not the default for the checked release.</p>
+          <p class="impact-description">nf-core/scrnaseq <strong>4.2.0</strong> offers kb as a nondefault option for quantifying single-cell RNA. For teams that choose it, the pipeline prepares the reference and quantifies the reads.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-nf-core-title">
               <span class="impact-read-more">Read more</span>
@@ -437,7 +437,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
             </ul>
           </header>
-          <p class="impact-description">Dynamo merged <code>pflog1ppf</code> on June 30, 2026, as an optional way to normalize the main expression matrix using proportional fitting, a log transform, and a second proportional-fitting step. Its development tutorial runs the recipe on <strong>one zebrafish dataset</strong>, retaining <strong>4,167 of 4,181 cells</strong> after preprocessing. This is a merged integration and worked example, not a verified stable release or evidence of user uptake. It is distinct from the later shifted CLR in Scanpy.</p>
+          <p class="impact-description">On June 30, 2026, Dynamo merged <code>pflog1ppf</code>, an option that applies proportional fitting before and after a log transform. Its development tutorial runs the recipe on <strong>one zebrafish dataset</strong> and retains <strong>4,167 of 4,181 cells</strong> after preprocessing. The tutorial shows the earlier recipe, distinct from the shifted CLR in Scanpy; a stable Dynamo release of the option was not verified.</p>
           <details class="impact-details">
             <summary aria-describedby="pflog-dynamo-title">
               <span class="impact-read-more">Read more</span>
@@ -456,12 +456,12 @@
         <article class="impact-card" id="mouse-motor-cortex-tissueformer" data-impact-card aria-labelledby="mouse-motor-cortex-tissueformer-title">
           <header>
             <time class="impact-date" datetime="2026-06-04">June 4, 2026</time>
-            <h2 id="mouse-motor-cortex-tissueformer-title">The mouse motor-cortex atlas supplies training data for a model of mouse brain gene expression</h2>
+            <h2 id="mouse-motor-cortex-tissueformer-title">The mouse motor-cortex atlas helped train a model that maps brain regions from gene expression</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">The TissueFormer team used <strong>406,187 cells</strong> from the coauthored Yao et al. motor-cortex atlas in an approximately <strong>3.5 million-cell</strong> mouse pretraining corpus. The resulting Murine Geneformer model supplied TissueFormer’s single-cell component. The atlas count describes training data, not supervised test data or model performance.</p>
+          <p class="impact-description">The TissueFormer team trained its single-cell model, Murine Geneformer, on <strong>about 3.5 million mouse cells</strong>, including <strong>406,187 cells</strong> from the coauthored Yao et al. atlas. TissueFormer used that model to map cortical areas directly from spatial gene-expression data. The maps showed a smaller predicted visual cortex in mice whose visual input was altered during development.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-motor-cortex-tissueformer-title">
               <span class="impact-read-more">Read more</span>
@@ -480,12 +480,12 @@
         <article class="impact-card" id="ffq-pituitary-atlas" data-impact-card aria-labelledby="ffq-pituitary-atlas-title">
           <header>
             <time class="impact-date" datetime="2026-06-01">June 1, 2026</time>
-            <h2 id="ffq-pituitary-atlas-title">ffq helps atlas builders trace public RNA-seq datasets to their sequencing records</h2>
+            <h2 id="ffq-pituitary-atlas-title">ffq helped turn archived sequencing studies into inputs for a shared pituitary atlas</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Consensus Pituitary Atlas team used <strong>ffq 0.3.1</strong> with SRA Tools to obtain public RNA-seq inputs before harmonizing them. Some files were obtained manually from ArrayExpress, and the separate IGVF contribution was supplied as processed matrices. The authors do not report a count for ffq alone.</p>
+          <p class="impact-description">The Consensus Pituitary Atlas team used <strong>ffq 0.3.1</strong> with SRA Tools to retrieve raw RNA-seq files from public studies. Recovering the raw reads let the team process those experiments consistently before combining them. The team retrieved some files manually from ArrayExpress and received the IGVF data as already-processed matrices.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-pituitary-atlas-title">
               <span class="impact-read-more">Read more</span>
@@ -508,7 +508,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Consensus Pituitary Atlas team used <strong>kb-python 0.29.5</strong> to preprocess the raw transcriptomic reads it obtained with a common workflow. This standardized how those RNA datasets were quantified before integration. The team used different processing for chromatin and reused the already-processed IGVF matrices.</p>
+          <p class="impact-description">The Consensus Pituitary Atlas team used <strong>kb-python 0.29.5</strong> to quantify its raw RNA reads with the same workflow across studies. Those count matrices made it possible to put profiles from different experiments into one reference and compare gene expression within the same pituitary cell types. The team processed chromatin separately and reused IGVF matrices that were already processed.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-pituitary-atlas-title">
               <span class="impact-read-more">Read more</span>
@@ -526,12 +526,12 @@
         <article class="impact-card" id="mx-pituitary-atlas" data-impact-card aria-labelledby="mx-pituitary-atlas-title">
           <header>
             <time class="impact-date" datetime="2026-06-01">June 1, 2026</time>
-            <h2 id="mx-pituitary-atlas-title">mx helps researchers separate cell-containing droplets from background before building single-cell atlases</h2>
+            <h2 id="mx-pituitary-atlas-title">mx helped keep background RNA from being counted as cells in a shared pituitary atlas</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2024.03.23.586413" target="_blank" rel="noopener noreferrer" aria-label="mx: Algorithms for a Commons Cell Atlas · bioRxiv, 2024" title="Algorithms for a Commons Cell Atlas · bioRxiv, 2024">mx</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Consensus Pituitary Atlas team used the mx filter to distinguish signal from cell-free droplets during quality control. The authors used a fallback threshold for some datasets, so mx supported the filtering step but did not by itself determine which cell types were present.</p>
+          <p class="impact-description">The Consensus Pituitary Atlas team used mx to decide which droplets from its raw-read datasets contained cells and belonged in the integrated atlas. The filter separated those cell profiles from droplets containing background RNA. When mx retained too few cells in a dataset, the team used a count threshold instead.</p>
           <details class="impact-details">
             <summary aria-describedby="mx-pituitary-atlas-title">
               <span class="impact-read-more">Read more</span>
@@ -550,12 +550,12 @@
         <article class="impact-card" id="igvf-pituitary-atlas" data-impact-card aria-labelledby="igvf-pituitary-atlas-title">
           <header>
             <time class="impact-date" datetime="2026-06-01">June 1, 2026</time>
-            <h2 id="igvf-pituitary-atlas-title">The IGVF mouse strain atlas helps researchers identify pituitary cell types in new datasets</h2>
+            <h2 id="igvf-pituitary-atlas-title">The IGVF mouse strain atlas helped build a reference for identifying pituitary cell types</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1016/j.xgen.2025.101108" target="_blank" rel="noopener noreferrer" aria-label="IGVF mouse atlas: Systematic cell-type resolved transcriptomes of 8 tissues in 8 lab and wild-derived mouse strains capture global and local expression variation · Cell Genomics, 2026" title="Systematic cell-type resolved transcriptomes of 8 tissues in 8 lab and wild-derived mouse strains capture global and local expression variation · Cell Genomics, 2026">IGVF mouse atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">Kövér and colleagues reused processed data and existing cell labels from the coauthored IGVF atlas to help build the Consensus Pituitary Atlas, a reference for identifying cell types in new samples. After quality control, they retained <strong>128,315 cells from 57 datasets</strong>—about <strong>one in ten</strong> of the <strong>1,278,316 cells</strong> in the finished reference.</p>
+          <p class="impact-description">Kövér and colleagues reused processed data and cell labels from the coauthored IGVF atlas. After quality control, this supplied <strong>128,315 cells from 57 datasets</strong>—about <strong>one in ten</strong> of the <strong>1,278,316 cells</strong> in the Consensus Pituitary Atlas. The combined reference let the team recognize cell types in new samples and find differences in gene expression by age and sex within individual cell types.</p>
           <details class="impact-details">
             <summary aria-describedby="igvf-pituitary-atlas-title">
               <span class="impact-read-more">Read more</span>
@@ -578,13 +578,13 @@
         <article class="impact-card" id="kallisto-bustools-leukemia-protein-tags" data-impact-card aria-labelledby="kallisto-bustools-leukemia-protein-tags-title">
           <header>
             <time class="impact-date" datetime="2026-05-22">May 22, 2026</time>
-            <h2 id="kallisto-bustools-leukemia-protein-tags-title">kallisto/bustools helps quantify protein tags alongside RNA and chromatin in leukemia studies</h2>
+            <h2 id="kallisto-bustools-leukemia-protein-tags-title">kallisto/bustools and kITE counted antibody tags in a leukemia study</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
             </ul>
           </header>
-          <p class="impact-description">The leukemia study used <strong>kallisto 0.48.0</strong> and <strong>bustools 0.41.0</strong> with kITE’s feature-mapping script to count antibody-derived tags. The assay was run on <strong>nine of 12 specimens in the second cohort</strong>; that is the assay scope, not an audited number of successful protein-tag quantifications. RNA and chromatin were processed separately with Cell Ranger ARC.</p>
+          <p class="impact-description">In the second cohort, the researchers ran DOGMA-seq on <strong>nine of 12 specimens</strong>. They used <strong>kallisto 0.48.0</strong> and <strong>bustools 0.41.0</strong> with kITE’s feature-mapping script to count antibody-derived tags. Cell Ranger ARC processed the RNA and chromatin data.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-leukemia-protein-tags-title">
               <span class="impact-read-more">Read more</span>
@@ -606,7 +606,7 @@
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">Hiro Shikata credits Poseidon as inspiration for SyringeGUI, an MIT-licensed interface designed to control <strong>up to three DIY syringe pumps</strong> connected to an Arduino. The project used separately purchased mechanical parts. The documentation establishes design inspiration, not reuse of Poseidon code or a build of the original pumps.</p>
+          <p class="impact-description">Hiro Shikata credits Poseidon as inspiration for SyringeGUI, an MIT-licensed interface for controlling <strong>up to three DIY syringe pumps</strong> connected to an Arduino. He bought the mechanical parts separately.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-syringegui-inspiration-title">
               <span class="impact-read-more">Read more</span>
@@ -624,7 +624,7 @@
         <article class="impact-card" id="seqspec-igvf-standard" data-impact-card aria-labelledby="seqspec-igvf-standard-title">
           <header>
             <time class="impact-date" datetime="2026-05-19">May 19, 2026</time>
-            <h2 id="seqspec-igvf-standard-title">seqspec gives genomics consortia a standard way to describe sequencing reads</h2>
+            <h2 id="seqspec-igvf-standard-title">IGVF adopted seqspec as a standard for describing sequencing libraries</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
             </ul>
@@ -648,12 +648,12 @@
         <article class="impact-card" id="openeval-reviewbench" data-impact-card aria-labelledby="openeval-reviewbench-title">
           <header>
             <time class="impact-date" datetime="2026-04-20">April 20, 2026</time>
-            <h2 id="openeval-reviewbench-title">OpenEval gives peer-review benchmarks a corpus of manuscripts and human reviews</h2>
+            <h2 id="openeval-reviewbench-title">OpenEval gave ReviewBench human peer reviews to compare against AI-generated reviews</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.64898/2026.01.30.702911" target="_blank" rel="noopener noreferrer" aria-label="OpenEval: Science should be machine-readable · bioRxiv, 2026" title="Science should be machine-readable · bioRxiv, 2026">OpenEval</a></li>
             </ul>
           </header>
-          <p class="impact-description">ReviewBench reused the manuscript text and human peer reviews for <strong>1,000 eLife papers</strong> from OpenEval to build a benchmark for studying review quality. The team ran its own assessment pipeline; what traveled from OpenEval was the corpus, not its model judgments.</p>
+          <p class="impact-description">ReviewBench built its eLife benchmark subset from manuscript text and human peer reviews for <strong>1,000 papers</strong> in OpenEval. That corpus let the team compare what human and AI reviewers focused on and whether their critiques addressed the papers’ main claims. ReviewBench ran its own assessment rather than reusing OpenEval’s model judgments.</p>
           <details class="impact-details">
             <summary aria-describedby="openeval-reviewbench-title">
               <span class="impact-read-more">Read more</span>
@@ -698,7 +698,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Wragg, Kang, and Morgan used kallisto to generate count matrices for <strong>two public datasets</strong>, Parse Evercode and Scale QuantumScale, each with and without Scarecrow’s allowance for shifted barcode positions. This made <strong>four dataset-by-setting combinations</strong> with the same downstream quantification. On QuantumScale, the reported <strong>65% and 67% increases</strong> were in reads with matched and perfectly matched barcodes, respectively, after changing Scarecrow. They are not kallisto performance gains.</p>
+          <p class="impact-description">Wragg, Kang, and Morgan used kallisto to generate count matrices for <strong>two public datasets</strong>, Parse Evercode and Scale QuantumScale. They held kallisto quantification fixed across the <strong>four combinations</strong> of dataset and barcode setting. On QuantumScale, allowing shifted barcode positions in Scarecrow increased reads with matched barcodes by <strong>65%</strong> and reads with perfectly matched barcodes by <strong>67%</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-scarecrow-barcode-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -716,12 +716,12 @@
         <article class="impact-card" id="voyager-bioconductor-teaching" data-impact-card aria-labelledby="voyager-bioconductor-teaching-title">
           <header>
             <time class="impact-date" datetime="2026-03-13">March 13, 2026</time>
-            <h2 id="voyager-bioconductor-teaching-title">Voyager gives learners a runnable way to analyze where genes are active in tissue</h2>
+            <h2 id="voyager-bioconductor-teaching-title">Bioconductor and SIB use Voyager in exercises on gene expression in tissue</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Bioconductor spatial-transcriptomics textbook uses Voyager on <strong>one public human breast-tumor section</strong>. Its examples walk readers through identifying pairs of genes with similar spatial patterns and visualizing those patterns in the tissue. The Swiss Institute of Bioinformatics published an adaptation for its course scheduled for <strong>December 8–10, 2026</strong>: learners use Voyager to calculate global Moran’s I for <strong>200 genes</strong>, then local Moran’s I for the <strong>three highest-scoring genes</strong>. The practical is available; attendance has not been verified.</p>
+          <p class="impact-description">In Bioconductor’s spatial transcriptomics textbook, readers use Voyager to compare where pairs of genes are expressed in <strong>one public human breast-tumor section</strong>. The Swiss Institute of Bioinformatics adapted the lesson for its course scheduled for <strong>December 8–10, 2026</strong>. The published exercise asks readers to calculate global Moran’s I for <strong>200 genes</strong>, then local Moran’s I for the <strong>three highest-scoring genes</strong> to see where the patterns occur.</p>
           <details class="impact-details">
             <summary aria-describedby="voyager-bioconductor-teaching-title">
               <span class="impact-read-more">Read more</span>
@@ -742,12 +742,12 @@
         <article class="impact-card" id="lr-kallisto-kinnex-benchmark" data-impact-card aria-labelledby="lr-kallisto-kinnex-benchmark-title">
           <header>
             <time class="impact-date" datetime="2026-02-25">February 25, 2026</time>
-            <h2 id="lr-kallisto-kinnex-benchmark-title">lr-kallisto offers a low-memory option for long-read transcript quantification</h2>
+            <h2 id="lr-kallisto-kinnex-benchmark-title">lr-kallisto used comparatively little memory in a long-read benchmark</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1371/journal.pcbi.1013692" target="_blank" rel="noopener noreferrer" aria-label="lr-kallisto: Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025" title="Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025">lr-kallisto</a></li>
             </ul>
           </header>
-          <p class="impact-description">Wissel and colleagues benchmarked <strong>five</strong> tools using depth-matched PacBio Kinnex datasets. In that comparison, lr-kallisto and Oarfish stood out on runtime and memory. The measurement excluded alignment and index building, and the authors recommended Oarfish overall for their data.</p>
+          <p class="impact-description">Wissel and colleagues compared <strong>five tools</strong> on depth-matched PacBio Kinnex datasets. Excluding alignment and index building, lr-kallisto and Oarfish stood out for runtime and memory use. The authors recommended Oarfish overall for those data.</p>
           <details class="impact-details">
             <summary aria-describedby="lr-kallisto-kinnex-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -770,7 +770,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.64898/2026.01.30.702911" target="_blank" rel="noopener noreferrer" aria-label="OpenEval: Science should be machine-readable · bioRxiv, 2026" title="Science should be machine-readable · bioRxiv, 2026">OpenEval</a></li>
             </ul>
           </header>
-          <p class="impact-description"><strong>Public explainer reuse.</strong> Tim Richardson’s RewireBio article credits <strong>eight figures</strong> to the OpenEval paper, using them to explain how scientific claims were organized and how automated assessments were compared with peer review. This documents attributed reuse of figures, not software adoption or independent validation.</p>
+          <p class="impact-description">Tim Richardson used <strong>eight figures</strong> from the OpenEval paper in a RewireBio explainer. The figures show how OpenEval organized scientific claims and compared its automated assessments with human peer review.</p>
           <details class="impact-details">
             <summary aria-describedby="openeval-rewirebio-figures-title">
               <span class="impact-read-more">Read more</span>
@@ -788,12 +788,12 @@
         <article class="impact-card" id="openeval-heritage" data-impact-card aria-labelledby="openeval-heritage-title">
           <header>
             <time class="impact-date" datetime="2026">2026</time>
-            <h2 id="openeval-heritage-title">OpenEval’s approach helps heritage researchers turn archaeology reports into structured claims</h2>
+            <h2 id="openeval-heritage-title">OpenEval’s approach guided a pilot that extracted candidate claims from an archaeology report</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.64898/2026.01.30.702911" target="_blank" rel="noopener noreferrer" aria-label="OpenEval: Science should be machine-readable · bioRxiv, 2026" title="Science should be machine-readable · bioRxiv, 2026">OpenEval</a></li>
             </ul>
           </header>
-          <p class="impact-description">The SECreTour team drew on the machine-readable science approach for a heritage prototype. Its pilot produced <strong>21 candidate claims in four groups from one five-page archaeology report</strong>. That is an example of method transfer into another field, not use of OpenEval’s released software or validation of every candidate.</p>
+          <p class="impact-description">The SECreTour team drew on OpenEval’s approach to create a prototype for heritage research. From <strong>one five-page archaeology report</strong>, it extracted <strong>21 candidate claims</strong> and organized them into <strong>four groups</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="openeval-heritage-title">
               <span class="impact-read-more">Read more</span>
@@ -811,12 +811,12 @@
         <article class="impact-card" id="kb-python-human-brain-metastases" data-impact-card aria-labelledby="kb-python-human-brain-metastases-title">
           <header>
             <time class="impact-date" datetime="2025-12-10">December 10, 2025</time>
-            <h2 id="kb-python-human-brain-metastases-title">kb-python supplied gene-expression counts for the human arm of a brain metastasis study</h2>
+            <h2 id="kb-python-human-brain-metastases-title">kb-python helped researchers compare microglial states in human brain metastases</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
             </ul>
           </header>
-          <p class="impact-description">Tsuji and colleagues report using kallisto through <strong>kb-python 0.26.4</strong> to make a gene-expression count matrix for each of <strong>six human samples</strong>. They then merged the matrices in Scanpy and applied quality control. The paper also mentions Cell Ranger elsewhere in Methods; the documented kb-python use is the six-sample step, not the full atlas or the animal experiments.</p>
+          <p class="impact-description">Tsuji and colleagues report using kallisto through <strong>kb-python 0.26.4</strong> to make one gene-expression count matrix for each of <strong>six human samples</strong>. In the human analysis, the team compared tumor and adjacent tissue and found distinct microglial states associated with immune activity or blood-vessel development. The paper also reports using Cell Ranger elsewhere; it names kb-python specifically for the six count matrices.</p>
           <details class="impact-details">
             <summary aria-describedby="kb-python-human-brain-metastases-title">
               <span class="impact-read-more">Read more</span>
@@ -839,7 +839,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
             </ul>
           </header>
-          <p class="impact-description">The SpaTM team used Voyager’s local Lee’s L to estimate how each spot contributed to spatial coexpression in a tumour and its surrounding microenvironment. <strong>Fig. 7d–e</strong> shows this analysis. It is separate from the paper’s 12-slice brain benchmark; the authors do not give a separate sample or gene-pair count for this Voyager step.</p>
+          <p class="impact-description">The SpaTM team used Voyager’s local Lee’s L to see where pairs of genes were coexpressed within a tumour and its surrounding tissue. The analysis showed that genes the model grouped together tended to be coexpressed in the corresponding tumour or microenvironment regions. <strong>Fig. 7d–e</strong> shows this result, separate from the paper’s <strong>12-slice</strong> brain benchmark.</p>
           <details class="impact-details">
             <summary aria-describedby="voyager-spatm-tumor-coexpression-title">
               <span class="impact-read-more">Read more</span>
@@ -857,12 +857,12 @@
         <article class="impact-card" id="lr-kallisto-poder" data-impact-card aria-labelledby="lr-kallisto-poder-title">
           <header>
             <time class="impact-date" datetime="2025-12-03">December 3, 2025</time>
-            <h2 id="lr-kallisto-poder-title">lr-kallisto helps researchers quantify full-length transcripts across human populations</h2>
+            <h2 id="lr-kallisto-poder-title">lr-kallisto helped reveal differences in transcript expression across human populations</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1371/journal.pcbi.1013692" target="_blank" rel="noopener noreferrer" aria-label="lr-kallisto: Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025" title="Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025">lr-kallisto</a></li>
             </ul>
           </header>
-          <p class="impact-description">The PODER team used <strong>lr-kallisto 0.51.1</strong> with <strong>kb-python 0.28.2</strong> to quantify transcript expression from long reads. The study profiled <strong>43 lymphoblastoid cell-line samples from eight populations</strong> and generated <strong>over 800 million full-length reads</strong>. These numbers describe the study’s samples and sequencing, not a software throughput measurement.</p>
+          <p class="impact-description">The PODER team generated <strong>over 800 million full-length reads</strong> from <strong>43 lymphoblastoid cell-line samples across eight populations</strong>. They used <strong>lr-kallisto 0.51.1</strong> with <strong>kb-python 0.28.2</strong> to estimate transcript abundances. Those estimates let the authors identify transcripts preferentially expressed in specific populations.</p>
           <details class="impact-details">
             <summary aria-describedby="lr-kallisto-poder-title">
               <span class="impact-read-more">Read more</span>
@@ -908,7 +908,7 @@
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">Qunlun Shen and colleagues paired <strong>12 benchmark datasets</strong> (Datasets 12–23) with the Allen Institute/BICCN 10x Chromium v3 reference while testing spatial cell-type annotation. The MERFISH queries came from the separate Zhang et al. resource. These are <strong>12 query datasets using the reference</strong>, not 12 independent source references.</p>
+          <p class="impact-description">Qunlun Shen and colleagues tested how STAMapper assigns cell types to tissue sections. They paired <strong>12 MERFISH query datasets (Datasets 12–23)</strong> from the Zhang et al. resource with the same Allen Institute/BICCN 10x Chromium v3 reference.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-motor-cortex-stamapper-title">
               <span class="impact-read-more">Read more</span>
@@ -930,7 +930,7 @@
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">Whitman College researchers adapted Poseidon’s controls to gradually change the liquid surrounding fragile protein crystals. Using a rig with <strong>three Poseidon pumps</strong>, they tested <strong>three crystal systems</strong> and determined a room-temperature structure of α-lactalbumin at <strong>2.2 Å resolution</strong> after a gradual exchange.</p>
+          <p class="impact-description">Whitman College researchers used <strong>three Poseidon pumps</strong> with modified controls to change the solution around a protein crystal gradually. Direct transfer cracked the crystals in <strong>all three systems</strong> they tested; the gradual exchanges avoided visible cracks. The team used the rig to solve a room-temperature structure of α-lactalbumin at <strong>2.2 Å resolution</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-protein-crystal-structures-title">
               <span class="impact-read-more">Read more</span>
@@ -971,7 +971,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">Podda and colleagues used <strong>ffq 0.2.1</strong> to identify SRA records and retrieve metadata for the public inputs to IsoWorm’s BRAF analysis. The input pool included <strong>690 cancer cell lines across 12 cancer types</strong> and <strong>762 tissue samples across nine GEO datasets</strong>. Those are source-data counts; IsoWorm, not ffq, did the isoform quantification.</p>
+          <p class="impact-description">Podda and colleagues used <strong>ffq 0.2.1</strong> to find SRA records and retrieve metadata for public sequencing data. The study’s inputs included <strong>690 cancer cell lines across 12 cancer types</strong> and <strong>762 tissue samples across nine GEO datasets</strong>. The authors used IsoWorm to quantify BRAF splice isoforms from the data.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-isoworm-title">
               <span class="impact-read-more">Read more</span>
@@ -989,13 +989,13 @@
         <article class="impact-card" id="kite-pancreas-immune-profiling" data-impact-card aria-labelledby="kite-pancreas-immune-profiling-title">
           <header>
             <time class="impact-date" datetime="2025-05-18">May 18, 2025</time>
-            <h2 id="kite-pancreas-immune-profiling-title">kITE helped researchers profile immune cells around type 1 diabetes onset</h2>
+            <h2 id="kite-pancreas-immune-profiling-title">kITE helped map immune changes in the lymph nodes that drain the pancreas</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Golden, Wu, and colleagues used data from the Human Pancreas Analysis Program and adapted kITE to count antibody tags and sample hashtags. The resulting matrices supported sample assignment and immune-cell annotation across lymphatic tissues. The published CITE-seq dataset contained <strong>650,704 cells after quality control from 18 organ donors</strong>: six without diabetes, five autoantibody-positive without diabetes, and seven with type 1 diabetes. That is the dataset size, not a count of successful kITE assignments. Cell Ranger processed the RNA.</p>
+          <p class="impact-description">Golden, Wu, and colleagues adapted kITE to count sample hashtags and antibody tags, supporting sample assignment and immune-cell annotation; Cell Ranger processed the RNA. The combined RNA and protein profiles revealed an altered regulatory T-cell signature in pancreas-draining lymph nodes even in donors with autoantibodies who had not developed diabetes. The CITE-seq dataset contained <strong>650,704 cells from 18 organ donors</strong> after quality control: <strong>six</strong> autoantibody-negative and <strong>five</strong> autoantibody-positive donors without diabetes, and <strong>seven</strong> with type 1 diabetes.</p>
           <details class="impact-details">
             <summary aria-describedby="kite-pancreas-immune-profiling-title">
               <span class="impact-read-more">Read more</span>
@@ -1014,12 +1014,12 @@
         <article class="impact-card" id="voyager-glioblastoma" data-impact-card aria-labelledby="voyager-glioblastoma-title">
           <header>
             <time class="impact-date" datetime="2025-05-14">May 14, 2025</time>
-            <h2 id="voyager-glioblastoma-title">Voyager helps researchers map spatial patterns of gene activity in brain tumors</h2>
+            <h2 id="voyager-glioblastoma-title">Voyager helped identify spatial patterns of gene activity in glioblastoma</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
             </ul>
           </header>
-          <p class="impact-description">Kint and colleagues used Voyager to detect local and global spatial patterns in gene-activity scores in glioblastoma tissue. Their cohort covered <strong>28 resections from 24 patients</strong>, and Voyager’s spatial analysis examined the <strong>1,000 most variable genes</strong>. It helped the team identify genes whose activity clustered in particular tumor regions.</p>
+          <p class="impact-description">Kint and colleagues used Voyager to score spatial clustering for the <strong>1,000 most variable genes</strong> from spatial ATAC-seq gene-activity data. The <strong>100 genes with the strongest spatial patterns</strong> fell into <strong>six groups</strong>; <strong>four</strong> consisted entirely of genes known to be associated with genomic amplifications in glioblastoma. The study included <strong>28 resections from 24 patients</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="voyager-glioblastoma-title">
               <span class="impact-read-more">Read more</span>
@@ -1036,12 +1036,12 @@
         <article class="impact-card" id="kallisto-bustools-rice-root" data-impact-card aria-labelledby="kallisto-bustools-rice-root-title">
           <header>
             <time class="impact-date" datetime="2025-04-30">April 30, 2025</time>
-            <h2 id="kallisto-bustools-rice-root-title">kallisto/bustools helps researchers compare rice root cells grown in soil and gel</h2>
+            <h2 id="kallisto-bustools-rice-root-title">kallisto/bustools helped reveal how rice root cells respond to growth in soil</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Zhu and colleagues used kallisto/bustools through scKB and COPILOT to process the rice root single-cell data. The integrated atlas contained <strong>more than 79,000 high-quality cells</strong>. One comparison plotted <strong>21,356 gel-grown</strong> and <strong>27,744 soil-grown root cells</strong> to show how cell populations and expression differ across growing conditions.</p>
+          <p class="impact-description">Zhu and colleagues used kallisto/bustools through scKB and COPILOT to process the single-cell data for a rice root atlas with <strong>more than 79,000 high-quality cells</strong>. Comparing <strong>21,356 gel-grown</strong> and <strong>27,744 soil-grown root cells</strong> let the team see where growth conditions mattered most: the main changes in gene expression were in the outer layers of the root.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-rice-root-title">
               <span class="impact-read-more">Read more</span>
@@ -1068,7 +1068,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
             </ul>
           </header>
-          <p class="impact-description">Marshe and colleagues used Voyager to test global spatial autocorrelation of <strong>two microglial expression factors</strong>, IFN-I response and GPNMB-high. They used global Moran’s I with <strong>10,000 permutations</strong> and tested only tissue layers with <strong>at least 100 microglia</strong>. The imaging cohort comprised <strong>50,391 microglia across 12 dorsolateral prefrontal cortex sections from four donors</strong>; that is the cohort size, not the number of eligible tests. The local hotspot analysis was separate.</p>
+          <p class="impact-description">Marshe and colleagues used Voyager to test whether microglia with similar expression scores clustered within layers of the human dorsolateral prefrontal cortex. They ran global Moran’s I with <strong>10,000 permutations</strong> for <strong>two expression factors</strong> (IFN-I response and GPNMB-high), testing only layers with <strong>at least 100 microglia</strong>. The full imaging cohort comprised <strong>50,391 microglia across 12 sections from four donors</strong>. The authors analyzed local hotspots separately.</p>
           <details class="impact-details">
             <summary aria-describedby="voyager-microglia-expression-patterns-title">
               <span class="impact-read-more">Read more</span>
@@ -1091,7 +1091,7 @@
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">In his Massey University engineering thesis, Martin Christopher Allen adapted Poseidon’s linear-motion design for <strong>one subsystem</strong> of a robotic intestine. He redesigned <strong>two parts, the base and carriage</strong>, to fit the capsule test rig. This is independent reuse of a mechanical design outside fluid dispensing; it is not a clinical deployment or reuse of the whole pump.</p>
+          <p class="impact-description">For a benchtop robotic intestine at Massey University, Martin Christopher Allen adapted Poseidon’s linear-motion mechanism. He redesigned <strong>two parts</strong>, the base and the carriage, to fit the rig for testing capsule prototypes.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-robotic-intestine-title">
               <span class="impact-read-more">Read more</span>
@@ -1115,7 +1115,7 @@
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">Agrawal and colleagues reused a single-cell RNA-seq reference from the NeMO Archive to test NiCo’s spatial cell-type annotation. The reference had <strong>71,183 cells and 20 retained subclass labels</strong>. The separate query was <strong>one MERFISH tissue section with 7,626 cells</strong>. The atlas supplied known cell-type labels for the test; the query size and NiCo’s performance are not attributable to the atlas.</p>
+          <p class="impact-description">Agrawal and colleagues tested NiCo’s spatial cell-type annotation against a reference from the NeMO Archive containing <strong>71,183 cells and 20 retained subclass labels</strong>. The query to annotate was a separate <strong>MERFISH tissue section with 7,626 cells</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-motor-cortex-nico-title">
               <span class="impact-read-more">Read more</span>
@@ -1138,7 +1138,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Taylor and colleagues used their previously developed scKB workflow, built on kallisto/bustools, to generate count matrices for an Arabidopsis floral abscission study. The reported post-preprocessing yields total <strong>40,666 cells across eight samples</strong>. This was a new biological application by researchers who overlapped with the scKB team.</p>
+          <p class="impact-description">Taylor and colleagues used scKB, a workflow built on kallisto/bustools, to turn sequencing reads into count matrices for a study of how Arabidopsis sheds flowers. The team reported <strong>40,666 cells after preprocessing eight samples</strong>. Some study authors also developed scKB.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-floral-abscission-title">
               <span class="impact-read-more">Read more</span>
@@ -1156,12 +1156,12 @@
         <article class="impact-card" id="voyager-csama-cell-density" data-impact-card aria-labelledby="voyager-csama-cell-density-title">
           <header>
             <time class="impact-date" datetime="2024-06-11">June 11, 2024</time>
-            <h2 id="voyager-csama-cell-density-title">Voyager gave a Bioconductor practical a way to teach imaging-based cell-density visualization</h2>
+            <h2 id="voyager-csama-cell-density-title">A Bioconductor practical uses Voyager to show where cells are concentrated in tissue</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
             </ul>
           </header>
-          <p class="impact-description">Davide Risso’s CSAMA 2024 practical uses <strong>Voyager 1.6.0</strong> to visualize where cells are concentrated in <strong>one example CosMx dataset</strong>. The lab also points learners to Voyager’s vignette for quality control and spatial expression patterns. This is documented teaching material, not a participant or training-completion count.</p>
+          <p class="impact-description">Davide Risso’s CSAMA 2024 practical uses Voyager <strong>1.6.0</strong> to show where cells are concentrated in <strong>one example CosMx dataset</strong>. The practical points readers to Voyager’s vignette to explore quality control and spatial patterns of gene expression.</p>
           <details class="impact-details">
             <summary aria-describedby="voyager-csama-cell-density-title">
               <span class="impact-read-more">Read more</span>
@@ -1179,12 +1179,12 @@
         <article class="impact-card" id="kallisto-bustools-rna-splicing" data-impact-card aria-labelledby="kallisto-bustools-rna-splicing-title">
           <header>
             <time class="impact-date" datetime="2024-05-08">May 8, 2024</time>
-            <h2 id="kallisto-bustools-rna-splicing-title">kallisto/bustools helps researchers reuse public single-cell data to study RNA splicing</h2>
+            <h2 id="kallisto-bustools-rna-splicing-title">kallisto/bustools helped link nuclear gene location to RNA splicing efficiency</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Bhat and colleagues used <strong>kb-python 0.28.0</strong>, <strong>kallisto 0.50.0</strong>, and <strong>bustools 0.43.0</strong> to reprocess <strong>one</strong> published mouse C2C12 SPLiT-seq dataset, <strong>GSE168776</strong>. The reanalysis was part of their investigation of the relationship between nuclear organization and mRNA splicing; it was not the preprocessing workflow for every experiment in the paper.</p>
+          <p class="impact-description">Bhat and colleagues used <strong>kb-python 0.28.0</strong>, <strong>kallisto 0.50.0</strong>, and <strong>bustools 0.43.0</strong> to count spliced and unspliced RNA in myotubes from <strong>one published mouse C2C12 SPLiT-seq dataset</strong> (GSE168776). Those counts provided one side of a comparison with embryonic stem cells: genes nearer nuclear speckles in one cell type tended to be spliced more efficiently there.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-rna-splicing-title">
               <span class="impact-read-more">Read more</span>
@@ -1202,12 +1202,12 @@
         <article class="impact-card" id="ffq-gut-microbiome-meta-analysis" data-impact-card aria-labelledby="ffq-gut-microbiome-meta-analysis-title">
           <header>
             <time class="impact-date" datetime="2024-04-08">April 8, 2024</time>
-            <h2 id="ffq-gut-microbiome-meta-analysis-title">ffq helped researchers locate sequencing files for a gut-microbiome meta-analysis</h2>
+            <h2 id="ffq-gut-microbiome-meta-analysis-title">ffq helped researchers compare how well lab bioreactors reproduce the gut microbiome</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">García Mendez and colleagues used ffq to resolve project accessions into download addresses for sequencing files from gut-microbiome cultures. The study selected <strong>18 studies with 1,750 samples</strong>; <strong>1,512 samples</strong> remained for diversity analysis. Those are cohort counts. ffq helped locate files, not select samples or analyze microbial diversity.</p>
+          <p class="impact-description">García Mendez and colleagues used ffq to turn project accessions into sequencing-file download addresses. Their meta-analysis selected <strong>18 studies with 1,750 samples</strong> and compared diversity in the <strong>1,512 samples</strong> that remained. Across those studies, more complex bioreactor designs did not yield greater microbial diversity.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-gut-microbiome-meta-analysis-title">
               <span class="impact-read-more">Read more</span>
@@ -1225,12 +1225,12 @@
         <article class="impact-card" id="kallisto-bustools-intestinal-zonation" data-impact-card aria-labelledby="kallisto-bustools-intestinal-zonation-title">
           <header>
             <time class="impact-date" datetime="2024-02-06">February 6, 2024</time>
-            <h2 id="kallisto-bustools-intestinal-zonation-title">kallisto/bustools helps researchers map gene expression along the human intestine</h2>
+            <h2 id="kallisto-bustools-intestinal-zonation-title">kallisto/bustools helped map distinct zones of nutrient absorption along the human intestine</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">The intestinal zonation team used kallisto/bustools <strong>0.46.2</strong> to process single-cell reads for <strong>one of the two human donors</strong>. That donor contributed <strong>29 recovered segments</strong> to the study’s subsequent comparisons along the intestinal tract. The software provided count data for part of the atlas; the biological zones are a whole-study finding.</p>
+          <p class="impact-description">The team used <strong>kallisto/bustools 0.46.2</strong> to process single-cell RNA reads from <strong>one of the study’s two human donors</strong>, covering <strong>29 recovered segments</strong>. These data contributed to the study’s map of gene expression along the small intestine, which distinguished <strong>five zones of nutrient absorption</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-intestinal-zonation-title">
               <span class="impact-read-more">Read more</span>
@@ -1248,12 +1248,12 @@
         <article class="impact-card" id="colosseum-rock-flow" data-impact-card aria-labelledby="colosseum-rock-flow-title">
           <header>
             <time class="impact-date" datetime="2024-01-26">January 26, 2024</time>
-            <h2 id="colosseum-rock-flow-title">Colosseum helps researchers study how fluids displace oil in porous rock</h2>
+            <h2 id="colosseum-rock-flow-title">Colosseum helped researchers measure oil recovery while imaging flow inside rock</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1016/j.ohx.2021.e00201" target="_blank" rel="noopener noreferrer" aria-label="Colosseum: Low-cost, scalable, and automated fluid sampling for fluidics applications · HardwareX, 2021" title="Low-cost, scalable, and automated fluid sampling for fluidics applications · HardwareX, 2021">Colosseum</a></li>
             </ul>
           </header>
-          <p class="impact-description">Researchers at Imperial College London and BP built a collector based on Colosseum to sample the liquid leaving sandstone cores during oil-displacement experiments. <strong>Two peer-reviewed papers from the same team</strong> document the use. The collector let them sample what came out of the rock while imaging tracked what happened inside.</p>
+          <p class="impact-description">Researchers at Imperial College London and BP built a Colosseum-based collector to take successive samples from sandstone cores during oil-displacement experiments. The samples showed how much oil and water left the rock, giving the team a way to check that the X-ray and PET experiments behaved comparably before comparing what happened inside the cores. <strong>Two peer-reviewed papers from the same team</strong> document the use.</p>
           <details class="impact-details">
             <summary aria-describedby="colosseum-rock-flow-title">
               <span class="impact-read-more">Read more</span>
@@ -1280,7 +1280,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">Harvard Informatics’ snpArcher workflow uses ffq to find an alternative ENA FASTQ address when primary retrieval fails. The fallback is documented in <strong>two tagged versions of the same workflow</strong>, v1.0 and v2.3.0. The latter checks an ENA checksum when one is supplied. This is verified workflow integration, not a count of downloads that needed the fallback.</p>
+          <p class="impact-description">When the primary sequencing download fails, Harvard Informatics’ snpArcher workflow uses ffq to find an alternative FASTQ address at ENA. The fallback is documented in <strong>two tagged versions</strong>, v1.0 and v2.3.0. The newer version checks the ENA checksum when one is supplied.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-snparcher-download-fallback-title">
               <span class="impact-read-more">Read more</span>
@@ -1323,12 +1323,12 @@
         <article class="impact-card" id="poseidon-chemical-communication" data-impact-card aria-labelledby="poseidon-chemical-communication-title">
           <header>
             <time class="impact-date" datetime="2023-11-08">November 8, 2023</time>
-            <h2 id="poseidon-chemical-communication-title">Poseidon inspired pumps for a prototype that processes chemical signals in real time</h2>
+            <h2 id="poseidon-chemical-communication-title">Poseidon-inspired pumps helped a prototype send and process chemical signals in real time</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">Walter and colleagues used <strong>up to six 3D-printed syringe pumps</strong> in a lab prototype for chemical communication. They credit Poseidon as the starting design for the pumps and describe substantial modifications for their setup. This is reuse of the pump design, not adoption of the complete Poseidon system or credit for the signal-processing method.</p>
+          <p class="impact-description">Walter and colleagues substantially modified the Poseidon design to build <strong>up to six 3D-printed syringe pumps</strong> for the prototype’s transmitter and receiver. The pumps supplied the chemical streams the team used to shape an outgoing signal and detect it after it passed through a liquid channel.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-chemical-communication-title">
               <span class="impact-read-more">Read more</span>
@@ -1346,12 +1346,12 @@
         <article class="impact-card" id="poseidon-flavonoid-controller" data-impact-card aria-labelledby="poseidon-flavonoid-controller-title">
           <header>
             <time class="impact-date" datetime="2023-10-07">October 7, 2023</time>
-            <h2 id="poseidon-flavonoid-controller-title">Poseidon helped automate sample preparation for flavonoid analysis</h2>
+            <h2 id="poseidon-flavonoid-controller-title">Poseidon helped automate the reactions that make flavonoids measurable by chromatography</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">University of Johannesburg researchers used the Poseidon controller to run <strong>two pumps</strong> for preparing flavonoid samples before chromatography in 2023. That study does not identify the pumps as Poseidon builds. A 2025 follow-up, with <strong>three authors in common</strong>, explicitly names Poseidon pumps for preparing quercetin samples before high-resolution mass spectrometry. Elize Smit also coauthored the separate edible-oil study.</p>
+          <p class="impact-description">In 2023, University of Johannesburg researchers used Poseidon’s controller to run <strong>two pumps</strong> in a continuous-flow system that prepared flavonoids for chromatography. In one tested compound, the flow system completed a reaction that remained incomplete in batch. The 2023 study does not identify the pumps as Poseidon hardware; a 2025 follow-up with <strong>three authors in common</strong> explicitly names Poseidon pumps for preparing quercetin for high-resolution mass spectrometry. Elize Smit also coauthored the separate edible-oil study.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-flavonoid-controller-title">
               <span class="impact-read-more">Read more</span>
@@ -1374,7 +1374,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
             </ul>
           </header>
-          <p class="impact-description">In a comparison of <strong>22 single-cell RNA-seq transformations</strong>, Ahlmann-Eltze and Huber tested a shifted logarithm with the additional per-cell rescaling proposed in the early normalization preprint. Under their settings, that step did not improve nearest-neighbor recall. The PFlog team’s later preprint reports a corrected reanalysis. This was a critical benchmark of the earlier proposal, not an endorsement or a test of Scanpy’s later shifted CLR.</p>
+          <p class="impact-description">Ahlmann-Eltze and Huber compared <strong>22 single-cell RNA-seq transformations</strong>, including a shifted log with the extra per-cell rescaling proposed in the early normalization preprint. That extra step did not improve nearest-neighbor recall under their settings. The PFlog team’s later preprint presents what it describes as a corrected reanalysis. The benchmark tested the early recipe, before Scanpy’s shifted CLR.</p>
           <details class="impact-details">
             <summary aria-describedby="pflog-transformation-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -1392,12 +1392,12 @@
         <article class="impact-card" id="mouse-isoform-atlas-neuron-metabolism" data-impact-card aria-labelledby="mouse-isoform-atlas-neuron-metabolism-title">
           <header>
             <time class="impact-date" datetime="2023-01-31">January 31, 2023</time>
-            <h2 id="mouse-isoform-atlas-neuron-metabolism-title">The mouse cortical isoform atlas helps researchers compare metabolism across neuron subtypes</h2>
+            <h2 id="mouse-isoform-atlas-neuron-metabolism-title">The mouse cortical isoform atlas supplied data for modeling metabolism across neuron subtypes</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03969-3" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortical isoforms: Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021" title="Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021">Mouse cortical isoforms</a></li>
             </ul>
           </header>
-          <p class="impact-description">Gustafsson and colleagues reused the coauthored atlas’s cortical gene-expression data and cell labels to model metabolic differences among <strong>17 neuron subtypes</strong>, each with <strong>more than 450 cells</strong>. They built <strong>1,700 bootstrap metabolic models</strong> from those data. The atlas supplied the input profiles and labels; the metabolic predictions came from the downstream models.</p>
+          <p class="impact-description">Gustafsson and colleagues used the coauthored cortex atlas’s gene-expression profiles and cell labels to compare <strong>17 neuron subtypes</strong>, each with <strong>more than 450 cells</strong>. They built <strong>1,700 bootstrap models</strong> from those inputs to predict how metabolism differs across the subtypes.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-isoform-atlas-neuron-metabolism-title">
               <span class="impact-read-more">Read more</span>
@@ -1422,7 +1422,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">The 2023 preprint on age- and sex-associated gene expression used ffq to retrieve SRA sample accessions and metadata for public RNA-seq studies. Those records gave the team identifiers for manually reconciling sample annotations across studies. The study’s microarray data came through a different path.</p>
+          <p class="impact-description">The 2023 preprint’s authors used ffq to find SRA sample accessions and metadata, then used those identifiers to reconcile sample annotations by hand across public RNA-seq studies. That gave them the annotations they needed to compare sex-biased gene expression across <strong>11 age groups</strong>. They collected and analyzed the microarray data separately.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-age-and-sex-title">
               <span class="impact-read-more">Read more</span>
@@ -1467,7 +1467,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">KARAJ uses ffq to translate accession numbers into download locations. The paper names <strong>five repositories</strong> in this context: SRA, GEO, DDBJ, ENA, and ENCODE. That lets KARAJ handle several accession types without crediting ffq for the subsequent file transfers or download benchmarks.</p>
+          <p class="impact-description">KARAJ passes sequencing accessions to ffq and uses the download addresses it returns to fetch files. The paper names <strong>five repositories</strong> in this context: SRA, GEO, DDBJ, ENA, and ENCODE.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-karaj-title">
               <span class="impact-read-more">Read more</span>
@@ -1490,7 +1490,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kb-python: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kb-python</a></li>
             </ul>
           </header>
-          <p class="impact-description">NIH’s Biowulf computing service documents a centrally available <strong>kb-python 0.27.3</strong> module for the kallisto/bustools workflow. The guide shows <strong>three ways to run jobs</strong>: interactive, batch, and swarm. This is evidence of software availability on the cluster, not a count of users or jobs. The date is from the guide, not a confirmed installation date.</p>
+          <p class="impact-description">NIH’s Biowulf guide lists a shared <strong>kb-python 0.27.3</strong> module for kallisto/bustools and shows <strong>three ways to run jobs</strong>: interactive, batch, and swarm. The date is the guide’s date, not a confirmed installation date.</p>
           <details class="impact-details">
             <summary aria-describedby="kb-python-nih-biowulf-title">
               <span class="impact-read-more">Read more</span>
@@ -1530,12 +1530,12 @@
         <article class="impact-card" id="kite-regulatory-t-cells" data-impact-card aria-labelledby="kite-regulatory-t-cells-title">
           <header>
             <time class="impact-date" datetime="2022-08-19">August 19, 2022</time>
-            <h2 id="kite-regulatory-t-cells-title">kITE helped track pooled samples and measure surface proteins in a regulatory T-cell study</h2>
+            <h2 id="kite-regulatory-t-cells-title">kITE helped researchers identify regulatory T cells in a study of GLP-1 receptor expression</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
             </ul>
           </header>
-          <p class="impact-description">Rode, Buus, and colleagues used kITE with kallisto/bustools to count sample hashtags and surface-antibody tags while studying GLP-1 receptor expression. Their induced regulatory T-cell run included <strong>three donors</strong>. Hashsolo assigned cells to samples after tag quantification; kallisto/bustools handled the receptor-enriched libraries separately.</p>
+          <p class="impact-description">Rode, Buus, and colleagues used kITE with kallisto/bustools to count the sample tags and surface proteins that let them identify induced regulatory T cells from <strong>three donors</strong>. Hashsolo used the tag counts to assign cells to samples. In a separate, receptor-enriched library quantified with kallisto/bustools, they detected GLP-1 receptor transcripts in <strong>29–34%</strong> of those cells.</p>
           <details class="impact-details">
             <summary aria-describedby="kite-regulatory-t-cells-title">
               <span class="impact-read-more">Read more</span>
@@ -1557,7 +1557,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">nf-core packages ffq as a Nextflow module. A workflow can pass it a public sequencing accession and reuse the returned metadata and download locations. In November 2026, nf-core moved this module from Quay to Seqera Containers as part of an <strong>11-module migration</strong>. It kept <strong>ffq 0.2.1</strong> after a proposed update to 0.3.1 changed a test JSON checksum. The move documents module maintenance, not how many pipelines ran it.</p>
+          <p class="impact-description">The nf-core Nextflow module takes a public sequencing accession and returns metadata and download addresses through ffq. In November 2026, nf-core moved <strong>11 modules</strong> from Quay to Seqera Containers, including ffq. Maintainers kept <strong>ffq 0.2.1</strong> after a proposed update to 0.3.1 changed the checksum of a test JSON file.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-nf-core-title">
               <span class="impact-read-more">Read more</span>
@@ -1583,7 +1583,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">Seqera Labs built a wrapper that exposed ffq’s metadata lookup through a web API instead of requiring clients to run the command-line tool. The repository was archived on <strong>October 13, 2025</strong>, so this is a documented past integration rather than a claim that the service still operates.</p>
+          <p class="impact-description">Seqera Labs built a web API that returned ffq’s sequencing metadata without requiring callers to install the command-line tool. The repository was archived on <strong>October 13, 2025</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-seqera-title">
               <span class="impact-read-more">Read more</span>
@@ -1606,7 +1606,7 @@
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">Li and colleagues paired the BICCN mouse motor-cortex 10x Chromium reference with <strong>one MERFISH slice</strong> (mouse1_slice162) as Dataset 8. It was <strong>one of 45 measured dataset pairs</strong> in the independent benchmark. The <strong>16 methods and 32 simulated datasets</strong> describe the broader study. This is reuse of consortium data, not adoption of the separate isoform-analysis method.</p>
+          <p class="impact-description">Li and colleagues used the BICCN mouse motor-cortex 10x Chromium reference with <strong>one MERFISH slice</strong> (<code>mouse1_slice162</code>) to make Dataset 8, one of <strong>45 measured dataset pairs</strong> in their benchmark. The overall study compared <strong>16 methods</strong> and included <strong>32 simulated datasets</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-motor-cortex-li-integration-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -1629,7 +1629,7 @@
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03950-0" target="_blank" rel="noopener noreferrer" aria-label="Mammalian cortex atlas: A multimodal cell census and atlas of the mammalian primary motor cortex · Nature, 2021" title="A multimodal cell census and atlas of the mammalian primary motor cortex · Nature, 2021">Mammalian cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">The Cell Type Knowledge Explorer, developed with the BRAIN Initiative Cell Census Network, makes coauthored atlas data available for <strong>three species</strong>: mouse, marmoset, and human. Researchers can compare cell types and use linked tools to interpret their own experiments against curated references. This is a consortium application.</p>
+          <p class="impact-description">The Cell Type Knowledge Explorer, developed with the BRAIN Initiative Cell Census Network, lets researchers compare cell types across <strong>three species</strong> in the coauthored atlas: mouse, marmoset, and human. The explorer links to tools for comparing new experiments against those curated references.</p>
           <details class="impact-details">
             <summary aria-describedby="mammalian-motor-cortex-explorer-title">
               <span class="impact-read-more">Read more</span>
@@ -1648,12 +1648,12 @@
         <article class="impact-card" id="poseidon-edible-oil-analysis" data-impact-card aria-labelledby="poseidon-edible-oil-analysis-title">
           <header>
             <time class="impact-date" datetime="2022-03-08">March 8, 2022</time>
-            <h2 id="poseidon-edible-oil-analysis-title">Poseidon helps analytical chemists prepare edible oils for fatty-acid analysis</h2>
+            <h2 id="poseidon-edible-oil-analysis-title">Poseidon helped make fatty-acid testing of edible oils a low-cost, semi-automated process</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">Researchers at the University of Johannesburg used <strong>four</strong> 3D-printed Poseidon syringe pumps in a working flow system that prepared samples for fatty-acid analysis. They reported samples from <strong>five types of edible oil</strong>, including avocado, canola, and extra-virgin olive oil.</p>
+          <p class="impact-description">Researchers at the University of Johannesburg used <strong>four 3D-printed Poseidon pumps</strong> to deliver the fluids needed to prepare <strong>five types of edible oil</strong> for fatty-acid analysis. For the sunflower-oil reference, the study reported <strong>relative errors below 5%</strong> against certified values. The flow system let the team prepare samples with little manual intervention.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-edible-oil-analysis-title">
               <span class="impact-read-more">Read more</span>
@@ -1670,13 +1670,13 @@
         <article class="impact-card" id="mouse-cortex-scquint" data-impact-card aria-labelledby="mouse-cortex-scquint-title">
           <header>
             <time class="impact-date" datetime="2022-03-01">March 1, 2022</time>
-            <h2 id="mouse-cortex-scquint-title">Mouse motor-cortex data and filtering guided a separate analysis of alternative splicing</h2>
+            <h2 id="mouse-cortex-scquint-title">Mouse motor-cortex data and filtering helped show that RNA splicing distinguishes neuron types</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03969-3" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortical isoforms: Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021" title="Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021">Mouse cortical isoforms</a></li>
             </ul>
           </header>
-          <p class="impact-description">Benegas, Fischer, and Song downloaded Yao et al.’s BICCN cortex data and filtered them as described by Booeshaghi et al. before using their own scQuint method to compare relative splicing. The cortex analysis included <strong>6,220 cells from 45 individual mice</strong>. This is reuse of consortium data and a filtering workflow, not reuse of an isoform analysis tool or reproduction of the original findings.</p>
+          <p class="impact-description">Benegas, Fischer, and Song used Yao et al.’s BICCN cortex data and followed Booeshaghi et al.’s filtering procedure, retaining <strong>6,220 cells from 45 individual mice</strong>. With their own scQuint method, they found patterns of splicing that distinguished excitatory and inhibitory neurons and finer subclasses, even for some genes whose total expression did not differ across subclasses.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-cortex-scquint-title">
               <span class="impact-read-more">Read more</span>
@@ -1699,7 +1699,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Shahan, Hsu, and colleagues used <strong>kallisto 0.46.2</strong> and <strong>bustools 0.40.0</strong> through scKB to generate spliced and unspliced counts for their root study. The completed atlas integrated <strong>110,427 cells</strong>, including previously published data, to trace how root cell types develop. That is the size of the integrated atlas, not a count of tool runs.</p>
+          <p class="impact-description">Shahan, Hsu, and colleagues used <strong>kallisto 0.46.2</strong> and <strong>bustools 0.40.0</strong> through scKB to count spliced and unspliced RNA for their root study. The atlas combined <strong>110,427 cells</strong>, including previously published data, and the team used it to trace how root cell types develop.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-arabidopsis-root-title">
               <span class="impact-read-more">Read more</span>
@@ -1717,12 +1717,12 @@
         <article class="impact-card" id="kallisto-bustools-preprocessing-benchmark" data-impact-card aria-labelledby="kallisto-bustools-preprocessing-benchmark-title">
           <header>
             <time class="impact-date" datetime="2021-12-14">December 14, 2021</time>
-            <h2 id="kallisto-bustools-preprocessing-benchmark-title">kallisto/bustools gives independent benchmarks a way to test preprocessing trade-offs</h2>
+            <h2 id="kallisto-bustools-preprocessing-benchmark-title">An independent benchmark tested kallisto/bustools across single-cell sequencing protocols</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Yue You and colleagues evaluated kallisto/bustools as one of <strong>10 end-to-end preprocessing workflows</strong> across plate- and droplet-based datasets. Running it as a peer comparator revealed protocol-specific trade-offs: the tested version recovered fewer genes in a plate-based comparison, while its behavior differed on droplet data.</p>
+          <p class="impact-description">Yue You and colleagues compared <strong>10 end-to-end preprocessing workflows</strong> on plate- and droplet-based datasets. The tested version of kallisto/bustools recovered fewer genes in a plate-based comparison. Results varied with the protocol.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-preprocessing-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -1745,7 +1745,7 @@
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">The developers of Maasi, an open-source spin coater, credit the Pachter Lab and cite the Poseidon paper as inspiration for their documentation format. This is <strong>one case of documentation influence</strong>. It does not establish reuse of Poseidon parts, electronics, or controls.</p>
+          <p class="impact-description">The developers of Maasi, an open-source spin coater, credit the Pachter Lab and cite the Poseidon paper as a model for how they documented their hardware.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-maasi-documentation-title">
               <span class="impact-read-more">Read more</span>
@@ -1763,13 +1763,13 @@
         <article class="impact-card" id="kite-clytia-cell-atlas" data-impact-card aria-labelledby="kite-clytia-cell-atlas-title">
           <header>
             <time class="impact-date" datetime="2021-11-26">November 26, 2021</time>
-            <h2 id="kite-clytia-cell-atlas-title">kITE and kallisto/bustools helped researchers turn pooled jellyfish samples into a cell atlas</h2>
+            <h2 id="kite-clytia-cell-atlas-title">kITE and kallisto/bustools helped build a whole-animal cell atlas of a jellyfish</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioadv/vbad181" target="_blank" rel="noopener noreferrer" aria-label="kITE: Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024" title="Quantifying orthogonal barcodes for sequence census assays · Bioinformatics Advances, 2024">kITE</a></li>
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Chari, Weissbourd, and colleagues used kITE to separate sample tags and kallisto/bustools to count gene expression. The authors thank Sina Booeshaghi for helping with this processing and recovering sequencing data from a stimulation experiment. In the separate starvation experiment, <strong>13,673 cell profiles from 10 medusae</strong> passed quality control and the atlas identified <strong>36 cell types</strong>. Those are not counts of rescued data. This was named collaboration with tool-team overlap, not independent adoption or atlas coauthorship.</p>
+          <p class="impact-description">Chari, Weissbourd, and colleagues used kITE to separate pooled samples and kallisto/bustools to count RNA. In the starvation arm, <strong>13,673 cell profiles from 10 medusae</strong> passed quality control. The resulting counts let the team distinguish <strong>36 cell types</strong> and compare how each responded to starvation. The authors thank Sina Booeshaghi for help with processing and for recovering sequencing data from a separate stimulation experiment. Some atlas authors also developed the tools.</p>
           <details class="impact-details">
             <summary aria-describedby="kite-clytia-cell-atlas-title">
               <span class="impact-read-more">Read more</span>
@@ -1788,12 +1788,12 @@
         <article class="impact-card" id="kallisto-bustools-cell-type-comparison" data-impact-card aria-labelledby="kallisto-bustools-cell-type-comparison-title">
           <header>
             <time class="impact-date" datetime="2021-09-14">September 14, 2021</time>
-            <h2 id="kallisto-bustools-cell-type-comparison-title">kallisto/bustools helps test whether preprocessing choices change which cell types are found</h2>
+            <h2 id="kallisto-bustools-cell-type-comparison-title">An independent benchmark found that kallisto/bustools could improve cell-type identification</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Shainer and Stemmer ran kb-python <strong>0.24.4</strong> and compared its output with Cell Ranger across <strong>22 public single-cell datasets from eight organisms</strong>. The comparison let them test how the upstream choice affected clustering and cell-type identification in a range of tissues rather than a single reference dataset.</p>
+          <p class="impact-description">Shainer and Stemmer compared <strong>kb-python 0.24.4</strong> with Cell Ranger across <strong>22 public single-cell datasets from eight organisms</strong>. Kallisto/bustools tended to retain fewer cells but detect more genes per cell. In the authors’ tests, the more stringent filtering and higher gene detection could make cell types easier to distinguish.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-cell-type-comparison-title">
               <span class="impact-read-more">Read more</span>
@@ -1816,7 +1816,7 @@
               <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1038/s41551-021-00754-5" target="_blank" rel="noopener noreferrer" aria-label="SwabSeq: SwabSeq: a high-throughput platform for COVID-19 testing using next-generation sequencing · Nature Biomedical Engineering, 2021" title="SwabSeq: a high-throughput platform for COVID-19 testing using next-generation sequencing · Nature Biomedical Engineering, 2021">SwabSeq</a></li>
             </ul>
           </header>
-          <p class="impact-description">The coauthored SwabSeq platform was deployed by UCLA’s clinical lab. The original report describes <strong>80,000 tests in under two months</strong>, and UCLA later reported <strong>2 million tests processed</strong> by the lab. Those milestones describe the same ongoing deployment and count tests, not unique people.</p>
+          <p class="impact-description">UCLA’s clinical lab deployed the coauthored SwabSeq platform. The initial report counted <strong>over 80,000 tests in under two months</strong>. UCLA later reported that the same lab had processed <strong>2 million tests</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="swabseq-ucla-testing-title">
               <span class="impact-read-more">Read more</span>
@@ -1840,7 +1840,7 @@
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">The overlapping Poseidon and Colosseum team adapted Poseidon’s control software for a different kind of instrument: a fraction collector that fills tubes in sequence. The Colosseum prototype holds <strong>88 tubes</strong> and reports <strong>$67.02</strong> in parts. Those are specifications of the original prototype, not an outside lab’s costs or capacity.</p>
+          <p class="impact-description">The Colosseum team included Poseidon authors and reused Poseidon’s control software to fill sample tubes in sequence. Its published prototype holds <strong>88 tubes</strong> and lists <strong>$67.02 in parts</strong>.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-fraction-collector-controls-title">
               <span class="impact-read-more">Read more</span>
@@ -1862,7 +1862,7 @@
               <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortex atlas: A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021" title="A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex · Nature, 2021">Mouse cortex atlas</a></li>
             </ul>
           </header>
-          <p class="impact-description">Gao and colleagues used the BRAIN Initiative Cell Census Network’s mouse motor-cortex data to show how online iNMF could integrate datasets one at a time. The collection included <strong>eight datasets across four modalities and 786,605 cells</strong>; the main integration used <strong>408,885 neurons</strong>. Joshua D. Welch coauthored both papers, so this is reuse with coauthor overlap.</p>
+          <p class="impact-description">Gao and colleagues used the BRAIN Initiative Cell Census Network’s mouse motor-cortex collection to show how online iNMF could integrate datasets one at a time. The collection contained <strong>786,605 cells across eight datasets and four modalities</strong>; the main integration used <strong>408,885 neurons</strong>. Joshua D. Welch coauthored both studies.</p>
           <details class="impact-details">
             <summary aria-describedby="mouse-motor-cortex-online-inmf-title">
               <span class="impact-read-more">Read more</span>
@@ -1904,12 +1904,12 @@
         <article class="impact-card" id="poseidon-flow-chemistry-teaching" data-impact-card aria-labelledby="poseidon-flow-chemistry-teaching-title">
           <header>
             <time class="impact-date" datetime="2020-12-16">December 16, 2020</time>
-            <h2 id="poseidon-flow-chemistry-teaching-title">Poseidon helps students learn flow chemistry with modular lab equipment</h2>
+            <h2 id="poseidon-flow-chemistry-teaching-title">Poseidon helped bring hands-on flow chemistry into a modular teaching kit</h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
             </ul>
           </header>
-          <p class="impact-description">Rogosic and colleagues at Maastricht University incorporated Poseidon-based pumps into a modular science kit with <strong>three classroom-oriented activities</strong>. The pumps supply flow to the kit’s experimental hardware, giving students a way to work with flow chemistry hands-on. The paper documents the teaching kit, not gains in learning.</p>
+          <p class="impact-description">Rogosic and colleagues at Maastricht University used Poseidon-based pumps to supply flow for a modular science kit. The team built and tested <strong>three hands-on experiments</strong>, including generating droplets to demonstrate how liquids behave when they flow together.</p>
           <details class="impact-details">
             <summary aria-describedby="poseidon-flow-chemistry-teaching-title">
               <span class="impact-read-more">Read more</span>
@@ -1932,7 +1932,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
             </ul>
           </header>
-          <p class="impact-description">Gehring and colleagues demonstrated a <strong>96-plex experiment</strong> using their kITE workflow to separate pooled samples for single-cell analysis. The paper credits Sina Booeshaghi and Páll Melsted with developing kallisto/bustools functions used in preprocessing, and Jase Gehring with developing the study’s kITE demultiplexing workflow. This is a named contribution with collaborator overlap, not independent adoption of the later kITE paper.</p>
+          <p class="impact-description">In a <strong>96-plex experiment</strong>, Gehring and colleagues used their kITE workflow to separate pooled samples for single-cell analysis. The paper credits Jase Gehring with developing that workflow and Sina Booeshaghi and Páll Melsted with developing the kallisto/bustools functions the team used in preprocessing.</p>
           <details class="impact-details">
             <summary aria-describedby="kallisto-bustools-clicktag-title">
               <span class="impact-read-more">Read more</span>
