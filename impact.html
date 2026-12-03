@@ -721,7 +721,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
             </ul>
           </header>
-          <p class="impact-description">In Bioconductor’s spatial transcriptomics textbook, readers use Voyager to compare where pairs of genes are expressed in <strong>one public human breast-tumor section</strong>. The Swiss Institute of Bioinformatics adapted the lesson for its course scheduled for <strong>December 8–10, 2026</strong>. The published exercise asks readers to calculate global Moran’s I for <strong>200 genes</strong>, then local Moran’s I for the <strong>three highest-scoring genes</strong> to see where the patterns occur.</p>
+          <p class="impact-description">In Bioconductor’s spatial transcriptomics textbook, readers use Voyager to compare where pairs of genes are expressed in <strong>one public human breast-tumor section</strong>. The Swiss Institute of Bioinformatics uses Voyager in two exercises for its course scheduled for <strong>December 8–10, 2026</strong>. Day 1 follows Voyager’s Xenium tutorial to check background signal, cell boundaries, and spatial outliers. Day 3 adapts the textbook lesson: readers calculate global Moran’s I for <strong>200 genes</strong>, then local Moran’s I for the <strong>three highest-scoring genes</strong> to see where the patterns occur.</p>
           <details class="impact-details">
             <summary aria-describedby="voyager-bioconductor-teaching-title">
               <span class="impact-read-more">Read more</span>
@@ -734,6 +734,7 @@
                 <li><a href="https://bioconductor.org/books/3.22/OSTA/" target="_blank" rel="noopener noreferrer">Bioconductor 3.22 edition and compilation date</a></li>
                 <li><a href="https://bioconductor.org/books/3.22/OSTA/pages/ind-spatial-statistics_files/figure-html/local_lees_l-1.png" target="_blank" rel="noopener noreferrer">Example figure: local Lee’s L on the tissue section</a></li>
                 <li><a href="https://www.sib.swiss/training/course/20261208_ISTDA" target="_blank" rel="noopener noreferrer">Swiss Institute of Bioinformatics, scheduled course program</a></li>
+                <li><a href="https://sib-swiss.github.io/intro-spatial-transcriptomics-training/day1/day1-2b_img_qc.html" target="_blank" rel="noopener noreferrer">SIB Day 1, Exercise 2B: Xenium quality control</a> — the authors say their checks “closely follow the official Voyager Xenium vignette”; readers load Voyager, estimate background from negative controls, and map suspect cells back onto the tissue.</li>
                 <li><a href="https://github.com/sib-swiss/intro-spatial-transcriptomics-training/blob/main/day3/day3-1_spatial_stats.qmd" target="_blank" rel="noopener noreferrer">SIB Day 3, Exercise 8: multi-scale analysis</a> — explicitly adapts the OSTA spatial-statistics chapter and gives the global and local exercises.</li>
               </ul>
             </section>
@@ -781,6 +782,32 @@
               <ul>
                 <li><a href="https://rewirebio.io/blog/machine-readable-science/" target="_blank" rel="noopener noreferrer">Tim Richardson, Making Science Machine-Readable, RewireBio (2026), Figs. 1–8</a> — the captions credit Booeshaghi et al.; the images are linked at the source.</li>
                 <li><a href="https://www.biorxiv.org/content/10.64898/2026.01.30.702911v1" target="_blank" rel="noopener noreferrer">OpenEval preprint v1, the version cited by the explainer</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="voyager-human-hypothalamus" data-impact-card aria-labelledby="voyager-human-hypothalamus-title">
+          <header>
+            <time class="impact-date" datetime="2026-01-29">January 29, 2026</time>
+            <h2 id="voyager-human-hypothalamus-title"><a href="/impact/voyager-human-hypothalamus">Voyager guided quality checks for a gene-expression map of the human hypothalamus</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Mulvey and colleagues at the Lieber Institute and Johns Hopkins used Voyager 1.6.0 to map how many genes they detected in each segmented cell. They adapted Voyager’s Xenium tutorial to flag cells with unusually high negative-control signal within each sample; scuttle calculated the outliers. After all initial quality checks, the team retained <strong>870,870 cells/nuclei from 13 tissue sections across eight adult donors</strong> for a study of sex differences in hypothalamic gene expression.</p>
+          <details class="impact-details">
+            <summary aria-describedby="voyager-human-hypothalamus-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1016/j.celrep.2025.116877" target="_blank" rel="noopener noreferrer">Mulvey et al., <em>Cell Reports</em> 45, 116877 (2026)</a> — compares gene expression between sexes in the ventromedial and arcuate hypothalamus.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13003713/#S35" target="_blank" rel="noopener noreferrer">STAR Methods, “Xenium: Data QC and preprocessing”</a> — the authors screened each sample’s negative controls “Following the Voyager approach” and report the size of the initial dataset after filtering.</li>
+                <li><a href="https://github.com/LieberInstitute/spatial_HYP/blob/1e8d69f252f0dec072e3890352b5044c165256c7/xenium_HYP/code/04_general_QC_and_normalization/01-Voyager_suggested_QC.Rmd#L68-L77" target="_blank" rel="noopener noreferrer">Analysis notebook, lines 68–77</a> — plots the number of detected genes within each cell boundary, one tissue section at a time.</li>
+                <li><a href="https://github.com/LieberInstitute/spatial_HYP/blob/1e8d69f252f0dec072e3890352b5044c165256c7/xenium_HYP/code/04_general_QC_and_normalization/01-Voyager_suggested_QC.Rmd#L338-L380" target="_blank" rel="noopener noreferrer">Analysis notebook, lines 338–380</a> — adapts the tutorial’s outlier calculation to run separately for each sample.</li>
+                <li><a href="https://research.libd.org/spatial_HYP/" target="_blank" rel="noopener noreferrer">Lieber Institute, study design and data</a> — identifies the 13 Xenium sections and eight donors.</li>
               </ul>
             </section>
           </details>
@@ -960,6 +987,31 @@
                 <li><a href="https://www.rcsb.org/structure/9OZW" target="_blank" rel="noopener noreferrer">Protein Data Bank: bovine α-lactalbumin after gradient equilibration (PDB 9OZW)</a> — the deposited X-ray structure, at 2.17 Å resolution.</li>
                 <li><a href="https://journals.iucr.org/f/issues/2025/11/00/yg5013/yg5013fig3.html" target="_blank" rel="noopener noreferrer">Fig. 3: photograph of the instrument</a></li>
                 <li><a href="https://journals.iucr.org/f/issues/2025/11/00/yg5013/yg5013fig5.html" target="_blank" rel="noopener noreferrer">Fig. 5: gradual versus one-step exchanges</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="voyager-tumor-immune-neighborhoods" data-impact-card aria-labelledby="voyager-tumor-immune-neighborhoods-title">
+          <header>
+            <time class="impact-date" datetime="2025-09-25">September 25, 2025</time>
+            <h2 id="voyager-tumor-immune-neighborhoods-title"><a href="/impact/voyager-tumor-immune-neighborhoods">Voyager helped researchers compare immune neighborhoods in cervical and head-and-neck tumors</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Syding and colleagues used Voyager 1.8.1 to process Xenium gene-expression matrices from <strong>two cervical and two head-and-neck tumor samples</strong>. The team screened for high negative-control signal, low transcript counts, isolated cells, and poor segmentation. Using AUCell, they then identified immune-cell clusters called tertiary lymphoid structures. In those structures, the cervical samples showed stronger expression of genes associated with regulatory T cells than the head-and-neck samples.</p>
+          <details class="impact-details">
+            <summary aria-describedby="voyager-tumor-immune-neighborhoods-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1136/jitc-2025-012613" target="_blank" rel="noopener noreferrer">Syding et al., <em>Journal for ImmunoTherapy of Cancer</em> 13, e012613 (2025)</a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12481325/#s2-12" target="_blank" rel="noopener noreferrer">Methods, “Xenium in situ data analysis”</a> — the matrices were “processed using the Voyager package (V.1.8.1).” The authors name AUCell separately for identifying lymphoid structures.</li>
+                <li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12481325.1/jitc-13-9-s001.pdf#page=3" target="_blank" rel="noopener noreferrer">Supplementary Fig. S3: quality control and tissue annotation (PDF, p. 3)</a> — panels A–C and H–J show negative-control fractions, cell and nucleus sizes, and the locations of isolated cells.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12481325/#F7" target="_blank" rel="noopener noreferrer">Fig. 7A–C: immune signatures across tissue compartments</a> — maps lymphoid structures and compares gene expression in the four tumor samples.</li>
               </ul>
             </section>
           </details>
