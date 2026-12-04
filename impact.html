@@ -204,6 +204,32 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-10x-parse-comparison" data-impact-card aria-labelledby="kb-python-10x-parse-comparison-title">
+          <header>
+            <time class="impact-date" datetime="2026-10-11">October 11, 2026</time>
+            <h2 id="kb-python-10x-parse-comparison-title"><a href="/impact/kb-python-10x-parse-comparison">kb-python helped Caltech researchers compare the RNA captured by 10x and Parse</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Maya Caskey and Ingileif Hallgrimsdottir used kb-python to count mature and nascent RNA in <strong>seven matched pairs of 10x Chromium and Parse Evercode samples from five studies</strong>. They used the same counting method with settings tailored to each platform. The differences they found were consistent with Parse capturing a larger share of RNA from the nucleus than 10x did.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-10x-parse-comparison-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.64898/2026.10.09.758116" target="_blank" rel="noopener noreferrer">Caskey and Hallgrimsdottir, bioRxiv v1 (2026), Abstract and Fig. 3</a> — the paired study design and evidence for a difference in nuclear RNA capture.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#S19" target="_blank" rel="noopener noreferrer">Methods: reference indices, Parse barcode handling, and 10x quantification</a> — both platforms used the nascent-and-mature workflow in kb-python 0.29.3, with kallisto 0.51.1 and bustools 0.44.1.</li>
+                <li><a href="https://github.com/mcaskey6/10XvParse/tree/681aee59b7c13ecac5b36bebda8b4ef639bd72f6" target="_blank" rel="noopener noreferrer">Authors’ analysis workflow and list of datasets</a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#S28" target="_blank" rel="noopener noreferrer">Acknowledgments and funding</a> — the authors credit the Pachter Lab for feedback and the Caltech Bioinformatics Resource Center and IGVF Consortium for support.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="package-versioning-truecell" data-impact-card aria-labelledby="package-versioning-truecell-title">
           <header>
             <time class="impact-date" datetime="2026-10-07">October 7, 2026</time>
@@ -331,6 +357,30 @@
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13602375/#s4d" target="_blank" rel="noopener noreferrer">Feulner, Wünnemann et al., Biology Open (2026), Methods: Processing and annotation of single-cell RNA-seq data</a> — identifies kb-python 0.24.4, the previously published FASTQs, and subsequent filtering.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13602375/#BIO062493F1" target="_blank" rel="noopener noreferrer">Fig. 1: sample design and final atlas</a> — counts the samples, developmental time points, and retained cells.</li>
                 <li><a href="https://github.com/larafeulner/Perinatal_Mouse_Heart_scRNAseq" target="_blank" rel="noopener noreferrer">Authors’ companion code</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="seqspec-cutseq-adapter-catalog" data-impact-card aria-labelledby="seqspec-cutseq-adapter-catalog-title">
+          <header>
+            <time class="impact-date" datetime="2026-09-08">September 8, 2026</time>
+            <h2 id="seqspec-cutseq-adapter-catalog-title"><a href="/impact/seqspec-cutseq-adapter-catalog">seqspec supplied built-in adapter definitions for CutSeq</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">CutSeq users can select a read layout by name when trimming sequencing adapters. In version <strong>0.0.71</strong>, <strong>52 of 72 catalog entries</strong> credit seqspec as their source, including the layouts for inDropv2 and sn-m3C-seq. CutSeq ships the definitions in its own format.</p>
+          <details class="impact-details">
+            <summary aria-describedby="seqspec-cutseq-adapter-catalog-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://pypi.org/project/cutseq/0.0.71/#files" target="_blank" rel="noopener noreferrer">CutSeq 0.0.71 on PyPI, September 8, 2026</a> — the distributed package contains the adapter catalog.</li>
+                <li><a href="https://github.com/y9c/cutseq/blob/9708a3febd881e626bae089fdd3f30aefeb71258/cutseq/adapters.toml#L241-L759" target="_blank" rel="noopener noreferrer">Versioned catalog: definitions credited to seqspec</a> — 52 entries carry a “Migrated from seqspec” note. The count includes a template; it is not a count of distinct assays or experiments.</li>
+                <li><a href="https://github.com/y9c/cutseq/blob/9708a3febd881e626bae089fdd3f30aefeb71258/cutseq/common.py#L13-L42" target="_blank" rel="noopener noreferrer">CutSeq’s catalog loader</a> — reads the definitions from the installed package and makes them available by name.</li>
               </ul>
             </section>
           </details>
@@ -1350,6 +1400,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="seqspec-snm3c-read-layout" data-impact-card aria-labelledby="seqspec-snm3c-read-layout-title">
+          <header>
+            <time class="impact-date" datetime="2023-11-20">November 20, 2023</time>
+            <h2 id="seqspec-snm3c-read-layout-title"><a href="/impact/seqspec-snm3c-read-layout">seqspec documents how to read sn-m3C-seq data</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">The sn-m3C-seq assay measures DNA methylation and chromatin contacts in the same nucleus. Its analysis pipeline links readers to <strong>one seqspec record</strong> that identifies both paired-end reads and both index reads. The pipeline cites the record as documentation of the library layout, not as an input to run the software.</p>
+          <details class="impact-details">
+            <summary aria-describedby="seqspec-snm3c-read-layout-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/chooliu/snm3Cseq_Pipeline/blob/d1859a4868e95bfaba1826c3663f05adb23bb15d/README.md#L32-L38" target="_blank" rel="noopener noreferrer">Pipeline README, Technology References, November 2023</a> — the first commit linking the record says, “Our library structure is described in the Detailed Overview and a seqspec.”</li>
+                <li><a href="https://igvf.github.io/seqspec/specs/sn-m3C-seq/spec.html" target="_blank" rel="noopener noreferrer">sn-m3C-seq specification, sequence specification and read structure</a> — identifies the two biological reads and the two index reads.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kb-python-seq2science" data-impact-card aria-labelledby="kb-python-seq2science-title">
           <header>
             <time class="impact-date" datetime="2023-11-15">November 15, 2023</time>
@@ -1598,6 +1671,31 @@
               <h3>Sources</h3>
               <ul>
                 <li><a href="https://www.mdpi.com/2073-4409/11/16/2587" target="_blank" rel="noopener noreferrer">Rode, Buus et al., Cells (2022), Methods §2.7: Analysis of Single-Cell Data</a> — names the KITE and Hashsolo steps separately and identifies the three-donor run.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="poseidon-johannesburg-flow-chemistry-lab" data-impact-card aria-labelledby="poseidon-johannesburg-flow-chemistry-lab-title">
+          <header>
+            <time class="impact-date" datetime="2022-08-01">August 1, 2022</time>
+            <h2 id="poseidon-johannesburg-flow-chemistry-lab-title"><a href="/impact/poseidon-johannesburg-flow-chemistry-lab">Poseidon pumps helped Johannesburg chemistry students compare flow and batch reactions</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">At the University of Johannesburg, <strong>four third-year chemistry students</strong> took part in a lab that compared making aspirin and a glucose derivative in continuous flow with making them in batches. Poseidon syringe pumps fed the reagents into a 3D-printed reactor. The team built <strong>two complete setups for R5,000 in total</strong> (about US$330 at the time), including six pumps, four reactors, two phase separators, and connectors.</p>
+          <details class="impact-details">
+            <summary aria-describedby="poseidon-johannesburg-flow-chemistry-lab-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1007/s41981-022-00236-y" target="_blank" rel="noopener noreferrer">Alimi et al., Journal of Flow Chemistry (2022), pump construction and reference 28</a> — the authors credit Booeshaghi and colleagues with the original pump design.</li>
+                <li><a href="https://www.researchgate.net/figure/a-The-Poseidon-syringe-pumps-used-for-the-flow-synthesis-of-aspirin-and_fig2_362408842" target="_blank" rel="noopener noreferrer">Fig. 4, posted by coauthor Aisha Khumalo</a> — panel a shows the team’s Poseidon pumps; panels b and c show the flow and batch setups for aspirin.</li>
+                <li><a href="https://www.researchgate.net/publication/362408842_The_synthesis_of_Aspirin_and_Acetobromo-a-D-glucose_using_3D_printed_flow_reactors_an_undergraduate_demonstration" target="_blank" rel="noopener noreferrer">Authors’ full text, Conclusion</a> — gives the joint budget, equipment inventory, and number of participating students.</li>
+                <li><a href="https://ujonlinepress.uj.ac.za/index.php/ujp/catalog/download/408/1549/7507?inline=1#page=26" target="_blank" rel="noopener noreferrer">Reinout Meijboom, “How Low Can We Go,” UJ Press (2026), p. 246</a> — the study’s coauthor explains that the group switched to Poseidon because it found the earlier pump rack “overly complex”. Chapter DOI: 10.64449/9781997499978-09.</li>
               </ul>
             </section>
           </details>
