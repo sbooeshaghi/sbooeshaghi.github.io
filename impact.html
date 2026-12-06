@@ -456,6 +456,32 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="ffq-sex-representation-by-disease" data-impact-card aria-labelledby="ffq-sex-representation-by-disease-title">
+          <header>
+            <time class="impact-date" datetime="2026-07-14">July 14, 2026</time>
+            <h2 id="ffq-sex-representation-by-disease-title"><a href="/impact/ffq-sex-representation-by-disease">ffq helped researchers compare male and female representation across disease studies</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Lydia Valtadoros and colleagues used ffq to retrieve <strong>5,347 study descriptions</strong> from the Sequence Read Archive for the RNA-seq part of their preprint. They used spaCy to extract disease terms from those descriptions, then compared the terms with each study’s ratio of female to male samples. This let them identify diseases studied disproportionately in samples from one sex.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-sex-representation-by-disease-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.64898/2026.07.13.738332" target="_blank" rel="noopener noreferrer">Valtadoros et al., Large-scale automated detection reveals pervasive sex imbalance in biomedical research, bioRxiv v1 (2026), Fig. 1</a> — the authors relate disease terms to the sex representation in each study and compare the imbalance with disease prevalence.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13404891/pdf/#page=5" target="_blank" rel="noopener noreferrer">Methods, “Disease term extraction from publication and study metadata,” p. 5</a> — “Study descriptions associated with RNA-Seq samples were accessed from SRA using ffq”. The 5,347 are descriptions, not samples; the microarray descriptions came from GEO.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13404891/pdf/#page=3" target="_blank" rel="noopener noreferrer">Methods, “Gold-standard sex and age labels,” pp. 3–4, ref. 22</a> — the team also checked age and sex annotations against SRA records retrieved with ffq, building on its earlier work.</li>
+                <li><a href="https://sina.bio/impact/ffq-age-and-sex">Related use: Johnson and Krishnan’s 2023 age-and-sex study</a> — that study matched sample identifiers to compare gene expression across age groups; the follow-up used study descriptions to compare representation by disease.</li>
+                <li><a href="https://github.com/krishnanlab/dis-sex-imbalance#reproducing-results" target="_blank" rel="noopener noreferrer">Authors’ analysis code and study-level metadata workflow</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="mouse-motor-cortex-r4st" data-impact-card aria-labelledby="mouse-motor-cortex-r4st-title">
           <header>
             <time class="impact-date" datetime="2026-07-07">July 7, 2026</time>
@@ -548,6 +574,34 @@
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13466306/#Tab1" target="_blank" rel="noopener noreferrer">TissueFormer, BMC Bioinformatics (2026), Table 1, Motor cortex / 10x, SMART-seq row and reference 36</a></li>
                 <li><a href="https://doi.org/10.1186/s12859-026-06490-4" target="_blank" rel="noopener noreferrer">TissueFormer, Murine Geneformer and Fig. 1: how the pretrained model was used</a> — “Murine Geneformer serves as the single-cell module”.</li>
                 <li><a href="https://doi.org/10.1038/s41586-021-03500-8" target="_blank" rel="noopener noreferrer">Yao et al., Nature (2021): original mouse motor-cortex atlas</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="poseidon-levitated-water-droplets" data-impact-card aria-labelledby="poseidon-levitated-water-droplets-title">
+          <header>
+            <time class="impact-date" datetime="2026-06-04">June 4, 2026</time>
+            <h2 id="poseidon-levitated-water-droplets-title"><a href="/impact/poseidon-levitated-water-droplets">The Poseidon pump design helped physicists measure iron in levitated water droplets</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">At Comenius University, Jairo Peralta and colleagues adapted the Poseidon hardware into a vertical dispenser that placed water droplets of about <strong>12 microliters</strong> in an acoustic levitator. Once sound waves held a drop in place, the team retracted the needle so it would not interfere with the measurement. They then used laser spectroscopy to measure how much iron a steel electrode had released into the water during plasma treatment.</p>
+          <details class="impact-details">
+            <summary aria-describedby="poseidon-levitated-water-droplets-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <figure class="impact-figure">
+              <a href="https://link.springer.com/article/10.1007/s11090-026-10680-6/figures/2" target="_blank" rel="noopener noreferrer"><img src="/img/impact/peralta-figure-2.png" width="1417" height="965" loading="lazy" alt="Diagram showing the vertical syringe pump directly above the acoustic levitator, with the laser and spectrometer to the right." /></a>
+              <figcaption>The Poseidon-based dispenser sits above the levitator so its needle can withdraw after placing a drop. <a href="https://link.springer.com/article/10.1007/s11090-026-10680-6/figures/2" target="_blank" rel="noopener noreferrer">Peralta et al. (2026), Fig. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://link.springer.com/article/10.1007/s11090-026-10680-6#Sec4" target="_blank" rel="noopener noreferrer">Peralta et al., Plasma Chemistry and Plasma Processing (2026), “Droplet Deposition and Levitation,” ref. 36</a> — the authors call the dispenser “a custom adapted design from the open-access syringe pump system” and cite Poseidon. A separate commercial pump supplied water during sample preparation.</li>
+                <li><a href="https://link.springer.com/article/10.1007/s11090-026-10680-6/figures/2" target="_blank" rel="noopener noreferrer">Fig. 2: the dispenser, acoustic levitator and optical instruments</a></li>
+                <li><a href="https://doi.org/10.1007/s11090-026-10680-6" target="_blank" rel="noopener noreferrer">Article and abstract: iron measurements in plasma-treated water</a></li>
               </ul>
             </section>
           </details>
