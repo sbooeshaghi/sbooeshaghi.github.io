@@ -42,6 +42,32 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="pflog-cardinal-immune-genetics" data-impact-card aria-labelledby="pflog-cardinal-immune-genetics-title">
+          <header>
+            <time class="impact-date" datetime="2026-11-19">November 19, 2026</time>
+            <h2 id="pflog-cardinal-immune-genetics-title"><a href="/impact/pflog-cardinal-immune-genetics">Early PFlog helped CARDINAL researchers link genetic variation to gene expression in immune cells</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">The CARDINAL team used NADA’s <code>PFlog1pPF</code> recipe to normalize blood-cell RNA counts separately for UK Biobank and Genes &amp; Health. The final atlas contained <strong>9.8 million high-quality cells from 6,003 participants</strong>. In a companion preprint, Pirastu and colleagues used expression averaged by donor and cell type to test for associations with common variants. They used the same expression measurements in UK Biobank to test rare variants grouped by gene.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-cardinal-immune-genetics-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.medrxiv.org/content/10.64898/2026.11.17.26366584v1.full.pdf#page=15" target="_blank" rel="noopener noreferrer">Giacopuzzi, Dufva, Raveane et al., CARDINAL atlas, medRxiv v1 (2026), “Normalisation,” p. 15</a> — “We normalised CellBender corrected counts for each cohort separately”. The authors describe proportional fitting before and after a log transform, not shifted CLR.</li>
+                <li><a href="https://doi.org/10.64898/2026.11.17.26366584" target="_blank" rel="noopener noreferrer">Atlas Results, Supplementary Fig. 1b, and pseudobulk Methods, p. 21</a> — the cell and participant totals describe the final atlas after quality control, not the input to normalization.</li>
+                <li><a href="https://www.medrxiv.org/content/10.64898/2026.11.17.26366583v1.full.pdf#page=26" target="_blank" rel="noopener noreferrer">Pirastu et al., companion CARDINAL genetics preprint, medRxiv v1 (2026), “Rare variant eQTL testing,” p. 26</a> — the authors used “identical expression phenotypes” for the common- and rare-variant tests.</li>
+                <li><a href="https://github.com/davidebolo1993/nada_smk/blob/cbad1ce564bf6bc59b8a5db5eeb102b10387f3e3/workflow/rules/process.smk#L14-L56" target="_blank" rel="noopener noreferrer">NADA workflow: first scaling, log transform and second scaling</a> — the public rules expose a configurable choice; the atlas Methods identify the recipe used in the study.</li>
+                <li><a href="https://doi.org/10.1101/2024.03.23.586413" target="_blank" rel="noopener noreferrer">Booeshaghi, Gálvez-Merchán and Pachter, Algorithms for a Commons Cell Atlas</a> — the atlas cites this comparison as its reason for choosing the method (ref. 93).</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="commons-cell-atlas-count-matrices" data-impact-card aria-labelledby="commons-cell-atlas-count-matrices-title">
           <header>
             <time class="impact-date" datetime="2026-11-17">November 17, 2026</time>
@@ -207,23 +233,30 @@
         <article class="impact-card" id="kb-python-10x-parse-comparison" data-impact-card aria-labelledby="kb-python-10x-parse-comparison-title">
           <header>
             <time class="impact-date" datetime="2026-10-11">October 11, 2026</time>
-            <h2 id="kb-python-10x-parse-comparison-title"><a href="/impact/kb-python-10x-parse-comparison">kb-python helped Caltech researchers compare the RNA captured by 10x and Parse</a></h2>
+            <h2 id="kb-python-10x-parse-comparison-title"><a href="/impact/kb-python-10x-parse-comparison">kb-python and PFlog helped Caltech researchers compare the RNA captured by 10x and Parse</a></h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v4" target="_blank" rel="noopener noreferrer" aria-label="PFlog: Normalization for sampled count data · bioRxiv, v4" title="Normalization for sampled count data · bioRxiv, v4">PFlog</a></li>
             </ul>
           </header>
-          <p class="impact-description">Maya Caskey and Ingileif Hallgrimsdottir used kb-python to count mature and nascent RNA in <strong>seven matched pairs of 10x Chromium and Parse Evercode samples from five studies</strong>. They used the same counting method with settings tailored to each platform. The differences they found were consistent with Parse capturing a larger share of RNA from the nucleus than 10x did.</p>
+          <p class="impact-description">Maya Caskey and Ingileif Hallgrimsdottir used kb-python to count mature and nascent RNA in <strong>seven matched pairs of 10x Chromium and Parse Evercode samples from five studies</strong>. They used the same counting method with settings tailored to each platform. The differences they found were consistent with Parse capturing a larger share of RNA from the nucleus than 10x did. In a separate comparison, they applied PFlog’s shifted CLR to <strong>16 pooled expression profiles from four human experiments</strong>. The first principal component separated blood samples from cancer cell lines; the second separated 10x from Parse.</p>
           <details class="impact-details">
             <summary aria-describedby="kb-python-10x-parse-comparison-title">
               <span class="impact-read-more">Read more</span>
               <span class="impact-read-less">Read less</span>
             </summary>
+            <figure class="impact-figure">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#F2" target="_blank" rel="noopener noreferrer"><img src="/img/impact/caskey-figure-2.webp" width="1600" height="1526" loading="lazy" alt="Concordance heatmaps above a scatterplot of 16 pooled human RNA profiles; the horizontal axis separates blood from cancer samples and the vertical axis separates sequencing platforms." /></a>
+              <figcaption>Only the lower scatterplot uses shifted CLR. Each point is a pooled expression profile; the upper heatmaps show a separate concordance analysis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#F2" target="_blank" rel="noopener noreferrer">Caskey and Hallgrimsdottir (2026), Fig. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
             <section class="impact-sources" aria-label="Sources">
               <h3>Sources</h3>
               <ul>
                 <li><a href="https://doi.org/10.64898/2026.10.09.758116" target="_blank" rel="noopener noreferrer">Caskey and Hallgrimsdottir, bioRxiv v1 (2026), Abstract and Fig. 3</a> — the paired study design and evidence for a difference in nuclear RNA capture.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#S19" target="_blank" rel="noopener noreferrer">Methods: reference indices, Parse barcode handling, and 10x quantification</a> — both platforms used the nascent-and-mature workflow in kb-python 0.29.3, with kallisto 0.51.1 and bustools 0.44.1.</li>
+                <li><a href="https://github.com/mcaskey6/10XvParse/blob/681aee59b7c13ecac5b36bebda8b4ef639bd72f6/Notebooks/Comparisons/human_pca_comparison.ipynb" target="_blank" rel="noopener noreferrer">Authors’ executed human PCA notebook: sample list, normalization and scores</a> — for each human experiment, the authors summed counts for 10x, Parse polyT, Parse random oligo and Parse combined. The code filters genes, calls <code>scclr.normalize</code> and then <code>scclr.pca</code>; the plot is labeled as preceding cell filtering.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#F2" target="_blank" rel="noopener noreferrer">Fig. 2: PCA scatterplot and concordance heatmaps</a> — the scatterplot is labeled B in the artwork and A in the caption. Its axes explain 48.9% and 23.8% of the variation among the 16 profiles.</li>
                 <li><a href="https://github.com/mcaskey6/10XvParse/tree/681aee59b7c13ecac5b36bebda8b4ef639bd72f6" target="_blank" rel="noopener noreferrer">Authors’ analysis workflow and list of datasets</a></li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13692299/#S28" target="_blank" rel="noopener noreferrer">Acknowledgments and funding</a> — the authors credit the Pachter Lab for feedback and the Caltech Bioinformatics Resource Center and IGVF Consortium for support.</li>
               </ul>
@@ -385,6 +418,31 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="pflog-mouse-embryo-coexpression" data-impact-card aria-labelledby="pflog-mouse-embryo-coexpression-title">
+          <header>
+            <time class="impact-date" datetime="2026-09-04">September 4, 2026</time>
+            <h2 id="pflog-mouse-embryo-coexpression-title"><a href="/impact/pflog-mouse-embryo-coexpression">Early PFlog helped researchers compare which genes were expressed alongside Kdm6a during mouse development</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Antonino Alex Cartalemi and colleagues normalized single-cell RNA counts separately for each major cell type on each developmental day. From <strong>embryonic day 8 to birth</strong>, they compared how closely <i>Kdm6a</i> expression tracked <i>Ccdc3</i> or <i>Traf3ip3</i>. The closer match was <i>Traf3ip3</i> in heart muscle cells and <i>Ccdc3</i> in intestinal cells.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-mouse-embryo-coexpression-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1038/s44318-026-00891-0" target="_blank" rel="noopener noreferrer">Cartalemi et al., The EMBO Journal (2026), “Convergent tissue-level evolution on OXPHOS through Kdm6a”</a> — the authors distinguish the developmental single-cell comparison from their separate spatial analysis at embryonic day 15.5.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13631268/#Sec53" target="_blank" rel="noopener noreferrer">Methods, “Mouse embryo single cell data analysis”</a> — “genes were normalized using pf_log1p_pf procedure”; the authors then calculated pairwise expression proportionality within each cell type and day.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13631268/#Fig14" target="_blank" rel="noopener noreferrer">Fig. 7G: co-expression by tissue over developmental time</a> — compares the two gene pairs from embryonic day 8 to postnatal day 0.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13631268/#Fig13" target="_blank" rel="noopener noreferrer">Fig. EV7I: the same comparison in additional tissues</a> — the pattern was less distinct in several nervous-system tissues.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kallisto-bustools-malva-benchmark" data-impact-card aria-labelledby="kallisto-bustools-malva-benchmark-title">
           <header>
             <time class="impact-date" datetime="2026-08-26">August 26, 2026</time>
@@ -476,7 +534,7 @@
                 <li><a href="https://doi.org/10.64898/2026.07.13.738332" target="_blank" rel="noopener noreferrer">Valtadoros et al., Large-scale automated detection reveals pervasive sex imbalance in biomedical research, bioRxiv v1 (2026), Fig. 1</a> — the authors relate disease terms to the sex representation in each study and compare the imbalance with disease prevalence.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13404891/pdf/#page=5" target="_blank" rel="noopener noreferrer">Methods, “Disease term extraction from publication and study metadata,” p. 5</a> — “Study descriptions associated with RNA-Seq samples were accessed from SRA using ffq”. The 5,347 are descriptions, not samples; the microarray descriptions came from GEO.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13404891/pdf/#page=3" target="_blank" rel="noopener noreferrer">Methods, “Gold-standard sex and age labels,” pp. 3–4, ref. 22</a> — the team also checked age and sex annotations against SRA records retrieved with ffq, building on its earlier work.</li>
-                <li><a href="https://sina.bio/impact/ffq-age-and-sex">Related use: Johnson and Krishnan’s 2023 age-and-sex study</a> — that study matched sample identifiers to compare gene expression across age groups; the follow-up used study descriptions to compare representation by disease.</li>
+                <li><a href="https://sina.bio/impact/ffq-age-and-sex">Related use: Johnson and Krishnan’s 2023 age-and-sex annotations</a> — Valtadoros et al. drew on the earlier curation. MetaHQ separately imported annotations from the 2023 study, not the 5,347 disease-study descriptions counted here.</li>
                 <li><a href="https://github.com/krishnanlab/dis-sex-imbalance#reproducing-results" target="_blank" rel="noopener noreferrer">Authors’ analysis code and study-level metadata workflow</a></li>
               </ul>
             </section>
@@ -1145,6 +1203,31 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="pflog-brain-organoid-gene-regulation" data-impact-card aria-labelledby="pflog-brain-organoid-gene-regulation-title">
+          <header>
+            <time class="impact-date" datetime="2025-06-02">June 2, 2025</time>
+            <h2 id="pflog-brain-organoid-gene-regulation-title"><a href="/impact/pflog-brain-organoid-gene-regulation">A modified PFlog recipe helped researchers find genetic effects that depend on cell state in brain organoids</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Benjamin Umans and Yoav Gilad studied human brain organoids from <strong>21 genotyped donors</strong> under different oxygen conditions. They grouped similar cells into “pseudocells,” summed their RNA counts and adapted early PFlog to use the median rather than the mean in both scaling steps. Using those counts, their CellRegMap analysis identified <strong>289 genes</strong> for which the association between a genetic variant and gene expression varied with the cells’ expression programs.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-brain-organoid-gene-regulation-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1101/gr.280219.124" target="_blank" rel="noopener noreferrer">Umans and Gilad, Oxygen-induced stress reveals context-specific gene regulatory effects in human brain organoids, Genome Research (2025), Fig. 1A</a> — the 21 individuals supplied the cell lines used to make the organoids.</li>
+                <li><a href="https://bumans.github.io/organoid_oxygen_eqtl/figure3.html#topic-analysis" target="_blank" rel="noopener noreferrer">Authors’ analysis notebook, “Topic analysis”: construction and normalization of pseudocells</a> — the notebook links the original PFlog1pPF preprint and explains the adaptation: “instead of using means for the PF we use the median”.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12315710/#s1e" target="_blank" rel="noopener noreferrer">Results, “Context-dependent genetic regulation,” and Supplementary Table S5</a> — reports the 289 genes from the CellRegMap interaction test.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12315710/#GR280219UMAF4" target="_blank" rel="noopener noreferrer">Fig. 4A: examples of genetic associations that varied with the gene-expression program</a> — the authors illustrate a glial-cell-associated program and a hypoxia-associated program.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="ffq-isoworm" data-impact-card aria-labelledby="ffq-isoworm-title">
           <header>
             <time class="impact-date" datetime="2025-05-25">May 25, 2025</time>
@@ -1377,6 +1460,34 @@
               <ul>
                 <li><a href="https://doi.org/10.1038/s41586-024-07429-6" target="_blank" rel="noopener noreferrer">Bhat et al., Nature (2024), Genome organization around nuclear speckles drives mRNA splicing efficiency</a></li>
                 <li><a href="https://guttmanlab.caltech.edu/wp-content/uploads/2024/05/Bhat2024.pdf" target="_blank" rel="noopener noreferrer">Author-hosted paper, single-cell SPLiT-seq Methods</a> — identifies GSE168776 and the versions used.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="ffq-gut-bacterial-genome-metadata" data-impact-card aria-labelledby="ffq-gut-bacterial-genome-metadata-title">
+          <header>
+            <time class="impact-date" datetime="2024-05-02">May 2, 2024</time>
+            <h2 id="ffq-gut-bacterial-genome-metadata-title"><a href="/impact/ffq-gut-bacterial-genome-metadata">ffq helped researchers connect gut bacterial genomes to information about their hosts</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Emilene Da Silva Morais, Ghjuvan Micaelu Grimaud and colleagues used ffq to retrieve metadata from the European Nucleotide Archive. They curated those records alongside other sources and annotated a family tree of <i>Phocaeicola dorei</i> and <i>P. vulgatus</i> with sampling location, disease status and whether a sample came from an infant. The comparison included <strong>3,951 genome assemblies</strong> across all sources; the authors do not give a separate count for ffq.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-gut-bacterial-genome-metadata-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <figure class="impact-figure">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11066082/#Fig2" target="_blank" rel="noopener noreferrer"><img src="/img/impact/morais-figure-2.png" width="2010" height="923" loading="lazy" alt="Phylogenetic tree of two gut bacteria with colored rings indicating continent, species, disease status and whether samples came from infants." /></a>
+              <figcaption>In panel A, the rings around the tree show where the bacteria were sampled and what was known about their hosts. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11066082/#Fig2" target="_blank" rel="noopener noreferrer">Da Silva Morais, Grimaud et al., Scientific Reports (2024), Fig. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.nature.com/articles/s41598-024-59148-7#Sec3" target="_blank" rel="noopener noreferrer">Da Silva Morais, Grimaud et al., Scientific Reports (2024), “Data and metadata collection,” refs. 24–25</a> — the authors used ffq “for ENA-related metadata” and describe the other sources and manual curation.</li>
+                <li><a href="https://doi.org/10.1038/s41598-024-59148-7" target="_blank" rel="noopener noreferrer">Genome plasticity shapes the ecology and evolution of Phocaeicola dorei and Phocaeicola vulgatus, Introduction</a> — the full comparison comprised 1,086 P. dorei and 2,865 P. vulgatus assemblies.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11066082/#Fig2" target="_blank" rel="noopener noreferrer">Fig. 2A: genome phylogeny with host and sampling annotations</a> — the branches represent genomic relationships; the surrounding rings display curated metadata.</li>
               </ul>
             </section>
           </details>
@@ -1627,7 +1738,7 @@
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
             </ul>
           </header>
-          <p class="impact-description">The 2023 preprint’s authors used ffq to find SRA sample accessions and metadata, then used those identifiers to reconcile sample annotations by hand across public RNA-seq studies. That gave them the annotations they needed to compare sex-biased gene expression across <strong>11 age groups</strong>. They collected and analyzed the microarray data separately.</p>
+          <p class="impact-description">Kayla Johnson and Arjun Krishnan used ffq records to match age and sex annotations for archived RNA-seq samples to the sequencing runs that measured gene expression. With those labels they could compare sex-biased gene expression across <strong>11 age groups</strong>. They collected and analyzed the microarray data separately. MetaHQ later incorporated the RNA-seq annotations and used OmicIDX for its own mapping to GEO sample IDs.</p>
           <details class="impact-details">
             <summary aria-describedby="ffq-age-and-sex-title">
               <span class="impact-read-more">Read more</span>
@@ -1637,6 +1748,9 @@
               <h3>Sources</h3>
               <ul>
                 <li><a href="https://www.biorxiv.org/content/10.1101/2023.01.12.523796v1.full" target="_blank" rel="noopener noreferrer">Age- and sex-associated transcriptome study, bioRxiv (2023), Methods: age and sex annotations</a> — documents ffq’s role in retrieving the RNA-seq sample information.</li>
+                <li><a href="https://github.com/krishnanlab/Age-sex_signatures_in_humans_code/blob/7664386807dca33950c9ad4fd8290bfb8733fd50/src/process_refine.bio/pull_sample_accessions_from_ffq_json_files.R#L14-L28" target="_blank" rel="noopener noreferrer">Johnson and Krishnan’s parser for ffq JSON</a> — constructs the sample-to-run table used to match metaSRA labels to refine.bio expression runs.</li>
+                <li><a href="https://doi.org/10.1093/bioinformatics/btag814" target="_blank" rel="noopener noreferrer">Hicks et al., MetaHQ, Bioinformatics (2026), annotation sources</a> — lists Johnson and Krishnan’s curation among the imported sources. The contribution dependent on ffq was not counted separately.</li>
+                <li><a href="https://github.com/krishnanlab/meta-hq/blob/60bf1cc1f13e5bf6ddab15fb4a098fb5faf0331f/packages/db_build/src/metahq_build/combiners/sra.py#L34-L168" target="_blank" rel="noopener noreferrer">MetaHQ’s SRA annotation combiner</a> — imports the Johnson RNA-seq table and uses OmicIDX to resolve accession IDs. This is reuse of annotations, not a new ffq integration.</li>
               </ul>
             </section>
           </details>
