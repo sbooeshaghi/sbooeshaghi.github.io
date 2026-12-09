@@ -1022,6 +1022,35 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="pflog-variable-gene-benchmark" data-impact-card aria-labelledby="pflog-variable-gene-benchmark-title">
+          <header>
+            <time class="impact-date" datetime="2025-12-11">December 11, 2025</time>
+            <h2 id="pflog-variable-gene-benchmark-title"><a href="/impact/pflog-variable-gene-benchmark">Normalized counts outranked early PFlog for selecting highly variable genes in a single-cell benchmark</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Zhao and colleagues used the early PFlogPF transform in <strong>four of 21 baseline methods</strong> for finding genes whose expression varies across cells. In the combined results, ordinary depth-normalized counts ranked above PFlogPF in all four categories of gene selection. The result depended on the task: in cells sorted into known types, PFlogPF ranked first among the four inputs to the method that adjusts variance for mean expression. The benchmark did not test the later shifted CLR.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-variable-gene-benchmark-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <figure class="impact-figure">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12699822/#Fig5" target="_blank" rel="noopener noreferrer"><img src="/img/impact/zhao-figure-5.jpg" width="709" height="852" loading="lazy" alt="Panel A ranks 21 gene-selection methods, including four PFlogPF variants. Panel B compares which genes each method selected." /></a>
+              <figcaption>In panel A, longer bars to the left indicate better average ranks. Compare each PFlogPF row with its normalized-count counterpart in the same color. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12699822/#Fig5" target="_blank" rel="noopener noreferrer">Zhao et al., Genome Biology (2025), Fig. 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1186/s13059-025-03887-x" target="_blank" rel="noopener noreferrer">Zhao et al., A systematic evaluation of highly variable gene selection methods for single-cell RNA-sequencing, Genome Biology (2025), Table 2 and ref. 27</a> — the full study compared 47 methods across 19 datasets; the four PFlogPF variants belong to its baseline comparison.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12699822/#Sec8" target="_blank" rel="noopener noreferrer">Results, “Joint evaluation of baseline methods,” Fig. 5a</a> — the authors report that “normalized counts (nc) consistently performed better than PFlogPF” within each category when combining the results.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12699822/#Sec5" target="_blank" rel="noopener noreferrer">Results, benchmark using known cell-type labels, Fig. 2h</a> — PFlogPF ranked first within the mean–variance category on the cell-sorting datasets.</li>
+                <li><a href="https://github.com/RuzhangZhao/mixhvg/blob/b0b12108388b0bd5d28715269a63049464b2d322/R/FindVariableFeaturesMix.R#L228-L378" target="_blank" rel="noopener noreferrer">Authors’ mixhvg code: defaults (lines 228–230) and PFlogPF options (lines 345–378)</a> — the four options apply proportional fitting before and after the log transform when requested; none is in the default set.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kb-python-human-brain-metastases" data-impact-card aria-labelledby="kb-python-human-brain-metastases-title">
           <header>
             <time class="impact-date" datetime="2025-12-10">December 10, 2025</time>
@@ -1199,6 +1228,36 @@
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12481325/#s2-12" target="_blank" rel="noopener noreferrer">Methods, “Xenium in situ data analysis”</a> — the matrices were “processed using the Voyager package (V.1.8.1).” The authors name AUCell separately for identifying lymphoid structures.</li>
                 <li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12481325.1/jitc-13-9-s001.pdf#page=3" target="_blank" rel="noopener noreferrer">Supplementary Fig. S3: quality control and tissue annotation (PDF, p. 3)</a> — panels A–C and H–J show negative-control fractions, cell and nucleus sizes, and the locations of isolated cells.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12481325/#F7" target="_blank" rel="noopener noreferrer">Fig. 7A–C: immune signatures across tissue compartments</a> — maps lymphoid structures and compares gene expression in the four tumor samples.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="voyager-pasta-breast-tumor-receptors" data-impact-card aria-labelledby="voyager-pasta-breast-tumor-receptors-title">
+          <header>
+            <time class="impact-date" datetime="2025-09-10">September 10, 2025</time>
+            <h2 id="voyager-pasta-breast-tumor-receptors-title"><a href="/impact/voyager-pasta-breast-tumor-receptors">Voyager helped the pasta team map where three receptor genes were expressed together in a breast tumor</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1101/2023.07.20.549945" target="_blank" rel="noopener noreferrer" aria-label="Voyager: Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023" title="Voyager: exploratory single-cell genomics data analysis with geospatial statistics · bioRxiv, 2023">Voyager</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Emons, Gunz and colleagues reanalyzed <strong>one human breast-tumor section</strong> from a public Xenium dataset. Using Voyager and spdep, they compared expression of <i>ERBB2</i>, <i>ESR1</i> and <i>PGR</i> in each cell with expression in its <strong>six nearest neighbors</strong>. Overlaying the three maps recovered the region where all three genes showed high expression, the same region Janesick and colleagues had identified in the original tissue.</p>
+          <details class="impact-details">
+            <summary aria-describedby="voyager-pasta-breast-tumor-receptors-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <figure class="impact-figure">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12421381/#F2" target="_blank" rel="noopener noreferrer"><img src="/img/impact/emons-figure-2.jpg" width="690" height="940" loading="lazy" alt="Arrows mark the same small region in a stained tissue section and in a map of cells with high ERBB2, ESR1 and PGR expression." /></a>
+              <figcaption>The arrows mark the same region on the tissue image (A) and the gene-expression map (B). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12421381/#F2" target="_blank" rel="noopener noreferrer">Emons, Gunz et al., Nucleic Acids Research (2025), Fig. 2</a>; tissue image: 10x Genomics · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1093/nar/gkaf870" target="_blank" rel="noopener noreferrer">Emons, Gunz et al., Harnessing the potential of spatial statistics for spatial omics data with pasta, Nucleic Acids Research (2025), Methods and Fig. 2</a> — the authors credit Voyager and spdep for the lattice analysis and define the neighborhood as “the six nearest neighbours around each cell”.</li>
+                <li><a href="https://github.com/robinsonlabuzh/pasta-manuscript/blob/b0d5b9e9e9e9ddb379a09e6a41827404e52f6020/code/manuscript-code-janesick-fig2.R#L76-L119" target="_blank" rel="noopener noreferrer">Authors’ Fig. 2 code, lines 76–119</a> — builds the six-neighbor graph and calls Voyager’s <code>runUnivariate</code> to calculate local Moran’s I for each receptor gene.</li>
+                <li><a href="https://github.com/robinsonlabuzh/pasta-manuscript/blob/b0d5b9e9e9e9ddb379a09e6a41827404e52f6020/code/manuscript-code-janesick-fig2.R#L265-L301" target="_blank" rel="noopener noreferrer">Authors’ Fig. 2 code, lines 265–301</a> — combines the three single-gene results to label regions with one, two or three highly expressed receptors.</li>
+                <li><a href="https://github.com/robinsonlabuzh/pasta-manuscript/blob/b0d5b9e9e9e9ddb379a09e6a41827404e52f6020/renv.lock#L3002-L3004" target="_blank" rel="noopener noreferrer">Figure reproduction environment</a> — records Voyager 1.9.2.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10730913/#Fig5" target="_blank" rel="noopener noreferrer">Janesick et al., Nature Communications (2023), Fig. 5a–e</a> — the original study shows the triple-positive region in this same specimen.</li>
               </ul>
             </section>
           </details>
