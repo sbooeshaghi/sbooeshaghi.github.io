@@ -149,7 +149,7 @@ class SiteTest(unittest.TestCase):
         )
         (cls.site / "db").mkdir()
         (cls.site / "db" / "publications.json").write_text(
-            '[{"title":"Test","summary":"A selected work.","links":[]}]'
+            '[{"title":"Test","summary_for":"work:test","summary":"A selected work.","links":[]}]'
         )
         (cls.site / "db" / "questions.json").write_text(json.dumps([
             {"slug": "layer-boundaries", "question": "Which cells mark a tissue boundary?",
@@ -221,6 +221,7 @@ class SiteTest(unittest.TestCase):
                     "id": "publication:test",
                     "kind": "publication",
                     "label": "A Test Work (journal)",
+                    "description": "The journal version.",
                     "properties": {"work_id": "work:test", "doi": "10.1234/test"},
                 },
                 {
@@ -416,6 +417,15 @@ class SiteTest(unittest.TestCase):
             self.assertEqual([row["id"] for row in page["items"]], ["work:test"])
         self.assertEqual(self.client.get("/api/search?kind=post&scope=authored").status_code, 400)
         self.assertIn('href="/work/a-test-work"', self.client.get("/publications.html").text)
+
+    def test_work_summary_is_searchable_without_replacing_a_version_summary(self):
+        search = self.client.get("/api/search?q=selected&kind=work").json["items"]
+        self.assertEqual([(item["id"], item["description"]) for item in search],
+                         [("work:test", "A selected work.")])
+        for object_id, description in (("work:test", "A selected work."),
+                                       ("publication:test", "The journal version.")):
+            fetched = self.client.get("/api/fetch", query_string={"id": object_id}).json["object"]
+            self.assertEqual(fetched["description"], description)
 
     def test_representations_on_the_canonical_url(self):
         path = "/work/a-test-work"

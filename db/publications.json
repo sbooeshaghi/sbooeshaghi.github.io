@@ -539,7 +539,8 @@
         "summary": "Accessible bioinstrumentation can help laboratories run and modify microfluidic experiments without depending on rigid commercial systems. The main challenge is not just cost, but whether open designs are easy to adopt, adapt, validate, and document. A low-cost Poseidon syringe pump and microscope system distills six design principles for open-source bioinstrumentation, supported by droplet-generation benchmarking against a commercial system."
       }
     ],
-    "summary": "Corrections matter for open-instrument benchmarks because users rely on figures to judge whether shared hardware performs comparably to commercial systems. The correction identifies an error in the Harvard-apparatus subset replotted in Figure 4a and supplies the corrected benchmarking figure and legend for the Poseidon syringe pump comparison."
+    "summary_for": "work:principles-of-open-source-bioinstrumentation-applied-to-the-poseidon-syringe-pump-system",
+    "summary": "Poseidon is an open-source system for making and measuring droplets in microfluidic experiments. In 2019, a lab could assemble its three syringe pumps and microscope in under an hour for less than $400 in parts. In the published test, droplet diameters varied about as much with Poseidon as with a commercial Harvard Apparatus pump (corrected Figure 4)."
   },
   {
     "title": "Thermo-electrochemical generator: energy harvesting & thermoregulation for liquid cooling applications",

@@ -764,6 +764,14 @@ def build(
     graph_objects = graph.get("objects", [])
     routes = route_candidates(graph_objects)
     figures_by_work = work_figures(site_root, graph_objects)
+    # Some catalog summaries describe the whole Work rather than any one
+    # version (in particular, the newest version may just be a correction).
+    catalog = site_root / "db" / "publications.json" if site_root else None
+    work_summaries = {
+        item["summary_for"]: item["summary"]
+        for item in (json.loads(catalog.read_text()) if catalog and catalog.is_file() else [])
+        if "summary_for" in item
+    }
     public_objects = []
 
     for obj in graph_objects:
@@ -773,6 +781,8 @@ def build(
             if obj["kind"] == "source_document"
             else str(obj.get("description") or "")
         )
+        if obj["kind"] == "work" and obj["id"] in work_summaries:
+            description = work_summaries.pop(obj["id"])
         properties = obj.get("properties") or {}
         public_properties = public_graph_properties(obj)
         if figures := figures_by_work.get(obj["id"]):
@@ -793,6 +803,8 @@ def build(
             }
         )
 
+    if work_summaries:
+        raise ValueError(f"Catalog summary refers to an unknown Work: {list(work_summaries)}")
     works = {obj["id"]: obj for obj in public_objects if obj["kind"] == "work"}
     content_objects = site_content_objects(site_root, graph_objects, works)
     public_objects.extend(content_objects)

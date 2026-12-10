@@ -19,6 +19,10 @@ const resourceIndex = fs.existsSync(resourceIndexPath)
   ? JSON.parse(fs.readFileSync(resourceIndexPath, "utf8"))
   : { objects: [], connections: [], sources: [] };
 const projectWorkRelations = createWorkRelationProjector(resourceIndex);
+const figuresPath = path.join(rootDir, "db", "work-figures.json");
+const figuresByWork = fs.existsSync(figuresPath)
+  ? JSON.parse(fs.readFileSync(figuresPath, "utf8")).works
+  : {};
 const skipDoi2Bib = process.env.SKIP_DOI2BIB === "1";
 
 function escapeHTML(value) {
@@ -204,7 +208,14 @@ function renderPage(publication) {
   const slug = slugify(publication.title);
   const title = escapeHTML(publication.title);
   const relationData = projectWorkRelations(slug);
+  if (publication.summary_for && publication.summary_for === relationData.work?.id) {
+    relationData.work.description = publication.summary;
+  }
   const summary = escapeHTML(relationData.work?.description || publication.summary);
+  const summaryHTML = summary.replace(/\bFigure \d+\b/g, (label) => {
+    const figure = figuresByWork[publication.summary_for]?.find((item) => item.label === label);
+    return figure ? `<a href="${escapeHTML(figure.source_url)}">${label}</a>` : label;
+  });
   const breadcrumbLabel = escapeHTML(truncateBreadcrumbLabel(publication.title));
   const citations = citedByRows(slug);
   const citationCount = citations.length;
@@ -234,7 +245,7 @@ function renderPage(publication) {
       <section class="study-focus" aria-label="Selected work">
         <div>
           <h1>${title}</h1>
-          <p>${summary}</p>
+          <p>${summaryHTML}</p>
         </div>
         <dl class="study-stats">
           <div>
