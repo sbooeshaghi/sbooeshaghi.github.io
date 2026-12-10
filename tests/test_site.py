@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import gzip
 import json
 import os
 import sqlite3
@@ -680,9 +681,71 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json, {"error": "Object not found."})
 
+    def test_collections_negotiate_their_own_scope_and_pagination(self):
+        home = self.client.get("/", headers={"Accept": "application/json"})
+        self.assertEqual(home.json["search"], "https://sina.bio/api/search")
+        self.assertIn("Accept", home.vary)
+        self.assertIn("# Test agent index", self.client.get("/?format=markdown").text)
+        for url, kind in (("/blog.html","post"), ("/impact.html","impact"),
+                          ("/questions.html","question"), ("/publications.html","work")):
+            response = self.client.get(url, headers={"Accept": "application/json"})
+            self.assertTrue(response.json["items"], url)
+            self.assertEqual({kind}, {r["kind"] for r in response.json["items"]})
+            self.assertIn("Accept", response.vary)
+            self.assertIn("type=\"text/markdown\"", response.headers["Link"])
+        md = self.client.get("/impact.html?limit=1", headers={"Accept":"text/markdown"}).text
+        self.assertIn("kind=impact", md)
+        links = self.client.get("/links.html", headers={"Accept":"application/json"}).json
+        self.assertEqual(["link", "quote"], [c["kind"] for c in links["collections"]])
+
+    def test_canonical_redirects_keep_query_and_https(self):
+        for base, path, expected in [("http://www.sina.bio","/blog.html","/blog.html"),
+                                     ("https://www.sina.bio","/index.html","/"),
+                                     ("http://sina.bio","/index.html","/")]:
+            result = self.client.get(path + "?q=a%2Bb", base_url=base)
+            self.assertEqual(result.status_code, 308)
+            self.assertEqual(result.headers["Location"], "https://sina.bio" + expected + "?q=a%2Bb")
+
+    def test_negotiated_responses_have_representation_specific_validators(self):
+        path = "/work/a-test-work"
+        first = self.client.get(path, headers={"Accept":"application/json"})
+        compressed = self.client.get(path, headers={"Accept":"application/json","Accept-Encoding":"gzip"})
+        self.assertEqual(gzip.decompress(compressed.data), first.data)
+        self.assertNotEqual(compressed.headers["ETag"], first.headers["ETag"])
+        self.assertTrue({"Accept", "Accept-Encoding"} <= set(compressed.vary))
+        replay = {"Accept":"application/json","Accept-Encoding":"gzip","If-None-Match":compressed.headers["ETag"]}
+        self.assertEqual(self.client.get(path, headers=replay).status_code, 304)
+        self.assertEqual(self.client.get(path, headers={**replay,"Accept":"text/markdown"}).status_code, 200)
+        self.assertNotIn("ETag", self.client.get("/healthz").headers)
+
+    def test_work_links_back_to_editorial_records_without_creating_scientific_edges(self):
+        payload = self.client.get("/api/fetch?id=work:test").json
+        self.assertEqual(payload["connections"]["total"], 2)
+        metadata = payload["object"]["metadata"]
+        self.assertIn("https://sina.bio/question/layer-boundaries", [r["url"] for r in metadata["questions"]])
+        self.assertIn("https://sina.bio/impact/chamber-testing", [r["url"] for r in metadata["impacts"]])
+        for short_id in ("work:test","impact:chamber-testing"):
+            rows = self.client.get("/api/search", query_string={"q":short_id}).json["items"]
+            self.assertEqual([r["id"] for r in rows], [short_id])
+
+    def test_post_markdown_preserves_relative_references_and_literal_code(self):
+        builder = load_builder()
+        base = "https://sina.bio/posts/example.html"
+        md = "![caption](figures/a.png) `[code](example.bin)` [DOI](https://doi.org/10.1234/x)"
+        self.assertEqual(builder.article_markdown(md, base), md.replace("](figures/", "](https://sina.bio/posts/figures/"))
+        old = builder.PostMarkdown(base)
+        old.feed('<p><a href="https://www.google.com/url?q=https%3A%2F%2Fexample.org%2Fpaper">paper</a></p>'
+                 '<figure><img alt="chart" src="figures/b.png"><figcaption>original caption</figcaption></figure>')
+        self.assertIn("[paper](<https://example.org/paper>)", old.text())
+        self.assertIn("![chart](<https://sina.bio/posts/figures/b.png>)", old.text())
+        self.assertIn("original caption", old.text())
+
     def test_sitemap_contains_public_object_pages(self):
         response = self.client.get("/sitemap.xml")
         self.assertEqual(response.status_code, 200)
+        self.assertEqual([e.text for e in fromstring(response.data).findall(".//{*}loc")],
+                         ["https://sina.bio/sitemap-curated.xml", "https://sina.bio/sitemap-graph.xml"])
+        response = self.client.get("/sitemap-curated.xml")
         self.assertIn("https://sina.bio/work/a-test-work", response.text)
         self.assertIn("https://sina.bio/posts/test-post.html", response.text)
         self.assertIn("https://sina.bio/impact.html", response.text)
@@ -690,6 +753,9 @@ class SiteTest(unittest.TestCase):
         self.assertIn("https://sina.bio/question/layer-boundaries", response.text)
         self.assertNotIn("https://sina.bio/impact.html#", response.text)
         self.assertNotIn("example.org/marmot-observatory", response.text)
+        graph = self.client.get("/sitemap-graph.xml")
+        self.assertIn("https://sina.bio/author/test-author", graph.text)
+        self.assertNotIn("https://sina.bio/work/a-test-work", graph.text)
 
     def test_impact_page_is_served_as_public_html(self):
         with self.client.get("/impact.html") as response:

@@ -17,9 +17,12 @@ The site exposes one read-only catalog for scientific objects, answered research
 - [Claims](https://sina.bio/api/search?kind=claim&format=markdown): Atomic statements grounded in exact evidence.
 - [Results](https://sina.bio/api/search?kind=result&format=markdown): Broader syntheses over grounded claims.
 - [Software](https://sina.bio/api/search?kind=software&format=markdown): Software connected to indexed work.
+- For a task or tool name, start with its own record: [seqcheck](https://sina.bio/software/seqcheck), [seqgen](https://sina.bio/software/seqgen), [kb-python](https://sina.bio/software/kb-python), [ffq](https://sina.bio/software/ffq), [concordex](https://sina.bio/software/concordex), [seqspec](https://sina.bio/software/seqspec), or [Poseidon](https://sina.bio/software/poseidon). Each distinguishes the tool citation from related scientific work.
 - [Sources](https://sina.bio/api/search?kind=source_document&format=markdown): Public source objects used for evidence.
 
 ## Research impact
+
+- [New and updated evidence (Atom)](https://sina.bio/impact.atom): sorted by when the site documented or revised a case. In the API, `date` is the downstream event date; `documented` and `updated` are dates of the site record, where known.
 
 - [Impact cards](https://sina.bio/api/search?kind=impact&format=markdown): One object per documented downstream use, newest first. Fetch a card for `metadata.date` (the date of the cited downstream record, at its available precision), structured sources and figures, and related Work IDs with exact publication links.
 - [Impact page](https://sina.bio/impact.html): Every card links to its own permanent HTML page with the evidence, figures when available, and related work. Cite the individual card or, for a downstream finding, its primary source.
@@ -31,6 +34,10 @@ The site exposes one read-only catalog for scientific objects, answered research
 
 Both operations return JSON by default. Request `text/markdown` with the HTTP `Accept` header or add `format=markdown` for a compact Markdown representation. Both support `limit` and `offset`; responses report `total`. Search also supports a `kind` without `q`, which enumerates that collection.
 
+For a query, `match_mode` distinguishes identifier matches, matches on all indexed query terms, partial word matches, and no matches. A search hit is a pointer; fetch the evidence before citing it.
+
 If you already have a work, publication, software, question, impact, essay or tool-guide record URL, request it directly with `Accept: text/markdown` or `Accept: application/json`. Ordinary browsers receive the HTML. The [tools guide in the catalog](https://sina.bio/api/fetch?id=guide%3Atools&format=markdown) includes links to code and citations for each task.
+
+The same headers (or `?format=json` and `?format=markdown`) work at the homepage, on collection pages and on record pages. The [homepage as JSON](https://sina.bio/?format=json) lists entry points. The Works collection lists authored papers; the Links page names its two collections (links and quotes). A fetched Work includes its related questions and documented impacts when available. For crawling, start with the [curated sitemap](https://sina.bio/sitemap-curated.xml); the [sitemap index](https://sina.bio/sitemap.xml) also includes the wider scientific graph.
 
 Scientific connections include their explanatory statement and any verbatim evidence spans. Evidence links to its source object. Generated candidates, private papers, local paths, credentials, and ingestion provenance are excluded from this accepted public snapshot.

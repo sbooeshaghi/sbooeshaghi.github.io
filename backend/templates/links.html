@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    {% for kind in ('link','quote') %}<link rel="alternate" type="application/json" title="{{ kind }} catalog" href="/api/search?kind={{ kind }}">
+    <link rel="alternate" type="text/markdown" title="{{ kind }} catalog" href="/api/search?kind={{ kind }}&amp;format=markdown">{% endfor %}
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -63,7 +65,7 @@
   </head>
   <body>
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <span class="breadcrumb-current">Links &amp; Quotes</span>
     </nav>

@@ -6,6 +6,13 @@
     <title>{{ title }} | Impact | Sina Booeshaghi</title>
     <meta name="description" content="{{ description }}" />
     <link rel="canonical" href="{{ canonical }}" />
+    <link rel="alternate" type="application/atom+xml" href="/impact.atom" title="New and updated evidence">
+    <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    {% if documented %}<script type="application/ld+json">{{ {
+      "@context":"https://schema.org","@type":"WebPage","@id":canonical,"name":title,"description":description,
+      "dateCreated":documented,"dateModified":updated,"citation":sources|map(attribute="url")|list
+    }|tojson }}</script>{% endif %}
     <link rel="alternate" type="application/json" href="{{ fetch_url }}&amp;format=json" />
     <link rel="alternate" type="text/markdown" href="{{ fetch_url }}&amp;format=markdown" />
     <link rel="stylesheet" href="/styles.css" />
@@ -19,10 +26,11 @@
     <main class="impact-page">
       <article>
         <header>
-          <time class="impact-date" datetime="{{ date }}">{{ date }}</time>
+          Downstream use: <time class="impact-date" datetime="{{ date }}">{{ date }}</time>
           <h1>{{ title }}</h1>
         </header>
         <p class="impact-description">{{ description }}</p>
+        {% if documented %}<p class="study-label">Documented: <time datetime="{{ documented }}">{{ documented }}</time>{% if updated != documented %} · Updated: <time datetime="{{ updated }}">{{ updated }}</time>{% endif %}</p>{% endif %}
         <section aria-labelledby="related-work">
           <h2 id="related-work">Related work</h2>
           <ul>

@@ -1,3 +1,13 @@
+{% if questions or findings or impacts %}
+<section class="work-discovery" aria-label="Research questions and evidence">
+  <h2>What this work answered</h2>
+  {% for q in questions %}<h3><a href="{{ q.url }}">{{ q.label }}</a></h3><p>{{ q.description }}</p>{% endfor %}
+  {% if findings %}<p>From the indexed paper:</p><ul>{% for f in findings %}
+    <li><a href="{{ f.url }}">{{ f.label }}</a> · <a href="{{ f.version_url }}">Publication version</a></li>
+  {% endfor %}</ul>{% endif %}
+  {% if impacts %}<p>Documented downstream use: <a href="{{ impacts[0].url }}">{{ impacts[0].label }}</a>.</p>{% endif %}
+</section>
+{% endif %}
 <details class="work-discovery">
   <summary>Publication versions, figures, software and downstream uses</summary>
   {% if versions %}<h3>Citable versions</h3><ul>{% for v in versions %}

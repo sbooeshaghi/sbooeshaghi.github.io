@@ -1,0 +1,390 @@
+{
+  "colosseum-rock-flow": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "commons-cell-atlas-count-matrices": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "commons-cell-atlas-preprocessing-benchmark": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "ffq-age-and-sex": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-07"
+  },
+  "ffq-gut-bacterial-genome-metadata": {
+    "documented": "2026-12-07",
+    "updated": "2026-12-07"
+  },
+  "ffq-gut-microbiome-meta-analysis": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "ffq-isoworm": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "ffq-karaj": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "ffq-nf-core": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "ffq-pituitary-atlas": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "ffq-seqera": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "ffq-sex-representation-by-disease": {
+    "documented": "2026-12-06",
+    "updated": "2026-12-07"
+  },
+  "ffq-snparcher-download-fallback": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "igvf-pituitary-atlas": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-arabidopsis-root": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-b-cell-leukemia-protein-tags": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-cell-type-comparison": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-clicktag": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-floral-abscission": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-intestinal-zonation": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-leukemia-protein-tags": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-malva-benchmark": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-nf-core": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-perinatal-mouse-heart": {
+    "documented": "2026-12-02",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-pituitary-atlas": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-preprocessing-benchmark": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-rice-root": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-rna-splicing": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-bustools-sckb-copilot": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kallisto-scarecrow-barcode-benchmark": {
+    "documented": "2026-11-30",
+    "updated": "2026-12-02"
+  },
+  "kb-python-10x-parse-comparison": {
+    "documented": "2026-12-04",
+    "updated": "2026-12-07"
+  },
+  "kb-python-human-brain-metastases": {
+    "documented": "2026-12-02",
+    "updated": "2026-12-02"
+  },
+  "kb-python-nih-biowulf": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "kb-python-seq2science": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kb-python-vampire-bat-gene-expression": {
+    "documented": "2026-12-05",
+    "updated": "2026-12-05"
+  },
+  "kite-clytia-cell-atlas": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "kite-pancreas-immune-profiling": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "kite-regulatory-t-cells": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "lr-kallisto-guppy-isoforms": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "lr-kallisto-kinnex-benchmark": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "lr-kallisto-poder": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mammalian-motor-cortex-explorer": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mouse-cortex-scquint": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "mouse-isoform-atlas-neuron-metabolism": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-azimuth": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-li-integration-benchmark": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-nico": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-online-inmf": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-r4st": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-spatial-id": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-stamapper": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "mouse-motor-cortex-tissueformer": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "mx-pituitary-atlas": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "openeval-heritage": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "openeval-reviewbench": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "openeval-rewirebio-figures": {
+    "documented": "2026-11-30",
+    "updated": "2026-12-02"
+  },
+  "package-versioning-truecell": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-brain-organoid-gene-regulation": {
+    "documented": "2026-12-07",
+    "updated": "2026-12-07"
+  },
+  "pflog-brisc": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-cardinal-immune-genetics": {
+    "documented": "2026-12-07",
+    "updated": "2026-12-07"
+  },
+  "pflog-dynamo": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-mouse-embryo-coexpression": {
+    "documented": "2026-12-07",
+    "updated": "2026-12-07"
+  },
+  "pflog-rapids-singlecell": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-scanpy": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-sparse-count-pca": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-transformation-benchmark": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "pflog-variable-gene-benchmark": {
+    "documented": "2026-12-09",
+    "updated": "2026-12-09"
+  },
+  "poseidon-chemical-communication": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "poseidon-commercial-research-pump": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "poseidon-edible-oil-analysis": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "poseidon-flavonoid-controller": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "poseidon-flow-chemistry-teaching": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "poseidon-flying-bee-feeder": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "poseidon-fraction-collector-controls": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "poseidon-johannesburg-flow-chemistry-lab": {
+    "documented": "2026-12-04",
+    "updated": "2026-12-04"
+  },
+  "poseidon-levitated-water-droplets": {
+    "documented": "2026-12-06",
+    "updated": "2026-12-06"
+  },
+  "poseidon-maasi-documentation": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "poseidon-microscopy-field-guide": {
+    "documented": "2026-12-03",
+    "updated": "2026-12-03"
+  },
+  "poseidon-protein-crystal-structures": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "poseidon-robotic-intestine": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "poseidon-syringegui-inspiration": {
+    "documented": "2026-12-01",
+    "updated": "2026-12-02"
+  },
+  "seqspec-biodiversity-cell-atlas": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "seqspec-caltech-training": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "seqspec-cutseq-adapter-catalog": {
+    "documented": "2026-12-04",
+    "updated": "2026-12-04"
+  },
+  "seqspec-dogme-fastq": {
+    "documented": "2026-12-02",
+    "updated": "2026-12-02"
+  },
+  "seqspec-igvf-standard": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "seqspec-snm3c-read-layout": {
+    "documented": "2026-12-04",
+    "updated": "2026-12-04"
+  },
+  "swabseq-ucla-testing": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "voyager-bioconductor-teaching": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-03"
+  },
+  "voyager-csama-cell-density": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "voyager-glioblastoma": {
+    "documented": "2026-11-28",
+    "updated": "2026-12-02"
+  },
+  "voyager-human-hypothalamus": {
+    "documented": "2026-12-03",
+    "updated": "2026-12-03"
+  },
+  "voyager-imaging-platform-comparison": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "voyager-microglia-expression-patterns": {
+    "documented": "2026-11-30",
+    "updated": "2026-12-02"
+  },
+  "voyager-pasta-breast-tumor-receptors": {
+    "documented": "2026-12-09",
+    "updated": "2026-12-09"
+  },
+  "voyager-spatm-tumor-coexpression": {
+    "documented": "2026-11-29",
+    "updated": "2026-12-02"
+  },
+  "voyager-tumor-immune-neighborhoods": {
+    "documented": "2026-12-03",
+    "updated": "2026-12-03"
+  }
+}

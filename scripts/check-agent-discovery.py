@@ -3,6 +3,8 @@
 
 import argparse
 import json
+import re
+from collections import defaultdict
 from html.parser import HTMLParser
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -65,11 +67,22 @@ def check(origin):
     assert {u for u in impact_page.links if u.startswith("/impact/")} == set(impacts)
     assert {u for u in Page(get("/software", "text/html")).links if u.startswith("/software/")} == set(software)
     sitemap = ElementTree.fromstring(get("/sitemap.xml", "application/xml"))
-    listed = {path(node.text) for node in sitemap.findall(".//{*}loc")}
-    assert (works.keys() | impacts.keys() | questions.keys() | software.keys() | {"/tools.html", "/questions.html"}) <= listed
+    children = {path(node.text) for node in sitemap.findall(".//{*}loc")}
+    assert children == {"/sitemap-curated.xml", "/sitemap-graph.xml"}
+    curated, graph = [
+        {path(n.text) for n in ElementTree.fromstring(get("/sitemap-" + name + ".xml",
+            "application/xml")).findall("{*}url/{*}loc")} for name in ("curated", "graph")]
+    assert not curated & graph
+    assert (works.keys() | impacts.keys() | questions.keys() | software.keys() | {"/tools.html", "/questions.html"}) <= curated
 
     figure_count = 0
     linked_impacts = set()
+    linked_questions = set()
+    forward, reverse = defaultdict(set), defaultdict(set)
+    image_ns = "{http://www.google.com/schemas/sitemap-image/1.1}"
+    mapped_images = {path(e.text) for e in ElementTree.fromstring(
+        get("/sitemap-curated.xml", "application/xml")).iter(image_ns + "loc")}
+    curation = {}
     for item in [*works.values(), *impacts.values(), *questions.values()]:
         url = path(item["url"])
         human = Page(get(url, "text/html"))
@@ -84,10 +97,22 @@ def check(origin):
             for source in metadata["sources"]:
                 assert source["url"] in human.links, (url, source)
             assert any(h in works for h in human.links), url
+            for w in metadata["related_works"]:
+                assert path(w["url"]) in human.links, (url, w)
+                forward[path(w["url"])].add(url)
+            if item["kind"] == "impact":
+                curation[url] = metadata["updated"]
+                assert metadata["documented"] <= metadata["updated"], url
         else:
             linked_impacts.update(h for h in human.links if h in impacts)
+            linked_questions.update(h for h in human.links if h in questions)
+            for k in ("questions", "impacts"):
+                for related in metadata.get(k, []):
+                    assert path(related["url"]) in human.links, (url, related)
+                    reverse[url].add(path(related["url"]))
             for figure in metadata.get("figures", []):
                 assert path(figure["url"]) in human.links and figure["source_url"] in human.links, url
+                assert path(figure["url"]) in mapped_images, figure["url"]
                 image = Request(origin.rstrip("/") + path(figure["url"]), method="HEAD")
                 with urlopen(image, timeout=10) as asset:
                     assert asset.headers.get_content_maintype() == "image", figure["url"]
@@ -95,6 +120,27 @@ def check(origin):
     # Every case with an authored Work should also be reachable in reverse,
     # including cases with multiple related papers.
     assert linked_impacts == impacts.keys(), set(impacts) - linked_impacts
+    assert linked_questions == questions.keys(), set(questions) - linked_questions
+    assert forward == reverse
+    feed = ElementTree.fromstring(get("/impact.atom", "application/atom+xml"))
+    updated = []
+    for entry in feed.findall("{*}entry"):
+        url = path(entry.findtext("{*}id"))
+        stamp = entry.findtext("{*}updated")[:10]
+        assert curation[url] == stamp, url
+        updated.append(stamp)
+    assert updated and updated == sorted(updated, reverse=True)
+    posts = catalog(kind="post")
+    for url in posts:
+        html = get(url, "text/html")
+        schema = next(data for text in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                      if (data := json.loads(text)).get("@type") == "BlogPosting")
+        record = json.loads(get(url, "application/json"))["object"]
+        assert [a["name"] for a in schema["author"]] == record["metadata"]["authors"], url
+        assert schema["datePublished"] == record["metadata"]["date"] and path(schema["@id"]) == url
+        assert schema.get("image", []) == record["metadata"]["images"]
+        assert {"application/json", "text/markdown"} <= {a.get("type") for a in Page(html).metadata}
+        assert record["text"] in get(url, "text/markdown") and 'property="og:image"' in html, url
     for url in software:
         html = get(url, "text/html")
         assert "SoftwareSourceCode" in html and "<h1" in html and "Loading indexed object" not in html, url
@@ -104,7 +150,8 @@ def check(origin):
     assert "https://github.com/sbooeshaghi/seqcheck" in markdown and "btae168" in markdown
     assert "/software/seqspec" in Page(get("/tools.html", "text/html")).links
     print(f"Verified {len(works)} authored Works, {len(impacts)} impact permalinks, {len(questions)} questions, "
-          f"{figure_count} Work figures, {len(software)} software records, sitemap coverage, and the searchable tools guide.")
+          f"{figure_count} Work figures, {len(software)} software records and {len(posts)} essays, "
+          "including reciprocal links, source captions, sitemaps, the impact feed, and article metadata.")
 
 
 if __name__ == "__main__":

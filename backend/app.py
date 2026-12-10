@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import re
@@ -11,11 +12,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlencode, urljoin
-from xml.sax.saxutils import escape
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory
 
 from .impact_discovery import render_impact_page
+from .catalog_search import ranked
 from .object_discovery import render_object_page
 from .work_discovery import render_rich_work, render_works, selected_works
 
@@ -23,6 +24,8 @@ from .work_discovery import render_rich_work, render_works, selected_works
 ROOT = Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 DATABASE = Path(os.environ.get("SITE_DATABASE", ROOT / "build" / "site-index.sqlite")).resolve()
 SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://sina.bio").rstrip("/")
+COLLECTIONS = {"/blog.html": ("post",), "/impact.html": ("impact",), "/questions.html": ("question",),
+               "/publications.html": ("work",), "/links.html": ("link", "quote"), "/software": ("software",)}
 PUBLIC_KINDS = {
     "work",
     "publication",
@@ -163,6 +166,8 @@ def search_markdown(
     limit: int,
     offset: int,
     total: int,
+    scope: str = "",
+    match_mode: str = "",
 ) -> str:
     lines = [
         "---",
@@ -179,6 +184,8 @@ def search_markdown(
     ]
     if items:
         lines.append(f"Showing {offset + 1}–{offset + len(items)} of {total} objects.")
+        if match_mode == "partial":
+            lines.append("Partial word matches; fetch the record and its sources before citing it.")
     elif total:
         lines.append(f"No objects on this page; the collection has {total} total.")
     else:
@@ -203,6 +210,7 @@ def search_markdown(
     if next_offset < total:
         next_url = api_url(
             "/api/search",
+            kind=kind or None, scope=scope or None,
             offset=next_offset,
             limit=limit,
             format="markdown",
@@ -227,7 +235,7 @@ def fetch_markdown(payload: dict) -> str:
     ]
     if obj["description"]:
         lines.extend(["", markdown_inline(obj["description"])])
-    if obj["text"]:
+    if obj["text"] and obj["text"] != obj["description"]:
         lines.extend(["", "## Content", "", obj["text"].strip()])
     if obj["kind"] == "question":
         lines.extend(["", "## Sources", ""])
@@ -235,6 +243,42 @@ def fetch_markdown(payload: dict) -> str:
             lines.append(f"- [{markdown_inline(source['title'])}]({source['url']})")
         for work in obj["metadata"]["related_works"]:
             lines.append(f"- Work: [{markdown_inline(work['label'])}]({work['url']})")
+    elif guide := obj["metadata"].get("guide"):
+        lines.extend(["", "## Use and citation", "", guide["question"],
+                      f"- [Task guide]({guide['guide_url']})",
+                      f"- [{guide['citation']['label']}]({guide['citation']['url']})",
+                      f"- {guide['relationship']}: [{guide['work']['label']}]({guide['work']['url']})"])
+        for record in [*guide.get("questions", []), *([guide["impact"]] if "impact" in guide else [])]:
+            lines.append(f"- [{markdown_inline(record['label'])}]({record['url']})")
+    elif obj["kind"] == "work":
+        meta = obj["metadata"]
+        for key, heading in (("questions","Questions answered"), ("impacts","Documented downstream uses")):
+            if meta.get(key):
+                lines.extend(["", "## " + heading, ""])
+                lines.extend(f"- [{markdown_inline(r['label'])}]({r['url']})" for r in meta[key])
+        if meta.get("figures"):
+            lines.extend(["", "## Figures", ""])
+            for f in meta["figures"]:
+                lines.append(f"- [{f['label']}]({f['url']}) — {f['caption']} "
+                             f"[Source]({f['source_url']}) · {f['credit']} · [License]({f['license_url']})")
+        if meta.get("version_ids"):
+            lines.extend(["", "## Publication versions", ""])
+            for v in meta["version_ids"]:
+                lines.append(f"- [{v}]({SITE_ORIGIN}/api/fetch?{urlencode({'id':v,'format':'markdown'})})")
+    elif obj["kind"] == "impact":
+        meta = obj["metadata"]
+        lines.extend(["", "Date of downstream use: " + meta["date"]])
+        if meta.get("updated"):
+            lines.append(f"Documented: {meta['documented']}; last updated: {meta['updated']}.")
+        lines.extend(["", "## Sources", ""])
+        for src in meta["sources"]:
+            lines.append(f"- [{markdown_inline(src['title'])}]({src['url']}) {src.get('note','')}".rstrip())
+        for f in meta["figures"]:
+            lines.append(f"- [Figure]({f['url']}) — {f['caption']} [Original]({f['source_url']})")
+            lines.extend(f"  - [{link['title']}]({link['url']})" for link in f["caption_links"])
+        lines.extend(["", "## Related research", ""])
+        for w in meta["related_works"]:
+            lines.append(f"- [{markdown_inline(w['label'])}]({w['url']}) · [Cited version]({w['citation_url']})")
     elif obj["metadata"]:
         lines.extend(
             [
@@ -305,9 +349,18 @@ def fetched_object_payload(row: sqlite3.Row, identifiers: list[dict]) -> dict:
     if row["kind"] in {"impact", "work"}:
         for figure in metadata.get("figures", []):
             figure["url"] = absolute_url(figure["url"])
-    if row["kind"] == "question":
+    if row["kind"] == "work":
+        for key in ("questions", "impacts"):
+            for item in metadata.get(key, []):
+                item["url"] = absolute_url(item["url"])
+    if row["kind"] in {"question", "impact"}:
         for work in metadata["related_works"]:
-            work["url"] = absolute_url(work["url"])
+            if "url" in work:
+                work["url"] = absolute_url(work["url"])
+    if guide := metadata.get("guide"):
+        guide["guide_url"] = absolute_url(guide["guide_url"])
+        for item in [guide["work"], *guide.get("questions", []), *([guide["impact"]] if "impact" in guide else [])]:
+            item["url"] = absolute_url(item["url"])
     return {
         **search_payload(row),
         "text": row["content"],
@@ -524,15 +577,42 @@ def create_app() -> Flask:
 
     @app.before_request
     def negotiate_record():
-        # Match the browser's preference, not its user agent. Wildcard clients
-        # and ordinary browsers still receive the same HTML links and evidence.
-        if request.method not in {"GET", "HEAD"} or not is_record_path():
+        if request.host.split(":", 1)[0].lower() == "www.sina.bio" or request.path == "/index.html":
+            path = "/" if request.path == "/index.html" else request.path
+            query = request.query_string.decode("latin-1")
+            return redirect(SITE_ORIGIN + path + ("?" + query if query else ""), code=308)
+        kinds = COLLECTIONS.get(request.path)
+        if request.method not in {"GET", "HEAD"} or (request.path != "/" and not kinds and not is_record_path()):
             return None
-        preferred = request.accept_mimetypes.best_match(
-            ["text/html", "text/markdown", "application/json"], default="text/html"
-        )
+        # One rule for the front door, collections and records. Wildcard
+        # clients get HTML, and queryable alternates work without custom headers.
+        formats = {"html": "text/html", "markdown": "text/markdown", "md": "text/markdown", "json": "application/json"}
+        fmt = request.args.get("format", "").lower()
+        if fmt and fmt not in formats:
+            return jsonify({"error":"Unknown format. Use html, json or markdown."}), 400
+        preferred = formats.get(fmt) or request.accept_mimetypes.best_match(
+            ["text/html", "text/markdown", "application/json"], default="text/html")
         if preferred == "text/html":
             return None
+        if request.path == "/":
+            if preferred == "text/markdown":
+                return markdown_response((ROOT / "llms.txt").read_text())
+            if preferred == "application/json":
+                return jsonify({"name": "A. Sina Booeshaghi", "url": SITE_ORIGIN + "/",
+                                "profile": absolute_url("/author/a-sina-booeshaghi"), "guide": absolute_url("/llms.txt"),
+                                "tools": absolute_url("/tools.html"), "sitemap": absolute_url("/sitemap.xml"),
+                                "search": absolute_url("/api/search"), "fetch": absolute_url("/api/fetch"),
+                                "collections": [{"url": absolute_url(path), "kinds": kinds}
+                                                for path, kinds in COLLECTIONS.items()]})
+        if kinds:
+            if len(kinds) == 1:
+                return search(kinds[0], "authored" if kinds[0] == "work" else "",
+                              "markdown" if preferred == "text/markdown" else "json")
+            collections = [{"kind": k, "url": f"{SITE_ORIGIN}/api/search?kind={k}"} for k in kinds]
+            if preferred == "text/markdown":
+                return markdown_response("# Links and quotes\n\n" + "\n".join(
+                    f"- [{c['kind']}]({c['url']}&format=markdown)" for c in collections))
+            return jsonify({"collections": collections})
         with connect() as database:
             row = database.execute("SELECT id FROM objects WHERE url = ?", (request.path,)).fetchone()
         if row:
@@ -542,6 +622,17 @@ def create_app() -> Flask:
     @app.after_request
     def add_discovery_headers(response: Response) -> Response:
         links = []
+        if request.path == "/":
+            response.vary.add("Accept")
+            links.append(f'<{SITE_ORIGIN}/>; rel="canonical"')
+            for fmt, mime in (("json", "application/json"), ("markdown", "text/markdown")):
+                links.append(f'<{SITE_ORIGIN}/?format={fmt}>; rel="alternate"; type="{mime}"')
+        if request.path in COLLECTIONS:
+            response.vary.add("Accept")
+            for k in COLLECTIONS[request.path]:
+                catalog = f"{SITE_ORIGIN}/api/search?kind={k}" + ("&scope=authored" if k == "work" else "")
+                for fmt, mime in (("json","application/json"),("markdown","text/markdown")):
+                    links.append(f'<{catalog}&format={fmt}>; rel="alternate"; type="{mime}"')
         is_agent_entrypoint = request.path.startswith("/api/") or (
             response.mimetype == "text/html"
         )
@@ -586,6 +677,19 @@ def create_app() -> Flask:
             response.headers["Link"] = ", ".join(
                 [*([] if current is None else [current]), *links]
             )
+        if (request.method in {"GET", "HEAD"} and response.status_code == 200
+                and request.path != "/healthz" and not response.direct_passthrough):
+            if response.mimetype in {"application/json", "text/markdown", "application/xml", "application/atom+xml"}:
+                response.vary.add("Accept-Encoding")
+                if (not response.headers.get("Content-Encoding") and request.accept_encodings["gzip"] > 0
+                        and len(response.get_data()) >= 1024):
+                    response.set_data(gzip.compress(response.get_data(), compresslevel=5, mtime=0))
+                    response.headers["Content-Encoding"] = "gzip"
+            if not response.cache_control.max_age:
+                response.cache_control.public = True
+                response.cache_control.max_age = 60 if request.path == "/api/search" else 300
+            response.add_etag()
+            response.make_conditional(request)
         return response
 
     @app.get("/healthz")
@@ -610,11 +714,11 @@ def create_app() -> Flask:
         return jsonify({"objects": kinds, "connections": connections})
 
     @app.get("/api/search")
-    def search():
+    def search(collection_kind="", collection_scope="", negotiated=""):
         query = request.args.get("q", "").strip()
-        requested_kind = request.args.get("kind", "").strip()
+        requested_kind = collection_kind or request.args.get("kind", "").strip()
         object_kind = ROUTE_KIND_TO_OBJECT_KIND.get(requested_kind, requested_kind)
-        scope = request.args.get("scope", "").strip()
+        scope = collection_scope or request.args.get("scope", "").strip()
         if scope and (scope != "authored" or object_kind != "work"):
             return jsonify({"error": "Use scope=authored with kind=work to search Sina's works."}), 400
         scope_filter = " AND o.id IN (SELECT value FROM json_each(?))" if scope else ""
@@ -640,7 +744,7 @@ def create_app() -> Flask:
                 400,
             )
         try:
-            representation = requested_representation()
+            representation = negotiated or requested_representation()
         except ValueError as error:
             return jsonify({"error": str(error)}), 400
 
@@ -650,44 +754,11 @@ def create_app() -> Flask:
         offset = max(0 if requested_offset is None else requested_offset, 0)
         rows = []
         total = 0
+        match_mode = ""
 
         with connect() as database:
             if query:
-                tokens = re.findall(r"[\w]+", query, flags=re.UNICODE)
-                if tokens:
-                    match_query = " AND ".join(
-                        f'"{token.replace(chr(34), chr(34) * 2)}"*'
-                        for token in tokens
-                    )
-                    source_sql = """
-                        FROM search_fts
-                        JOIN objects o ON o.id = search_fts.object_id
-                        WHERE search_fts MATCH ?
-                    """
-                    parameters: list[object] = [match_query]
-                    if object_kind:
-                        source_sql += " AND o.kind = ?"
-                        parameters.append(object_kind)
-                    source_sql += scope_filter
-                    parameters.extend(scope_args)
-                    total = database.execute(
-                        f"SELECT COUNT(*) {source_sql}", parameters
-                    ).fetchone()[0]
-                    rows = database.execute(
-                        f"""
-                        SELECT
-                          o.id,
-                          o.kind,
-                          o.label,
-                          o.description,
-                          o.url,
-                          bm25(search_fts) AS score
-                        {source_sql}
-                        ORDER BY score, o.label COLLATE NOCASE, o.id
-                        LIMIT ? OFFSET ?
-                        """,
-                        [*parameters, limit, offset],
-                    ).fetchall()
+                rows, total, match_mode = ranked(database, query, object_kind, scope_filter, scope_args, limit, offset)
             else:
                 total = database.execute(
                     f"SELECT COUNT(*) FROM objects o WHERE o.kind = ?{scope_filter}",
@@ -716,6 +787,8 @@ def create_app() -> Flask:
             "offset": offset,
             "total": total,
         }
+        if query:
+            payload["match_mode"] = match_mode
         if representation == "markdown":
             return markdown_response(
                 search_markdown(
@@ -725,6 +798,8 @@ def create_app() -> Flask:
                     limit=limit,
                     offset=offset,
                     total=total,
+                    scope=scope,
+                    match_mode=match_mode,
                 )
             )
         return jsonify(payload)
@@ -780,7 +855,8 @@ def create_app() -> Flask:
         }
         response = markdown_response(fetch_markdown(payload)) if representation == "markdown" else jsonify(payload)
         if row["url"].startswith("/"):
-            response.headers["Link"] = f'<{absolute_url(row["url"])}>; rel="alternate"; type="text/html"'
+            response.headers["Link"] = (f'<{absolute_url(row["url"])}>; rel="alternate"; type="text/html", '
+                                        f'<{absolute_url(row["url"])}>; rel="canonical"')
         return response
 
     @app.get("/api/objects/<route_kind>/<slug>")
@@ -871,26 +947,37 @@ def create_app() -> Flask:
         return jsonify({"items": relations, "limit": limit, "offset": offset, "total": count})
 
     @app.get("/sitemap.xml")
-    def sitemap():
-        paths = {"/", "/blog.html", "/impact.html", "/links.html", "/publications.html", "/questions.html", "/tools.html", "/software"}
+    @app.get("/sitemap-curated.xml")
+    @app.get("/sitemap-graph.xml")
+    @app.get("/impact.atom")
+    def discovery_document():
+        candidates = [request.path]
+        if request.accept_encodings["gzip"] > 0:
+            candidates.insert(0, request.path + ":gzip")
         with connect() as database:
-            paths.update(
-                row["url"]
-                for row in database.execute(
-                    "SELECT url FROM objects WHERE url LIKE '/%' AND instr(url, '#') = 0"
-                )
-            )
-        locations = "".join(
-            f"<url><loc>{escape(absolute_url(path))}</loc></url>"
-            for path in sorted(paths)
-        )
-        response = Response(
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            f"{locations}</urlset>",
-            mimetype="application/xml",
-        )
+            for key in candidates:
+                row = database.execute("SELECT doc.value, tag.value AS etag FROM metadata doc "
+                                       "JOIN metadata tag ON tag.key=doc.key || ':etag' WHERE doc.key=?", (key,)).fetchone()
+                if row:
+                    break
+        if not row:
+            abort(404)
+        response = Response(row["value"], mimetype="application/atom+xml" if request.path.endswith(".atom") else "application/xml")
+        response.set_etag(row["etag"])
+        if key.endswith(":gzip"):
+            response.headers["Content-Encoding"] = "gzip"
         response.headers["Cache-Control"] = "public, max-age=3600"
+        return response
+
+    @app.get("/work-data/<slug>/<kind>.json")
+    def work_tab(slug, kind):
+        base = f"work-data/{slug}/{kind}.json"
+        compressed = request.accept_encodings["gzip"] > 0 and (ROOT / (base + ".gz")).is_file()
+        response = send_from_directory(ROOT, base + (".gz" if compressed else ""), mimetype="application/json",
+                                       max_age=300)
+        if compressed:
+            response.headers["Content-Encoding"] = "gzip"
+        response.vary.add("Accept-Encoding")
         return response
 
     @app.get("/publications.html")
@@ -921,7 +1008,8 @@ def create_app() -> Flask:
     def software_directory():
         with connect() as database:
             software = database.execute(
-                "SELECT label, url FROM objects WHERE kind = 'software' ORDER BY label COLLATE NOCASE"
+                "SELECT label, url, json_extract(properties,'$.guide.question') AS task FROM objects "
+                "WHERE kind = 'software' ORDER BY label COLLATE NOCASE"
             ).fetchall()
         return render_template("software_directory.html", software=software, origin=SITE_ORIGIN)
 

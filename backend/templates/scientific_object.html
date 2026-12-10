@@ -41,7 +41,7 @@
           <p><strong>Cite this version:</strong>
             {% if authors %}{{ authors[:8] | join(', ') }}{% if authors|length > 8 %} and {{ authors|length - 8 }} others{% endif %}. {% endif %}{{ note }}</p>
           {% endif %}
-          {% if description %}<p>{{ description }}</p>{% endif %}
+          {% if description and not guide %}<p>{{ description }}</p>{% endif %}
           {% if links %}<div class="relation-identifiers study-object-identifiers">
             {% for link in links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
           </div>{% endif %}
@@ -51,6 +51,14 @@
           <div><dt>Kinds</dt><dd>{{ counts | length }}</dd></div>
         </dl>
       </section>
+      {% if guide %}<section class="relationship-list-panel">
+        <h2>{{ guide.question }}</h2><p>{{ description }}</p>
+        <p><a href="{{ guide.guide_url }}">How to use this tool</a> ·
+          <a href="{{ guide.citation.url }}">{{ guide.citation.label }}</a></p>
+        <p>{{ guide.relationship }}: <a href="{{ guide.work.url }}">{{ guide.work.label }}</a>.</p>
+        {% for q in research_questions %}<p><a href="{{ q.url }}">{{ q.label }}</a></p>{% endfor %}
+        {% if downstream %}<p>Documented downstream use: <a href="{{ downstream.url }}">{{ downstream.label }}</a>.</p>{% endif %}
+      </section>{% endif %}
       {% if context_links %}
       <section class="relationship-list-panel">
         <h2>{% if kind == 'work' %}Citable versions{% elif kind == 'publication' %}Version of{% else %}Indexed in{% endif %}</h2>

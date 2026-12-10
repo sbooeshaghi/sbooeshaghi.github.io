@@ -1,7 +1,9 @@
 <VirtualHost *:80>
     ServerName sina.bio
     ServerAlias www.sina.bio
-    Redirect permanent / https://sina.bio/
+    RewriteEngine On
+    RewriteRule ^/?index\.html$ https://sina.bio/ [R=301,L]
+    RewriteRule ^ https://sina.bio%{REQUEST_URI} [R=301,L,NE]
 </VirtualHost>
 
 <VirtualHost *:443>
@@ -9,6 +11,10 @@
     ServerAlias www.sina.bio
 
     ProxyRequests Off
+    RewriteEngine On
+    RewriteRule ^/?index\.html$ https://sina.bio/ [R=301,L]
+    RewriteCond %{HTTP_HOST} ^www\.sina\.bio(?::[0-9]+)?$ [NC]
+    RewriteRule ^ https://sina.bio%{REQUEST_URI} [R=301,L,NE]
     ProxyPreserveHost On
     RequestHeader set X-Forwarded-Proto "https"
     ProxyPass / http://127.0.0.1:8780/ connectiontimeout=5 timeout=30

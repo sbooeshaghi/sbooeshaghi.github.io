@@ -27,7 +27,7 @@
   </head>
   <body>
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <a href="../blog.html">Blog</a>
       <span aria-hidden="true">/</span>
@@ -65,12 +65,15 @@
       </p>
 
       <figure class="post-figure">
+        <a href="figures/four_panel_figure.png" aria-label="Open original Figure 1"><picture>
+        <source type="image/webp" srcset="figures/four_panel_figure-640.webp 640w, figures/four_panel_figure-1200.webp 1200w" sizes="(max-width: 850px) 94vw, 800px">
         <img
           src="figures/four_panel_figure.png"
+          decoding="async" loading="lazy"
           alt="The 2023 and 2026 Costco hot dogs before and after dog-based registration. The blue line marks the 8-inch sausage; cyan and magenta guides trace the two bun halves and mark their widths."
           width="2772"
           height="2260"
-        />
+        /></picture></a>
         <figcaption>
           Figure 1: Costco hot dogs photographed in 2023 and 2026, before and after scaling to the same 8-inch reference line. The blue line marks the 8-inch tip-to-tip reference. Cyan and magenta outlines trace the two bun halves; the vertical bars mark their separate visible widths.
         </figcaption>

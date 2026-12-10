@@ -11,13 +11,16 @@
     label: "Figures",
   });
   const connections = data.connections || [];
+  const loaded = new Set();
+  const pending = new Map();
+  let wantedObject = "";
   const sourceConnections = new Map(
     connections
       .filter((connection) => connection.type === "sources" && connection.objectId)
       .map((connection) => [connection.objectId, connection])
   );
   let selectedType = window.location.hash === "#figures" ? "figures" : (
-    relationTypes.find((type) => connections.some((connection) => connection.type === type.id))
+    relationTypes.find((type) => data.counts?.[type.id] || connections.some((connection) => connection.type === type.id))
       ?.id || relationTypes[0]?.id || ""
   );
   let selectedId = connections.find((connection) => connection.type === selectedType)?.id || "";
@@ -116,9 +119,9 @@
   function renderTabs() {
     relationTabs.innerHTML = relationTypes
       .map((type) => {
-        const count = type.id === "figures"
+        const count = data.counts?.[type.id] ?? (type.id === "figures"
           ? figures?.length
-          : connections.filter((connection) => connection.type === type.id).length;
+          : connections.filter((connection) => connection.type === type.id).length);
         const selected = type.id === selectedType;
         return `
           <button
@@ -141,9 +144,10 @@
     });
   }
 
-  function selectTab(type, focus = false) {
+  function selectTab(type, focus = false, target = "") {
     selectedType = type;
-    selectedId = visibleConnections()[0]?.id || "";
+    wantedObject = target;
+    selectedId = (visibleConnections().find(c => c.objectId === target || c.id === target) || visibleConnections()[0])?.id || "";
     if (type === "figures" && window.location.hash !== "#figures") {
       window.history.replaceState(null, "", "#figures");
     } else if (type !== "figures" && window.location.hash === "#figures") {
@@ -163,18 +167,15 @@
         selectTab("figures", true);
       });
       if (!figureRequest && !figureLoadFailed) {
-        figureRequest = fetch("../db/work-figures.json")
+        figureRequest = fetch(data.base ? data.base + "figures.json" : "../db/work-figures.json")
           .then((response) => {
             if (!response.ok) throw new Error("Figure manifest unavailable");
             return response.json();
           })
           .then((manifest) => {
-            if (manifest.schema_version !== "work-figures-v1") throw new Error("Unknown figure manifest");
-            figures = manifest.works[data.work.id] || [];
-            const count = document.createElement("span");
-            count.className = "relation-tab-count";
-            count.textContent = figures.length;
-            relationTabs.querySelector('[data-relation-type="figures"]')?.append(count);
+            if (!data.base && manifest.schema_version !== "work-figures-v1") throw new Error("Unknown figure manifest");
+            figures = data.base ? manifest : manifest.works[data.work.id] || [];
+            renderTabs();
           })
           .catch(() => { figureLoadFailed = true; })
           .finally(() => {
@@ -301,15 +302,7 @@
       .join("");
     supportingClaimList.querySelectorAll("[data-supporting-claim-id]").forEach((button) => {
       button.addEventListener("click", () => {
-        const claim = connections.find(
-          (candidate) =>
-            candidate.type === "claims" && candidate.objectId === button.dataset.supportingClaimId
-        );
-        if (!claim) return;
-        selectedType = "claims";
-        selectedId = claim.id;
-        render();
-        document.getElementById(`relation-card-${selectedId}`)?.focus({ preventScroll: true });
+        selectTab("claims", true, button.dataset.supportingClaimId);
       });
     });
     versionCitation.hidden = !(connection.type === "versions" && connection.bibtex);
@@ -329,10 +322,7 @@
     evidenceRows.querySelectorAll("[data-source-relation-id]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
-        selectedType = "sources";
-        selectedId = link.dataset.sourceRelationId;
-        render();
-        document.getElementById(`relation-card-${selectedId}`)?.focus({ preventScroll: true });
+        selectTab("sources", true, link.dataset.sourceRelationId);
       });
     });
     evidenceDetails.hidden = isResult;
@@ -345,6 +335,29 @@
     renderTabs();
     if (showingFigures) {
       renderFigures();
+    } else if (data.base && !loaded.has(selectedType)) {
+      const type = selectedType;
+      relationDetail.hidden = true;
+      relationList.innerHTML = '<p role="status">Loading records…</p>';
+      if (!pending.has(type)) {
+        pending.set(type, fetch(data.base + type + ".json").then(r => {
+          if (!r.ok) throw new Error("Missing relation records");
+          return r.json();
+        }).then(payload => {
+          connections.push(...payload.connections);
+          for (const c of payload.sources) sourceConnections.set(c.objectId, c);
+          loaded.add(type);
+          if (type === selectedType) {
+            selectedId = (visibleConnections().find(c => c.id === wantedObject || c.objectId === wantedObject)
+                          || visibleConnections()[0])?.id || "";
+            render();
+          }
+        }).catch(() => {
+          if (type !== selectedType) return;
+          relationList.innerHTML = '<p role="status">Records could not be loaded. <button type="button">Try again</button></p>';
+          relationList.querySelector("button").addEventListener("click", render);
+        }).finally(() => pending.delete(type)));
+      }
     } else {
       renderList();
       renderDetail();

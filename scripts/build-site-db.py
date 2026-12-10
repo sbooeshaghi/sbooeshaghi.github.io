@@ -4,17 +4,22 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
 import sqlite3
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree.ElementTree import Element, TreeBuilder
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from discovery_export import documents, enrich_catalog
 
 
 ROUTE_KINDS = {
@@ -301,6 +306,57 @@ def markdown_body(value: str) -> str:
     return value[match.end() :].strip() if match else value.strip()
 
 
+def public_href(base, href):
+    url = urljoin(base, (href or "").strip())
+    parts = urlsplit(url)
+    if parts.hostname == "www.google.com" and parts.path == "/url":
+        url = parse_qs(parts.query).get("q", [url])[0]
+    return url if urlsplit(url).scheme in {"https", "http", "mailto"} else ""
+
+
+class PostMarkdown(VisibleTextParser):
+    """Keep the targets and captions, not just the text, of HTML-only essays."""
+    def __init__(self, base):
+        super().__init__()
+        self.base = base
+        self.anchor = ""
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self.skipped_depth:
+            return
+        fields = dict(attrs)
+        if tag == "a" and fields.get("href"):
+            self.anchor = public_href(self.base, fields["href"])
+            if self.anchor:
+                self.parts.append("[")
+                self.anchor_start = len(self.parts)
+        if tag == "img" and fields.get("src"):
+            url = public_href(self.base, fields["src"])
+            if url:
+                self.images.append(url)
+                self.parts.append(f"![{fields.get('alt') or 'Figure'}](<{url}>)")
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor:
+            if not "".join(self.parts[self.anchor_start:]).strip():
+                self.parts.append("Source")
+            self.parts.append(f"](<{self.anchor}>)")
+            self.anchor = ""
+        super().handle_endtag(tag)
+
+
+def article_markdown(text, base):
+    # Preserve code examples and external destinations verbatim. Relative
+    # article assets must also resolve when read from /api/fetch.
+    def replace(match):
+        if match.group(1):
+            return match[0]
+        return "](" + public_href(base, match[2]) if match[2] else match[0]
+    return re.sub(r"(```[\s\S]*?```|`[^`\n]*`)|\]\(((?![a-zA-Z][\w+.-]*:)[^\s()<>]+)", replace, text)
+
+
 def public_file(site_root: Path, public_path: str) -> Path:
     relative = urlsplit(public_path).path.lstrip("/")
     candidate = (site_root / relative).resolve()
@@ -318,15 +374,18 @@ def published_post_objects(site_root: Path) -> list[dict]:
         html_path = public_file(site_root, path)
         if not html_path.is_file():
             raise ValueError(f"Published post is missing: {path}")
+        base = "https://sina.bio" + path
+        html = html_path.read_text()
+        text_parser = PostMarkdown(base)
+        text_parser.feed(html)
+        text_parser.close()
         markdown_path = html_path.with_suffix(".md")
         if markdown_path.is_file():
-            content = markdown_body(markdown_path.read_text())
-            content_type = "text/markdown"
+            content = article_markdown(markdown_body(markdown_path.read_text()), base)
         else:
-            text_parser = VisibleTextParser()
-            text_parser.feed(html_path.read_text())
             content = text_parser.text()
-            content_type = "text/plain"
+        byline = re.search(r"<p[^>]*>By ([^<&·]+)", html)
+        authors = byline[1].strip().split(" and ") if byline else []
         slug = html_path.stem
         objects.append(
             {
@@ -338,7 +397,9 @@ def published_post_objects(site_root: Path) -> list[dict]:
                 "url": path,
                 "properties": {
                     "date": post["date"],
-                    "content_type": content_type,
+                    "content_type": "text/markdown",
+                    "authors": authors,
+                    "images": list(dict.fromkeys(text_parser.images)),
                 },
                 "identifiers": [],
             }
@@ -739,6 +800,7 @@ CREATE TABLE routes (
 CREATE INDEX objects_kind_label_idx ON objects(kind, label COLLATE NOCASE, id);
 CREATE INDEX objects_url_idx ON objects(url);
 CREATE INDEX identifiers_lookup_idx ON identifiers(namespace, value);
+CREATE INDEX identifiers_value_idx ON identifiers(value COLLATE NOCASE, object_id);
 CREATE INDEX connections_source_idx ON connections(source_id);
 CREATE INDEX connections_target_idx ON connections(target_id);
 CREATE INDEX evidence_connection_idx ON evidence(connection_id);
@@ -808,6 +870,7 @@ def build(
     works = {obj["id"]: obj for obj in public_objects if obj["kind"] == "work"}
     content_objects = site_content_objects(site_root, graph_objects, works)
     public_objects.extend(content_objects)
+    enrich_catalog(site_root, public_objects, works)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = output_path.with_suffix(f"{output_path.suffix}.tmp")
@@ -816,6 +879,17 @@ def build(
     connection = sqlite3.connect(temporary_path)
     try:
         connection.executescript(SCHEMA)
+        authored = {
+            "work:" + slugify(item["title"].replace("&", " and "))
+            for item in (json.loads(catalog.read_text()) if catalog and catalog.is_file() else [])
+        }
+        for path, value in documents(public_objects, authored).items():
+            raw = value.encode()
+            assets = [(path, value), (path + ":etag", hashlib.sha256(raw).hexdigest())]
+            if len(raw) >= 1024:
+                encoded = gzip.compress(raw, compresslevel=6, mtime=0)
+                assets.extend([(path + ":gzip", encoded), (path + ":gzip:etag", hashlib.sha256(encoded).hexdigest())])
+            connection.executemany("INSERT INTO metadata VALUES (?, ?)", assets)
         connection.execute(
             "INSERT INTO metadata(key, value) VALUES (?, ?)",
             ("schema_version", "site-index-v2"),
@@ -927,7 +1001,7 @@ def build(
     temporary_path.replace(output_path)
     print(
         f"Built {output_path} with {len(public_objects)} objects "
-        f"({len(graph_objects)} scientific and {len(content_objects)} site content), "
+        f"({len(graph_objects)} scientific and {len(public_objects)-len(graph_objects)} site content), "
         f"{len(graph.get('connections', []))} connections, and {route_count} routes."
     )
 

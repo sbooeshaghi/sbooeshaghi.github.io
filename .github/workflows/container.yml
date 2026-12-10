@@ -37,6 +37,10 @@ jobs:
           curl --fail --silent \
             http://127.0.0.1:8780/work/a-machine-readable-specification-for-genomics-assays \
             | grep --quiet 'work-relations.js'
+      - name: Verify discovery against the running image
+        run: |
+          python3 scripts/check-discovery-tasks.py http://127.0.0.1:8780
+          python3 scripts/check-agent-discovery.py http://127.0.0.1:8780
       - name: Container logs
         if: always()
         run: docker logs sina-bio-test 2>/dev/null || true

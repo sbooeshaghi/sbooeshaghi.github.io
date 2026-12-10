@@ -245,13 +245,21 @@ def render_object_page(
     kind_label = KINDS[kind][0]
     canonical = origin.rstrip("/") + selected["path"]
     date = props.get("date") or props.get("year")
+    guide = props.get("guide") if kind == "software" else None
+    page_title = (f"{label}: {guide['purpose']}" if guide else
+                  f"{label}{' — ' + note if note else ''} | {kind_label}")
+    schema = _schema(kind, canonical, label, description, links, authors, date)
+    if guide:
+        schema["citation"] = guide["citation"]["url"]
     return render_template(
         "scientific_object.html", title=label, kind=kind, kind_label=kind_label,
-        description=description, page_title=f"{label}{' — ' + note if note else ''} | {kind_label} | Sina Booeshaghi",
+        description=description, page_title=page_title + " | Sina Booeshaghi",
         path=selected["path"], canonical=canonical,
         links=links, doi=doi, note=note, authors=authors, date=date,
-        schema=_schema(kind, canonical, label, description, links, authors, date),
-        context_links=versions, counts=counts, groups=groups, expanded=expanded,
+        schema=schema,
+        context_links=versions, counts=counts, groups=groups, expanded=expanded, guide=guide,
+        research_questions=guide.get("questions", []) if guide else [],
+        downstream=guide.get("impact") if guide else None,
         representations={fmt: "/api/fetch?" + urlencode({"id": selected["id"], "format": fmt})
                          for fmt in ("json", "markdown")},
     )

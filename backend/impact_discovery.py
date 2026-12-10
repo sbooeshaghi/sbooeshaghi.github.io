@@ -41,6 +41,7 @@ def render_impact_page(database: sqlite3.Connection, selected: sqlite3.Row, orig
         title=selected["label"],
         description=selected["description"],
         date=metadata["date"],
+        documented=metadata.get("documented"), updated=metadata.get("updated"),
         sources=metadata["sources"],
         figures=[
             {**figure, "caption_parts": linked_caption(figure)} for figure in metadata["figures"]

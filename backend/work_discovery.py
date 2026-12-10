@@ -76,25 +76,49 @@ def render_rich_work(database, selected, path, origin):
         SELECT o.url, json_extract(o.properties, '$.venue') AS venue,
                json_extract(o.properties, '$.date') AS date,
                json_extract(o.properties, '$.doi') AS doi, o.label, o.description
-        FROM objects o WHERE kind = 'publication' AND id IN (SELECT value FROM json_each(?))
-        ORDER BY date DESC, id
+        FROM json_each(?) ids CROSS JOIN objects o ON o.id=ids.value WHERE o.kind='publication'
+        ORDER BY date DESC, o.id
     """, parameters).fetchall()
     software = database.execute("""
         SELECT DISTINCT o.label, o.url FROM connections c JOIN objects o ON o.id = c.target_id
         WHERE o.kind = 'software' AND c.source_id IN (SELECT value FROM json_each(?))
-        ORDER BY o.label COLLATE NOCASE
-    """, parameters).fetchall()
-    impacts = database.execute("""
-        SELECT o.label, o.url FROM objects o, json_each(o.properties, '$.related_works') w
-        WHERE o.kind = 'impact' AND json_extract(w.value, '$.id') = ?
-        ORDER BY json_extract(o.properties, '$.date') DESC, o.id
-    """, (selected["id"],)).fetchall()
+        UNION SELECT label,url FROM objects WHERE kind='software'
+              AND json_extract(properties,'$.guide.work.id')=? AND json_extract(properties,'$.guide.method_work')=1
+        ORDER BY label COLLATE NOCASE
+    """, (*parameters, selected["id"])).fetchall()
+    questions = database.execute("""
+        SELECT o.label,o.description,o.url FROM json_each(?) ids CROSS JOIN objects o ON o.id=ids.value
+        ORDER BY json_extract(o.properties,'$.position'),o.id
+    """, (json.dumps([q["id"] for q in properties.get("questions", [])]),)).fetchall()
+    # Prefer the journal version over preprints and errata. Keep every excerpt
+    # attached to its own version rather than presenting it as an independent finding.
+    findings = []
+    for kind in ("result", "claim"):
+        row = database.execute("""
+            SELECT COALESCE(NULLIF(o.description,''),o.label) AS label,o.url,
+                   v.label AS version,v.url AS version_url FROM json_each(?) ids
+            CROSS JOIN objects v ON v.id=ids.value CROSS JOIN connections c ON c.source_id=v.id
+            CROSS JOIN objects o ON o.id=c.target_id WHERE o.kind=?
+            ORDER BY CASE WHEN lower(v.label) LIKE '%correction:%' THEN 2
+                      WHEN lower(COALESCE(json_extract(v.properties,'$.venue'),'')) LIKE '%rxiv%' THEN 1 ELSE 0 END,
+                     COALESCE(json_extract(o.properties,'$.result_position'),
+                              json_extract(o.properties,'$.claim_position'),10000),o.id LIMIT 1
+        """, (*parameters,kind)).fetchone()
+        if row:
+            findings.append(row)
+    impacts = properties.get("impacts", [])
     canonical = origin + selected["path"]
     api = "/api/fetch?" + urlencode({"id": selected["id"]})
-    head = render_template("work_discovery_head.html", canonical=canonical, api=api,
-                           title=selected["label"], description=selected["description"])
+    schema = {"@context":"https://schema.org", "@type":"CreativeWork", "@id":canonical, "url":canonical,
+              "name":selected["label"], "description":selected["description"]}
+    if versions:
+        schema["workExample"] = [{"@type":"ScholarlyArticle", "@id":origin + v["url"], "name":v["label"],
+                                  **({"sameAs":"https://doi.org/" + v["doi"]} if v["doi"] else {})}
+                                 for v in versions]
+    head = render_template("work_discovery_head.html", canonical=canonical, api=api, schema=schema)
     details = render_template("work_discovery_links.html", versions=versions, software=software,
-                              impacts=impacts, figures=properties.get("figures", []), api=api)
+                              impacts=impacts, figures=properties.get("figures", []), api=api,
+                              questions=questions, findings=findings)
     # Put links before the (sometimes large) embedded inspector JSON, so even
     # clients that read only the start of an article reach its citable records.
     marker = '<section class="relationship-inspector"'

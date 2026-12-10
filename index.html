@@ -28,6 +28,8 @@
     <title>Sina Booeshaghi</title>
     <link rel="canonical" href="https://sina.bio/" />
     <link rel="describedby" href="/llms.txt" type="text/plain" />
+    <link rel="alternate" href="/?format=json" type="application/json" />
+    <link rel="alternate" href="/?format=markdown" type="text/markdown" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"ProfilePage","url":"https://sina.bio/",
        "mainEntity":{"@type":"Person","@id":"https://sina.bio/author/a-sina-booeshaghi",
@@ -37,14 +39,16 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css" />
-    <!-- Academic Icons -->
+    <!-- Decorative icons: link labels render without waiting for two external stylesheets. -->
     <link
       rel="stylesheet"
+      media="print" onload="this.media='all'"
       href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
     />
     <!-- Font Awesome Icons -->
     <link
       rel="stylesheet"
+      media="print" onload="this.media='all'"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
       integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
       crossorigin="anonymous"
@@ -63,14 +67,15 @@
       <img
         src="img/3dscan-nobg.png"
         alt="3d scan of Sina's head using an xBox Kinect"
-        style="max-width: 150px; display: block; margin: auto"
+        width="558" height="447"
+        style="width: 150px; max-width: 100%; height: auto; display: block; margin: auto"
       />
       <div id="authorInfo">
         <!-- Credit Name -->
-        <h3 style="text-align: center">
+        <h1 style="text-align: center; font-size: 1.25rem">
           <a id="creditName" href="/author/a-sina-booeshaghi">A. Sina Booeshaghi</a>,
           <span id="degree">Ph.D.</span>
-        </h3>
+        </h1>
 
         <!-- Affiliation 0 -->
         <div id="affiliation_0" style="display: flex; justify-content: center">
@@ -166,7 +171,12 @@
           ><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Impact</a
         >
       </div>
-      <p class="discovery-links"><a href="/llms.txt">Agent guide and API</a></p>
+      <p class="discovery-links">Explore my work:
+        <a href="/software/seqcheck">check the layout of a sequencing library</a>,
+        <a href="/question/from-a-paper-to-raw-reads">find public sequencing data from a paper</a>, or
+        <a href="/impact/poseidon-protein-crystal-structures">see how another lab adapted Poseidon to study protein crystals</a>.
+      </p>
+      <p class="discovery-links"><a href="/tools.html">Tools by task</a> · <a href="/llms.txt">Agent guide and API</a></p>
       <div id="externalLinks">
         <a
           class="button external-link"

@@ -56,6 +56,7 @@ checkout contains unexplained changes.
 Build first so a failed build does not replace the running container:
 
 ```sh
+df -h .   # Check available build space first, especially on a shared host.
 docker compose config --quiet
 docker compose build --pull
 docker compose up --detach --no-build --wait --wait-timeout 60
@@ -84,12 +85,15 @@ curl --fail http://127.0.0.1:8780/work/a-machine-readable-specification-for-geno
 Enable the required modules once:
 
 ```sh
-sudo a2enmod proxy proxy_http headers ssl
+sudo a2enmod proxy proxy_http headers rewrite ssl
 ```
 
 Inspect the active `sina.bio` virtual host. Merge the proxy directives from
 `deploy/apache/sina.bio.conf.example` into that configuration; do not overwrite
 existing Certbot-managed TLS directives or unrelated virtual hosts.
+The example sends the HTTP and www aliases straight to the HTTPS apex, including
+`/index.html`. Check both aliases with a query string after merging the rules;
+an application rebuild alone does not change Apache's HTTP redirect.
 
 Validate before reloading:
 
@@ -106,6 +110,9 @@ Use `reload`, not `restart`, unless a restart is independently required.
 
 Repeat the clean-checkout, build, start, and health-check steps. Apache normally
 requires no change for application-only updates.
+Run the [discovery checks](agent-discovery.md) against the deployed site. If
+there is not enough space to keep the running image and its replacement, stop
+and agree on a cleanup or capacity plan; do not prune a shared Docker host.
 
 ## Rollback
 

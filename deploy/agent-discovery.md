@@ -12,6 +12,7 @@ URLs. It does not contact the downstream publishers.
 
 ```sh
 python3 scripts/check-agent-discovery.py http://127.0.0.1:18786
+python3 scripts/check-discovery-tasks.py http://127.0.0.1:18786
 ```
 
 The check paginates the collections, compares the catalog to HTML links and the
@@ -19,6 +20,43 @@ sitemap, verifies Work-to-impact links and primary source URLs, checks figure
 assets, and requests JSON and Markdown. Run the same check against the public
 origin after an approved deployment. The test follows the current snapshot;
 it does not assume fixed card or paper counts.
+
+The second check asks ten research questions without naming the researcher,
+site, or expected software. It records the rank of the canonical tool record
+in the unfiltered catalog; it also checks exact names, software-only search,
+and version-specific DOI lookup. Use `--report-only` on an earlier release.
+Do not paste benchmark queries into pages as keywords. Add new reader questions
+before tuning and rotate in unseen questions for external discovery tests.
+
+With Playwright and Chromium available, `node scripts/check-work-browser.cjs
+<origin>` additionally checks tab loading, claim-to-source navigation, BibTeX,
+figure display and mobile image selection. It blocks third-party requests.
+
+December 10, 2026 comparison (then-live service vs. unpublished preview on the
+same host): the intended tool ranked first for **0/10 vs. 10/10** unbranded API
+queries and **0/7 vs. 7/7** exact tool names. Across all 34 authored Works the
+median uncompressed HTML response was **355,823 vs. 12,781 bytes**. The 272
+deferred tab assets preserved all 12,632 original connection records and 171
+figures. These are reproducible on-site checks, not external search rankings,
+unique visits, or field measurements of browser performance.
+
+## Keep the evidence current
+
+The canonical tool pages use `db/tool-guides.json`. Keep one record per tool:
+the task, the answer, the repository, what to cite, and what the related Work
+actually established. Change the tool's `updated` date with substantive edits,
+not on each rebuild. Publication DOIs stay on their versions. Creating a
+public guide does not insert an assertion into the scientific graph.
+
+`metadata.date` on an impact is the downstream event date, sometimes known
+only to the month or year. `documented` and `updated` are dates of the site's
+record, not dates of adoption. With full Git history, update the ledger with
+`python3 scripts/update-impact-history.py --as-of YYYY-MM-DD` on the day of a
+substantive card edit. Commit it with the card; use `--check` against history.
+Docker builds consume the checked-in ledger and do not need Git. The root
+sitemap links separate curated and graph maps. Unknown modification dates are
+omitted. The curated map links hosted images to their credited pages; the
+Impact Atom feed lists the 40 most recently documented or revised cases.
 
 ## Three independent reader tasks
 
@@ -54,6 +92,14 @@ not search rankings or a comparison of model providers.
 - When updating resources under your control, link project documentation and
   repository citation metadata to canonical paper and tool pages. The blind
   searches reached these external sources first.
+
+For a release comparison, record the deploy SHA/date, then the query, exact
+page surfaced, whether the agent cited sina.bio or only an upstream source,
+and whether the citation actually supports its answer. In the owner-verified
+search dashboards, compare non-name queries, impressions, clicks, and cited
+URLs across equal time windows after indexing. Distinguish discovery of the
+science from discovery of the personal site. An HTTP crawl, an on-site search
+rank and an external answer citation measure three different things.
 
 Design references: [Google's crawlable-link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 and [AI search guidance](https://developers.google.com/search/docs/appearance/ai-features).
