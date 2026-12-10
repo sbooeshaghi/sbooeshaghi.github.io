@@ -625,7 +625,40 @@ def published_impact_objects(site_root: Path, graph_objects: list[dict]) -> list
     return objects
 
 
-def site_content_objects(site_root: Path | None, graph_objects: list[dict]) -> list[dict]:
+def question_objects(root: Path, works: dict[str, dict]) -> list[dict]:
+    """Build the reader's cards and API records from the same reviewed answers."""
+    records = []
+    seen = set()
+    for position, card in enumerate(json.loads((root / "db/questions.json").read_text())):
+        slug = card["slug"]
+        title, answer = card["question"].strip(), card["answer"].strip()
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in seen:
+            raise ValueError(f"Invalid or duplicate question slug: {slug!r}")
+        seen.add(slug)
+        work = works.get(card["work_id"])
+        if not (title.endswith("?") and answer and work and card["sources"]):
+            raise ValueError(f"Question {slug!r} needs a question, answer, indexed Work and primary source.")
+        sources = []
+        for source in card["sources"]:
+            label, url = source["title"].strip(), source["url"].strip()
+            parts = urlsplit(url)
+            if not label or parts.scheme != "https" or not parts.hostname:
+                raise ValueError(f"Question {slug!r} needs a labeled HTTPS source.")
+            sources.append({"title": label, "url": url})
+        records.append({
+            "id": f"question:{slug}", "kind": "question", "label": title,
+            "description": answer, "content": "", "url": f"/question/{slug}",
+            "route": ("question", slug), "identifiers": [],
+            "properties": {
+                "position": position,
+                "sources": sources,
+                "related_works": [{"id": work["id"], "label": work["label"], "url": work["url"]}],
+            },
+        })
+    return records
+
+
+def site_content_objects(site_root: Path | None, graph_objects: list[dict], works: dict[str, dict]) -> list[dict]:
     if site_root is None:
         return []
     root = site_root.resolve()
@@ -642,6 +675,7 @@ def site_content_objects(site_root: Path | None, graph_objects: list[dict]) -> l
         *curated_link_objects(root),
         *quote_objects(root),
         *published_impact_objects(root, graph_objects),
+        *question_objects(root, works),
     ]
 
 
@@ -759,7 +793,8 @@ def build(
             }
         )
 
-    content_objects = site_content_objects(site_root, graph_objects)
+    works = {obj["id"]: obj for obj in public_objects if obj["kind"] == "work"}
+    content_objects = site_content_objects(site_root, graph_objects, works)
     public_objects.extend(content_objects)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

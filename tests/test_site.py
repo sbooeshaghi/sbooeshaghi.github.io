@@ -151,6 +151,14 @@ class SiteTest(unittest.TestCase):
         (cls.site / "db" / "publications.json").write_text(
             '[{"title":"Test","summary":"A selected work.","links":[]}]'
         )
+        (cls.site / "db" / "questions.json").write_text(json.dumps([
+            {"slug": "layer-boundaries", "question": "Which cells mark a tissue boundary?",
+             "answer": "We compared cell neighborhoods across a tissue section.",
+             "work_id": "work:test", "sources": [{"title": "Fig. 2", "url": "https://example.org/paper#fig2"}]},
+            {"slug": "paired-measurements", "question": "Can two measurements disagree?",
+             "answer": "We tested each measurement separately.", "work_id": "work:test",
+             "sources": [{"title": "Results", "url": "https://example.org/paper#results"}]},
+        ]))
         for name in ("cited-by.json", "publication-authors.json"):
             (cls.site / "db" / name).write_text('{"works": {}}')
         (cls.site / "db" / "links.json").write_text(
@@ -363,6 +371,7 @@ class SiteTest(unittest.TestCase):
             ("alpine marmots", "link"),
             ("careful stone", "quote"),
             ("pilot chambers", "impact"),
+            ("cell neighborhoods", "question"),
         ]
         for query, kind in cases:
             with self.subTest(kind=kind):
@@ -427,6 +436,43 @@ class SiteTest(unittest.TestCase):
         self.assertIn('class="quote-copy-button"', html)
         guide = self.client.get("/tools.html", headers={"Accept": "text/markdown"})
         self.assertIn("[barcode checks](https://example.org/barcode)", guide.text)
+
+    def test_questions_show_the_answer_and_evidence_without_javascript(self):
+        html = self.client.get("/questions.html").text
+        self.assertIn("<h1>Questions</h1>", html)
+        self.assertIn("We compared cell neighborhoods", html)
+        self.assertIn('href="https://example.org/paper#fig2"', html)
+        self.assertIn('href="/tools.html"', html)
+        ids = ["layer-boundaries", "paired-measurements"]
+        self.assertLess(html.index("/question/" + ids[0]), html.index("/question/" + ids[1]))
+        results = self.client.get("/api/search?kind=question").json
+        self.assertEqual([item["id"] for item in results["items"]], ["question:" + slug for slug in ids])
+        path = "/question/layer-boundaries"
+        detail = self.client.get(path)
+        self.assertIn("<h1>Which cells mark a tissue boundary?</h1>", detail.text)
+        self.assertIn('href="/work/a-test-work"', detail.text)
+        self.assertIn('type="application/json" href="/api/fetch?id=question%3Alayer-boundaries"', detail.text)
+        obj = self.client.get(path, headers={"Accept": "application/json"}).json["object"]
+        self.assertEqual(obj["metadata"]["related_works"][0]["id"], "work:test")
+        self.assertEqual(obj["metadata"]["related_works"][0]["url"], "https://sina.bio/work/a-test-work")
+        md = self.client.get(path, headers={"Accept": "text/markdown"}).text
+        self.assertIn("[Fig. 2](https://example.org/paper#fig2)", md)
+        self.assertIn("We compared cell neighborhoods", md)
+        self.assertEqual(self.client.get("/question/missing").status_code, 404)
+
+    def test_question_requires_an_indexed_work_and_a_citable_source(self):
+        builder = load_builder()
+        works = {"work:test": {"id": "work:test", "label": "Test", "url": "/work/test"}}
+        card = json.loads((self.site / "db/questions.json").read_text())[0]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "db").mkdir()
+            for change in ({"work_id": "work:missing"}, {"sources": []},
+                           {"sources": [{"title": "Draft", "url": "file:///draft"}]}):
+                with self.subTest(change=change):
+                    (root / "db/questions.json").write_text(json.dumps([{**card, **change}]))
+                    with self.assertRaisesRegex(ValueError, "layer-boundaries"):
+                        builder.question_objects(root, works)
 
     def test_search_markdown_is_compact_and_directly_fetchable(self):
         response = self.client.get(
@@ -630,6 +676,8 @@ class SiteTest(unittest.TestCase):
         self.assertIn("https://sina.bio/work/a-test-work", response.text)
         self.assertIn("https://sina.bio/posts/test-post.html", response.text)
         self.assertIn("https://sina.bio/impact.html", response.text)
+        self.assertIn("https://sina.bio/questions.html", response.text)
+        self.assertIn("https://sina.bio/question/layer-boundaries", response.text)
         self.assertNotIn("https://sina.bio/impact.html#", response.text)
         self.assertNotIn("example.org/marmot-observatory", response.text)
 

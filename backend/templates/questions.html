@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  {% set entry = cards[0] if single else none %}
+  {% set api = '/api/fetch?id=' ~ (entry.id | urlencode) if single else '/api/search?kind=question' %}
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ entry.label if single else 'Questions' }} | Sina Booeshaghi</title>
+    <meta name="description" content="{{ entry.description if single else 'Research questions A. Sina Booeshaghi and collaborators have answered, with the original evidence for each finding.' }}">
+    <link rel="canonical" href="{{ origin }}{{ entry.path if single else '/questions.html' }}">
+    <link rel="alternate" type="application/json" href="{{ api }}">
+    <link rel="alternate" type="text/markdown" href="{{ api }}&amp;format=markdown">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> /
+      {% if single %}<a href="/questions.html">Questions</a> / <span aria-current="page">Answer</span>
+      {% else %}<span class="breadcrumb-current" aria-current="page">Questions</span>{% endif %}
+    </nav>
+    <main class="questions-page">
+      {% if not single %}
+      <h1>Questions</h1>
+      <p>Questions my collaborators and I have answered, from how brain cells use RNA to how we find connections between scientific papers.</p>
+      {% endif %}
+      <div class="question-list">
+        {% for card in cards %}
+        <article class="question-card">
+          {% if single %}<h1>{{ card.label }}</h1>
+          {% else %}<h2><a href="{{ card.path }}">{{ card.label }}</a></h2>{% endif %}
+          <p class="question-answer">{{ card.description }}</p>
+          <p class="question-sources">
+            {% for source in card.sources %}<a href="{{ source.url }}">{{ source.title }}</a> · {% endfor %}
+            {% for work in card.related_works %}<a href="{{ work.url }}" aria-label="Work record: {{ work.label }}">Work record</a>{% if not loop.last %} · {% endif %}{% endfor %}
+          </p>
+        </article>
+        {% endfor %}
+      </div>
+      <footer class="discovery-links">
+        {% if single %}<a href="/questions.html">All questions</a> · {% endif %}
+        <a href="/tools.html">Find a tool by task</a> · <a href="/publications.html">All works</a>
+      </footer>
+    </main>
+  </body>
+</html>

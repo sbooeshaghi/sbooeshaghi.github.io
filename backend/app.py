@@ -36,6 +36,7 @@ PUBLIC_KINDS = {
     "quote",
     "impact",
     "guide",
+    "question",
 }
 ROUTE_KIND_TO_OBJECT_KIND = {
     "work": "work",
@@ -46,6 +47,7 @@ ROUTE_KIND_TO_OBJECT_KIND = {
     "software": "software",
     "source": "source_document",
     "impact": "impact",
+    "question": "question",
 }
 KIND_ORDER = {
     kind: position
@@ -63,6 +65,7 @@ KIND_ORDER = {
             "quote",
             "impact",
             "guide",
+            "question",
         ]
     )
 }
@@ -226,7 +229,13 @@ def fetch_markdown(payload: dict) -> str:
         lines.extend(["", markdown_inline(obj["description"])])
     if obj["text"]:
         lines.extend(["", "## Content", "", obj["text"].strip()])
-    if obj["metadata"]:
+    if obj["kind"] == "question":
+        lines.extend(["", "## Sources", ""])
+        for source in obj["metadata"]["sources"]:
+            lines.append(f"- [{markdown_inline(source['title'])}]({source['url']})")
+        for work in obj["metadata"]["related_works"]:
+            lines.append(f"- Work: [{markdown_inline(work['label'])}]({work['url']})")
+    elif obj["metadata"]:
         lines.extend(
             [
                 "",
@@ -296,6 +305,9 @@ def fetched_object_payload(row: sqlite3.Row, identifiers: list[dict]) -> dict:
     if row["kind"] in {"impact", "work"}:
         for figure in metadata.get("figures", []):
             figure["url"] = absolute_url(figure["url"])
+    if row["kind"] == "question":
+        for work in metadata["related_works"]:
+            work["url"] = absolute_url(work["url"])
     return {
         **search_payload(row),
         "text": row["content"],
@@ -681,12 +693,11 @@ def create_app() -> Flask:
                     f"SELECT COUNT(*) FROM objects o WHERE o.kind = ?{scope_filter}",
                     [object_kind, *scope_args],
                 ).fetchone()[0]
-                order_sql = (
-                    "COALESCE(json_extract(properties, '$.date'), '') DESC, "
-                    "label COLLATE NOCASE, id"
-                    if object_kind in {"post", "impact"}
-                    else "label COLLATE NOCASE, id"
-                )
+                order_sql = "label COLLATE NOCASE, id"
+                if object_kind in {"post", "impact"}:
+                    order_sql = "COALESCE(json_extract(properties, '$.date'), '') DESC, " + order_sql
+                elif object_kind == "question":
+                    order_sql = "json_extract(properties, '$.position'), id"
                 rows = database.execute(
                     f"""
                     SELECT id, kind, label, description, url
@@ -861,7 +872,7 @@ def create_app() -> Flask:
 
     @app.get("/sitemap.xml")
     def sitemap():
-        paths = {"/", "/blog.html", "/impact.html", "/links.html", "/publications.html", "/tools.html", "/software"}
+        paths = {"/", "/blog.html", "/impact.html", "/links.html", "/publications.html", "/questions.html", "/tools.html", "/software"}
         with connect() as database:
             paths.update(
                 row["url"]
@@ -886,6 +897,19 @@ def create_app() -> Flask:
     def publications():
         with connect() as database:
             return render_works(database, ROOT, SITE_ORIGIN)
+
+    def render_questions(rows, *, single=False):
+        cards = [{**dict(row), **json.loads(row["properties"])} for row in rows]
+        return render_template("questions.html", cards=cards, single=single, origin=SITE_ORIGIN)
+
+    @app.get("/questions.html")
+    def questions():
+        with connect() as database:
+            rows = database.execute(
+                "SELECT label, description, properties, url AS path FROM objects "
+                "WHERE kind = 'question' ORDER BY json_extract(properties, '$.position'), id"
+            ).fetchall()
+        return render_questions(rows)
 
     @app.get("/links.html")
     def links_and_quotes():
@@ -937,6 +961,8 @@ def create_app() -> Flask:
                 abort(404)
             if route_kind == "impact":
                 return render_impact_page(database, selected, SITE_ORIGIN)
+            if route_kind == "question":
+                return render_questions([selected], single=True)
             if route_kind == "work":
                 properties = json.loads(selected["properties"] or "{}")
                 work_slug = properties.get("slug") or selected["id"].removeprefix("work:")

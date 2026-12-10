@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "what-gene-counts-miss",
+    "question": "What can a brain atlas reveal when it maps RNA isoforms, not just genes?",
+    "answer": "We estimated the abundance of Pvalb-201, one version of the Pvalb gene’s RNA, at locations across 64 slices of mouse motor cortex. We matched cell subclasses across two experiments: SMART-seq measured individual RNA isoforms, while MERFISH mapped gene expression in other cells. The sequencing data also revealed 398 isoforms whose abundance differed between excitatory and inhibitory neurons even though total expression of their 310 genes was similar.",
+    "work_id": "work:isoform-cell-type-specificity-in-the-mouse-primary-motor-cortex",
+    "sources": [
+      {"title": "Spatial isoform map · Nature, Fig. 4", "url": "https://www.nature.com/articles/s41586-021-03969-3#Fig4"},
+      {"title": "Differences hidden in gene counts · Nature, Fig. 2c", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8494650/#Fig2"}
+    ]
+  },
+  {
+    "slug": "connections-beyond-citations",
+    "question": "How can we connect findings from papers that don’t cite each other?",
+    "answer": "We used OpenEval to compare findings across 16,087 eLife manuscripts and linked two papers that never cited each other. Both studied how the timing of nerve impulses can weaken a synapse. One found that the weakening required NMDA receptors in the circuit it tested; the other found that the requirement depended on which neurons were connected.",
+    "work_id": "work:science-should-be-machine-readable",
+    "sources": [{"title": "bioRxiv preprint · Table S1", "url": "https://doi.org/10.64898/2026.01.30.702911"}]
+  },
+  {
+    "slug": "cell-neighbors-and-tissue-layers",
+    "question": "What can a cell’s neighbors tell us about how a tissue is organized?",
+    "answer": "In the mouse cerebellum, the mix of nearby cell types was enough for concordex to recover the tissue’s layers. Within one layer, Purkinje cells expressed the gene Aldoc in alternating bands, a pattern we would miss if we grouped the cells only by type.",
+    "work_id": "work:characterization-of-spatial-homogeneous-regions-in-tissues-with-concordex",
+    "sources": [{"title": "concordex preprint · Fig. 4", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11275758/#F4"}]
+  },
+  {
+    "slug": "cost-of-measuring-rna-and-chromatin-together",
+    "question": "What do we gain and lose by measuring RNA and open chromatin in the same cell?",
+    "answer": "In the blood-cell datasets we compared, 10x Multiome paired RNA and chromatin measurements in each nucleus but detected less of each than the separate assays. It found fewer distinct RNA molecules per read than RNA sequencing alone. Among the nuclei we analyzed, it detected an average of 8,508 accessible DNA regions per nucleus, compared with 9,833 for the chromatin-only assay.",
+    "work_id": "work:assessing-the-multimodal-tradeoff",
+    "sources": [{"title": "bioRxiv preprint · Fig. 2", "url": "https://www.biorxiv.org/content/10.1101/2021.12.08.471788v2"}]
+  },
+  {
+    "slug": "pooled-testing-individual-results",
+    "question": "How can we scale up COVID-19 screening and still give people results within a day?",
+    "answer": "With SwabSeq, each sample carried its own molecular barcode, so our clinical lab could sequence thousands of samples together and still report an individual result. The lab ran more than 80,000 tests in less than two months, with results back in under 24 hours.",
+    "work_id": "work:massively-scaled-up-testing-for-sars-cov-2-rna-via-next-generation-sequencing-of-pooled-and-barcoded-nasal-and-saliva-samples",
+    "sources": [{"title": "Clinical rollout · Nature Biomedical Engineering", "url": "https://www.nature.com/articles/s41551-021-00754-5"}]
+  },
+  {
+    "slug": "one-library-description",
+    "question": "How can we give sequencing assays a common language that software can read?",
+    "answer": "We developed seqspec so a lab can describe the structure of a sequencing library once, in a file that software can read. The file records where the cell barcode, molecule tag, and sequence of interest appear in the reads. From that description, seqspec generates the settings that kallisto/bustools, simpleaf, and STARsolo each need.",
+    "work_id": "work:a-machine-readable-specification-for-genomics-assays",
+    "sources": [{"title": "Bioinformatics · Fig. 2", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11009023/#btae168-F2"}]
+  },
+  {
+    "slug": "from-a-paper-to-raw-reads",
+    "question": "How do we curate public sequencing data at scale?",
+    "answer": "We built ffq so researchers can collect sample records and links to raw reads across public archives without looking up each sample by hand. Given a paper’s DOI or a sequencing accession, ffq returns the study, sample, and run metadata as JSON. Valtadoros and colleagues used it to retrieve 5,347 RNA-seq study descriptions for an analysis of sex representation across diseases.",
+    "work_id": "work:metadata-retrieval-from-sequence-databases-with-ffq",
+    "sources": [
+      {"title": "Metadata retrieval · Bioinformatics, Fig. 1", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9883619/#btac667-F1"},
+      {"title": "Valtadoros et al. · bioRxiv, Methods, p. 5", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13404891/pdf/#page=5"}
+    ]
+  },
+  {
+    "slug": "precision-of-a-printed-pump",
+    "question": "Can precision lab instruments be shared and adapted like open-source software?",
+    "answer": "We published Poseidon’s pump designs and control software so other labs could build and modify the instrument themselves. In 2019, three pumps and a microscope cost under $400 in parts, and droplet diameters in our test varied about as much as with a commercial pump. Juers and colleagues later built the pumps and adapted the software to change solutions around protein crystals without cracking them.",
+    "work_id": "work:principles-of-open-source-bioinstrumentation-applied-to-the-poseidon-syringe-pump-system",
+    "sources": [
+      {"title": "Design and cost · Scientific Reports", "url": "https://doi.org/10.1038/s41598-019-48815-9"},
+      {"title": "Corrected benchmark · Fig. 4", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10491597/#Fig4"},
+      {"title": "Juers et al. · Acta Crystallographica F, §2.2", "url": "https://journals.iucr.org/f/issues/2025/11/00/yg5013/index.html"}
+    ]
+  }
+]

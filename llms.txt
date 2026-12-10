@@ -2,10 +2,11 @@
 
 > Sina Booeshaghi's personal website and public object index.
 
-The site exposes one read-only catalog for scientific objects, published essays, curated links, quotes, and documented research impacts. Search results are intentionally small; fetch returns one object's complete public projection. Every result has a stable `id`, a `kind`, and a preferred human or citation `url`, which may be an external source.
+The site exposes one read-only catalog for scientific objects, answered research questions, published essays, curated links, quotes, and documented research impacts. Search results are intentionally small; fetch returns one object's complete public projection. Every result has a stable `id`, a `kind`, and a preferred human or citation `url`, which may be an external source.
 
 ## Collections
 
+- [Questions](https://sina.bio/questions.html): Questions Sina and his collaborators have answered. [List the cards](https://sina.bio/api/search?kind=question&format=markdown); fetch an individual `question` record for the answer, its primary sources and the related Work.
 - [Blog posts](https://sina.bio/api/search?kind=post&format=markdown): Published essays, newest first.
 - [Curated links](https://sina.bio/api/search?kind=link&format=markdown): Saved resources with concise summaries.
 - [Quotes](https://sina.bio/api/search?kind=quote&format=markdown): Verbatim quotations and their origins.
@@ -30,6 +31,6 @@ The site exposes one read-only catalog for scientific objects, published essays,
 
 Both operations return JSON by default. Request `text/markdown` with the HTTP `Accept` header or add `format=markdown` for a compact Markdown representation. Both support `limit` and `offset`; responses report `total`. Search also supports a `kind` without `q`, which enumerates that collection.
 
-If you already have a work, publication, software, impact, essay or tool-guide page URL, request it directly with `Accept: text/markdown` or `Accept: application/json`. Ordinary browsers receive the HTML. The [tools guide in the catalog](https://sina.bio/api/fetch?id=guide%3Atools&format=markdown) includes links to code and citations for each task.
+If you already have a work, publication, software, question, impact, essay or tool-guide record URL, request it directly with `Accept: text/markdown` or `Accept: application/json`. Ordinary browsers receive the HTML. The [tools guide in the catalog](https://sina.bio/api/fetch?id=guide%3Atools&format=markdown) includes links to code and citations for each task.
 
 Scientific connections include their explanatory statement and any verbatim evidence spans. Evidence links to its source object. Generated candidates, private papers, local paths, credentials, and ingestion provenance are excluded from this accepted public snapshot.

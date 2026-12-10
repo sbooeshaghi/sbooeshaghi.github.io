@@ -52,8 +52,13 @@ def check(origin):
 
     works = catalog(kind="work", scope="authored")
     impacts = catalog(kind="impact")
+    questions = catalog(kind="question")
     software = catalog(kind="software")
-    assert works and impacts
+    assert works and impacts and questions
+    assert "/questions.html" in Page(get("/", "text/html")).links
+    questions_page = Page(get("/questions.html", "text/html"))
+    assert {u for u in questions_page.links if u.startswith("/question/")} == set(questions)
+    assert "/tools.html" in questions_page.links
     published = Page(get("/publications.html", "text/html"))
     impact_page = Page(get("/impact.html", "text/html"))
     assert {a["href"] for a in published.anchors if a.get("class") == "publication-page-link"} == set(works)
@@ -61,11 +66,11 @@ def check(origin):
     assert {u for u in Page(get("/software", "text/html")).links if u.startswith("/software/")} == set(software)
     sitemap = ElementTree.fromstring(get("/sitemap.xml", "application/xml"))
     listed = {path(node.text) for node in sitemap.findall(".//{*}loc")}
-    assert (works.keys() | impacts.keys() | software.keys() | {"/tools.html"}) <= listed
+    assert (works.keys() | impacts.keys() | questions.keys() | software.keys() | {"/tools.html", "/questions.html"}) <= listed
 
     figure_count = 0
     linked_impacts = set()
-    for item in [*works.values(), *impacts.values()]:
+    for item in [*works.values(), *impacts.values(), *questions.values()]:
         url = path(item["url"])
         human = Page(get(url, "text/html"))
         assert any(a.get("rel") == "canonical" and path(a["href"]) == url for a in human.metadata), url
@@ -75,7 +80,7 @@ def check(origin):
         record = json.loads(get(url, "application/json"))["object"]
         assert record["id"] == item["id"] and record["url"] == item["url"], url
         metadata = record["metadata"]
-        if item["kind"] == "impact":
+        if item["kind"] in {"impact", "question"}:
             for source in metadata["sources"]:
                 assert source["url"] in human.links, (url, source)
             assert any(h in works for h in human.links), url
@@ -98,7 +103,7 @@ def check(origin):
     markdown = get("/tools.html", "text/markdown")
     assert "https://github.com/sbooeshaghi/seqcheck" in markdown and "btae168" in markdown
     assert "/software/seqspec" in Page(get("/tools.html", "text/html")).links
-    print(f"Verified {len(works)} authored Works, {len(impacts)} impact permalinks, "
+    print(f"Verified {len(works)} authored Works, {len(impacts)} impact permalinks, {len(questions)} questions, "
           f"{figure_count} Work figures, {len(software)} software records, sitemap coverage, and the searchable tools guide.")
 
 

@@ -441,7 +441,8 @@ span[style*="width"] {
 }
 
 .publication-card,
-.impact-card {
+.impact-card,
+.question-card {
   padding: 0.8rem 0.85rem;
   background: #fafafa;
   border-top: 1px solid #ddd;
@@ -457,7 +458,8 @@ span[style*="width"] {
   align-items: start;
 }
 
-.impact-page {
+.impact-page,
+.questions-page {
   padding-bottom: 1.5rem;
 }
 
@@ -465,7 +467,8 @@ span[style*="width"] {
   display: none;
 }
 
-.impact-list {
+.impact-list,
+.question-list {
   display: grid;
   gap: 0.8rem;
   margin-top: 1rem;
@@ -478,11 +481,27 @@ span[style*="width"] {
   font-size: 0.82rem;
 }
 
-.impact-card h2 {
+.impact-card h2,
+.question-card h2 {
   margin: 0;
   color: #222;
   font-size: 1.13rem;
   line-height: 1.35;
+}
+
+.question-card h1 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.question-answer {
+  margin: 0.55rem 0;
+}
+
+.question-sources {
+  margin: 0;
+  color: #555;
+  font-size: 0.85rem;
 }
 
 .impact-paper-list {
@@ -2259,7 +2278,8 @@ body.graph-mock-page {
   }
 
   .publication-card,
-  .impact-card {
+  .impact-card,
+  .question-card {
     padding: 0.65rem 0.7rem;
   }
 
