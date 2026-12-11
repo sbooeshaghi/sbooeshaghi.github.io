@@ -73,7 +73,7 @@ class ImpactDiscoveryTest(unittest.TestCase):
         self.assertIn("<h1>A downstream use</h1>", page)
         self.assertIn('rel="canonical" href="https://sina.bio/impact/chambers"', page)
         self.assertIn('text/markdown" href="https://sina.bio/api/fetch?id=impact%3Achambers&amp;format=markdown"', page)
-        self.assertIn('datetime="2024-02"', page)
+        self.assertIn('datetime="2024-02">February 2024</time>', page)
         self.assertNotIn("2024-02-01", page)
         self.assertIn("The result was &lt;verified&gt;.", page)
         self.assertIn('href="https://example.org/study">Downstream study</a> — Found A &amp; B.', page)

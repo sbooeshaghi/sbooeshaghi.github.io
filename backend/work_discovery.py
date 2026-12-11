@@ -18,6 +18,28 @@ def _words(text):
     return re.sub(r"[^a-z0-9]+", " ", ascii_text.lower()).strip()
 
 
+def reading_link(versions):
+    """Link to the paper itself, not a later correction or an unversioned DOI for a revision."""
+    notices = r"^(?:(?:author|publisher)\s+)?(?:correction|erratum|corrigendum|retraction)\b"
+    preprint = None
+    for v in versions:  # Newest first, as in the complete version list below.
+        venue = v["venue"] or ""
+        if any(re.match(notices, field, re.I) for field in (venue, v["label"])):
+            continue
+        href = v["version_href"] or ""
+        if not href.startswith(("https://", "http://")):
+            if not (v["doi"] or "").startswith("10."):
+                continue
+            href = "https://doi.org/" + v["doi"]
+        is_preprint = bool(re.match(r"(?:bioRxiv|medRxiv|arXiv)\b", venue, re.I))
+        link = {"href": href, "label": "Read the preprint" if is_preprint else "Read the paper",
+                "venue": venue, "year": (v["date"] or "")[:4]}
+        if not is_preprint:
+            return link
+        preprint = preprint or link
+    return preprint
+
+
 @lru_cache(maxsize=4)
 def selected_works(root):
     # The authored catalog, in editorial order. Do not infer authorship from a
@@ -75,7 +97,8 @@ def render_rich_work(database, selected, path, origin):
     versions = database.execute("""
         SELECT o.url, json_extract(o.properties, '$.venue') AS venue,
                json_extract(o.properties, '$.date') AS date,
-               json_extract(o.properties, '$.doi') AS doi, o.label, o.description
+               json_extract(o.properties, '$.doi') AS doi,
+               json_extract(o.properties, '$.url') AS version_href, o.label, o.description
         FROM json_each(?) ids CROSS JOIN objects o ON o.id=ids.value WHERE o.kind='publication'
         ORDER BY date DESC, o.id
     """, parameters).fetchall()
@@ -117,6 +140,7 @@ def render_rich_work(database, selected, path, origin):
                                  for v in versions]
     head = render_template("work_discovery_head.html", canonical=canonical, api=api, schema=schema)
     details = render_template("work_discovery_links.html", versions=versions, software=software,
+                              reading=reading_link(versions),
                               impacts=impacts, figures=properties.get("figures", []), api=api,
                               questions=questions, findings=findings)
     # Put links before the (sometimes large) embedded inspector JSON, so even

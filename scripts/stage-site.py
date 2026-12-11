@@ -39,6 +39,21 @@ PUBLIC_DATABASE_FILES = [
     "work-figures.json",
 ]
 
+
+def add_site_navigation(source, staged):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from backend.site_navigation import site_header
+
+    for page in (*staged.glob("*.html"), *(staged / "posts").glob("*.html"),
+                 *(staged / "works").glob("*.html")):
+        if page.name == "index.html" and page.parent == staged:
+            continue  # The source homepage already contains the shared masthead.
+        header = site_header(source, "/" + page.relative_to(staged).as_posix())
+        if header:
+            html = page.read_text()
+            page.write_text(re.sub(r"(<body\b[^>]*>)", lambda m: m[0] + "\n" + header,
+                                   html, count=1, flags=re.I))
+
 def add_post_headers(source, staged):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     builder = importlib.import_module("build-site-db")
@@ -140,6 +155,7 @@ def copy_site(source: Path, destination: Path) -> None:
             shutil.copy2(source / "db" / name, database_directory / name)
         split_inspectors(temporary)
         add_post_headers(source, temporary)
+        add_site_navigation(source, temporary)
 
         if destination.exists():
             destination.replace(backup)

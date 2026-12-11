@@ -23,7 +23,7 @@
     relationTypes.find((type) => data.counts?.[type.id] || connections.some((connection) => connection.type === type.id))
       ?.id || relationTypes[0]?.id || ""
   );
-  let selectedId = connections.find((connection) => connection.type === selectedType)?.id || "";
+  let selectedId = defaultSelection();
   let figures;
   let figureRequest;
   let figureLoadFailed = false;
@@ -80,6 +80,12 @@
 
   function visibleConnections() {
     return connections.filter((connection) => connection.type === selectedType);
+  }
+
+  function defaultSelection(target = "") {
+    const rows = visibleConnections();
+    if (target) return rows.find(c => c.objectId === target || c.id === target)?.id || "";
+    return selectedType === "authors" ? "" : rows[0]?.id || "";
   }
 
   function selectedConnection() {
@@ -147,7 +153,7 @@
   function selectTab(type, focus = false, target = "") {
     selectedType = type;
     wantedObject = target;
-    selectedId = (visibleConnections().find(c => c.objectId === target || c.id === target) || visibleConnections()[0])?.id || "";
+    selectedId = defaultSelection(target);
     if (type === "figures" && window.location.hash !== "#figures") {
       window.history.replaceState(null, "", "#figures");
     } else if (type !== "figures" && window.location.hash === "#figures") {
@@ -213,11 +219,12 @@
 
   function renderList() {
     const visible = visibleConnections();
+    relationList.classList.toggle("author-options", selectedType === "authors");
     relationList.innerHTML = visible.length
       ? visible
           .map((connection) => {
-            const content =
-              ["claims", "results"].includes(connection.type)
+            const content = connection.type === "authors" ? escapeHTML(connection.title)
+              : ["claims", "results"].includes(connection.type)
                 ? `<span class="reason-card-reason">${escapeHTML(connection.description)}</span>`
                 : `
                   <span class="reason-card-title">${escapeHTML(connection.title)}</span>
@@ -239,7 +246,13 @@
     relationList.querySelectorAll("[data-relation-id]").forEach((button) => {
       button.addEventListener("click", () => {
         selectedId = button.dataset.relationId;
-        renderList();
+        const prior = relationList.querySelector(".is-selected");
+        if (prior) {
+          prior.classList.remove("is-selected");
+          prior.setAttribute("aria-pressed", "false");
+        }
+        button.classList.add("is-selected");
+        button.setAttribute("aria-pressed", "true");
         renderDetail();
       });
     });
@@ -250,16 +263,8 @@
     const type = selectedRelationType();
     detailLabel.textContent = type?.label || "Relation";
 
-    if (!connection) {
-      detailTitle.textContent = "Nothing indexed yet";
-      detailIdentifiers.hidden = true;
-      detailStatement.hidden = false;
-      detailStatement.textContent = "This relation type will appear as the index gains verified objects and connections.";
-      supportingClaims.hidden = true;
-      evidenceDetails.hidden = true;
-      versionCitation.hidden = true;
-      return;
-    }
+    relationDetail.hidden = !connection;
+    if (!connection) return;
 
     const evidence = connection.evidence || [];
     const isClaim = connection.type === "claims";
@@ -348,8 +353,7 @@
           for (const c of payload.sources) sourceConnections.set(c.objectId, c);
           loaded.add(type);
           if (type === selectedType) {
-            selectedId = (visibleConnections().find(c => c.id === wantedObject || c.objectId === wantedObject)
-                          || visibleConnections()[0])?.id || "";
+            selectedId = defaultSelection(wantedObject);
             render();
           }
         }).catch(() => {
@@ -387,4 +391,5 @@
   });
 
   render();
+  root.classList.add("is-ready");
 })();

@@ -37,208 +37,67 @@
        "sameAs":["https://orcid.org/0000-0002-6442-4502","https://github.com/sbooeshaghi"]}}
     </script>
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css" />
-    <!-- Decorative icons: link labels render without waiting for two external stylesheets. -->
-    <link
-      rel="stylesheet"
-      media="print" onload="this.media='all'"
-      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
-    />
-    <!-- Font Awesome Icons -->
-    <link
-      rel="stylesheet"
-      media="print" onload="this.media='all'"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
-      integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <span class="breadcrumb-current">Home</span>
-    </nav>
-    <marquee>¡bienvenidos! welcome! !خوش آمدی </marquee>
-
-    <!-- Author card -->
-    <div id="authorCard">
-      <!-- Author photo -->
-      <img
-        src="img/3dscan-nobg.png"
-        alt="3d scan of Sina's head using an xBox Kinect"
-        width="558" height="447"
-        style="width: 150px; max-width: 100%; height: auto; display: block; margin: auto"
-      />
-      <div id="authorInfo">
-        <!-- Credit Name -->
-        <h1 style="text-align: center; font-size: 1.25rem">
-          <a id="creditName" href="/author/a-sina-booeshaghi">A. Sina Booeshaghi</a>,
-          <span id="degree">Ph.D.</span>
-        </h1>
-
-        <!-- Affiliation 0 -->
-        <div id="affiliation_0" style="display: flex; justify-content: center">
-          <ul
-            style="
-              list-style-type: none; /* Remove bullets */
-              padding: 0; /* Remove padding */
-              margin: 0; /* Remove margins */
-            "
-          >
-            <!-- Affiliation 0: Title -->
-            <li>
-              🖋
-              <span id="title_0">HHMI Hanna H. Gray Postdoctoral Fellow</span>
-            </li>
-
-            <!-- Affiliation 0: Department -->
-            <li>
-              📖
-              <span id="department_0">Department of Bioengineering</span>
-            </li>
-
-            <!-- Affiliation 0: Institute -->
-            <li>
-              🏛
-              <span id="institute_0">University of California, Berkeley</span>
-            </li>
-
-            <!-- Affiliation 0: Address -->
-            <li>
-              📍
-              <span id="address_0"
-                >University Avenue and, Oxford St, Berkeley, CA 94720, USA</span
-              >
-            </li>
-          </ul>
-        </div>
+  <body class="home-page">
+    <main>
+      <div class="profile-heading">
+        <p class="profile-welcome"><span lang="es">¡bienvenidos!</span> · welcome! · <bdi lang="fa" dir="rtl">خوش آمدی!</bdi></p>
+        <h1><a id="creditName" href="/author/a-sina-booeshaghi">A. Sina Booeshaghi</a><span class="profile-degree">, Ph.D.</span></h1>
+        <p class="profile-affiliation">HHMI Hanna H. Gray Postdoctoral Fellow at&nbsp;UC&nbsp;Berkeley</p>
+        <p class="profile-intro">I study how cells use RNA and build tools to link findings across papers.</p>
+        <a class="profile-scan" href="/img/3dscan.png" aria-label="View the full-size Xbox Kinect scan of Sina">
+          <img src="/img/3dscan-nobg.png" alt="A 3D scan of Sina made with an Xbox Kinect" width="558" height="447">
+          <span>Kinect scan</span>
+        </a>
       </div>
-    </div>
-
-    <!-- Description -->
-    <div id="description">
-      <p>
-        I study and develop single-cell genomics technologies. I am interested
-        in robust and repeatable biological measurements, and in using AI to
-        help scientists organize, evaluate, and interpret biological data. I
-        care about work that is useful in practice and has real clinical
-        impact. In my free time, I enjoy biking, hiking, salsa dancing, and
-        photography.
-
-        <!-- <a href="https://pachterlab.github.io/" target="_blank"
-          >Professor Lior Pachter</a
-        >. I
-        <a href="https://www.youtube.com/watch?v=xD-lZGE1fEg" target="_blank"
-          >received my PhD</a
-        >
-        in Mechanical Engineering from Caltech in 2022 and my B.S. in Mechanical
-        Engineering and in Mathematics from MIT in 2017. While in undergrad I
-        ran
-        <a href="https://www.youtube.com/watch?v=pori8ewqIgE" target="_blank"
-          >Tea with Teachers</a
-        >, MIT-ASME, and
-        <a href="http://xfair.io/" target="_blank"
-          >xFair - MIT's Spring Career Fair</a
-        >. I also participated in research projects under
-        <a href="http://drl.mit.edu/" target="_blank">Professor Evelyn Wang</a>,
-        <a href="http://nest.gatech.edu/" target="_blank"
-          >Professor Baratunde Cola</a
-        >, &
-        <a href="http://mseas.mit.edu/" target="_blank"
-          >Professor Pierre Lermusiaux</a
-        >. I am an engineer and applied mathematician by training and I enjoy
-        biking, hiking, and photography. -->
-      </p>
-    </div>
-
-    <!-- Links -->
-    <nav id="links" aria-label="Primary and profile links">
-      <div id="siteLinks">
-        <a class="button site-link" href="publications.html"
-          ><i class="fa fa-book"></i> Works</a
-        >
-        <a class="button site-link" href="/questions.html"
-          ><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Questions</a
-        >
-        <a class="button site-link" href="blog.html"
-          ><i class="fa fa-comment"></i> Blog</a
-        >
-        <a class="button site-link" href="links.html"
-          ><i class="fa fa-chain"></i> Links</a
-        >
-        <a class="button site-link" href="impact.html"
-          ><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Impact</a
-        >
-      </div>
-      <p class="discovery-links">Explore my work:
-        <a href="/software/seqcheck">check the layout of a sequencing library</a>,
-        <a href="/question/from-a-paper-to-raw-reads">find public sequencing data from a paper</a>, or
-        <a href="/impact/poseidon-protein-crystal-structures">see how another lab adapted Poseidon to study protein crystals</a>.
-      </p>
-      <p class="discovery-links"><a href="/tools.html">Tools by task</a> · <a href="/llms.txt">Agent guide and API</a></p>
-      <div id="externalLinks">
-        <a
-          class="button external-link"
-          href="https://orcid.org/0000-0002-6442-4502"
-          target="_blank"
-          rel="noopener"
-          ><i class="ai ai-orcid"></i> Orcid</a
-        >
-        <a
-          class="button external-link"
-          href="https://twitter.com/sinabooeshaghi"
-          target="_blank"
-          rel="noopener"
-          ><i class="fab fa-fw fa-twitter-square" aria-hidden="true"></i>
-          Twitter</a
-        >
-        <a
-          class="button external-link"
-          href="https://github.com/sbooeshaghi"
-          target="_blank"
-          rel="noopener"
-          ><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a
-        >
-        <a
-          class="button external-link"
-          href="https://www.youtube.com/channel/UCR-VwpR0FCDkftWb4M1AeJg"
-          target="_blank"
-          rel="noopener"
-          ><i class="fab fa-fw fa-youtube" aria-hidden="true"></i> YouTube</a
-        >
-        <a
-          class="button external-link"
-          href="https://www.linkedin.com/in/sinaboo/"
-          target="_blank"
-          rel="noopener"
-          ><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a
-        >
-        <a
-          class="button external-link"
-          href="https://www.instagram.com/booosina/"
-          target="_blank"
-          rel="noopener"
-          ><i class="fab fa-fw fa-instagram" aria-hidden="true"></i>
-          Instagram</a
-        >
-        <a
-          class="button external-link"
-          href="https://scholar.google.com/citations?user=1das_jsAAAAJ"
-          target="_blank"
-          rel="noopener"
-          ><i class="ai ai-google-scholar"></i> Google Scholar</a
-        >
-        <a
-          class="button external-link"
-          href="https://mathgenealogy.org/id.php?id=284917"
-          target="_blank"
-          rel="noopener"
-        >
-          <i class="fa-solid fa-tree"></i> Math Genealogy</a
-        >
-      </div>
-    </nav>
-    <p><i>Last updated: 2026-06-28</i></p>
+      <header class="site-header">
+        <a class="site-name" href="/" aria-label="sina.bio home">sina.bio</a>
+        <nav class="site-sections" aria-label="Main navigation">
+          <a href="/publications.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 4.5C6 3 4 3 1.5 3.5v9c2.5-.5 4.5-.5 6.5 1 2-1.5 4-1.5 6.5-1v-9C12 3 10 3 8 4.5Zm0 0v9"/></svg>Works</a>
+          <a href="/questions.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3"/><path d="M6.2 6a1.9 1.9 0 1 1 3 1.6C8.2 8.3 8 8.6 8 9.3m0 2h.01"/></svg>Questions</a>
+          <a href="/impact.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 2.5v11h12M4.5 10l3-3 2.3 1.5 3.7-4m-3.3 0h3.3v3.3"/></svg>Impact</a>
+          <a href="/blog.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12v8H7l-4.5 3v-3H2zM5 6.3h6"/></svg>Blog</a>
+          <a href="/links.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m6.5 9.5 3-3M5.2 6.7 3 8.9a2.9 2.9 0 0 0 4.1 4.1l2.2-2.2m-2.6-5.6L8.9 3A2.9 2.9 0 0 1 13 7.1l-2.2 2.2"/></svg>Links</a>
+        </nav>
+      </header>
+      <section class="home-highlights" aria-labelledby="highlights-heading">
+        <h2 id="highlights-heading">Highlights</h2>
+        <ul>
+          <li><a href="/question/pooled-testing-individual-results">UCLA used SwabSeq for over 80,000 COVID-19 tests in under two months</a></li>
+          <li><a href="/impact/poseidon-protein-crystal-structures">3D-printed Poseidon pumps helped solve a protein structure</a></li>
+          <li><a href="/question/what-gene-counts-miss">Gene counts missed differences in 398 RNA isoforms in mouse neurons</a></li>
+          <li><a href="/posts/costco-hotdog.html">How I measured Costco hot dog buns from two photos</a></li>
+        </ul>
+      </section>
+      <section class="home-tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Tools</h2>
+        <ul>
+          <li><a href="/software/seqcheck">Check a read layout with seqcheck</a></li>
+          <li><a href="/software/ffq">Find raw sequencing data with ffq</a></li>
+          <li><a href="/tools.html">All tools</a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="home-footer">
+      <details>
+        <summary>About &amp; profiles</summary>
+        <p>I build tools for repeatable measurements in single-cell genomics.
+          Outside the lab, I enjoy biking, hiking, salsa dancing, and photography.</p>
+        <nav aria-label="Other profiles">
+          <a href="https://orcid.org/0000-0002-6442-4502">ORCID</a>
+          <a href="https://scholar.google.com/citations?user=1das_jsAAAAJ">Google Scholar</a>
+          <a href="https://github.com/sbooeshaghi">GitHub</a>
+          <a href="https://mathgenealogy.org/id.php?id=284917">Math Genealogy</a>
+          <a href="https://www.linkedin.com/in/sinaboo/">LinkedIn</a>
+          <a href="https://twitter.com/sinabooeshaghi">Twitter</a>
+          <a href="https://www.instagram.com/booosina/">Instagram</a>
+          <a href="https://www.youtube.com/channel/UCR-VwpR0FCDkftWb4M1AeJg">YouTube</a>
+        </nav>
+        <p>Department of Bioengineering · University of California, Berkeley<br>
+          University Avenue and Oxford St, Berkeley, CA 94720, USA</p>
+      </details>
+      <a href="/llms.txt">For agents</a>
+    </footer>
   </body>
 </html>

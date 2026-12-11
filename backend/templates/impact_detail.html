@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    {{ site_header }}
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <a href="/impact.html">Impact</a><span aria-hidden="true">/</span>
@@ -26,22 +27,10 @@
     <main class="impact-page">
       <article>
         <header>
-          Downstream use: <time class="impact-date" datetime="{{ date }}">{{ date }}</time>
+          <p class="impact-date"><time datetime="{{ date }}">{{ date_label(date) }}</time></p>
           <h1>{{ title }}</h1>
         </header>
         <p class="impact-description">{{ description }}</p>
-        {% if documented %}<p class="study-label">Documented: <time datetime="{{ documented }}">{{ documented }}</time>{% if updated != documented %} · Updated: <time datetime="{{ updated }}">{{ updated }}</time>{% endif %}</p>{% endif %}
-        <section aria-labelledby="related-work">
-          <h2 id="related-work">Related work</h2>
-          <ul>
-            {% for work in works %}
-            <li>
-              <a href="{{ work.path }}">{{ work.label }}</a> —
-              <a href="{{ work.citation_url }}">{{ work.citation or "Cited publication" }}</a>
-            </li>
-            {% endfor %}
-          </ul>
-        </section>
         <section aria-labelledby="sources">
           <h2 id="sources">Sources</h2>
           <ul>
@@ -61,6 +50,14 @@
           {% endfor %}
         </section>
         {% endif %}
+        <section aria-labelledby="related-work">
+          <h2 id="related-work">Related to my work</h2>
+          <ul>{% for work in works %}
+            <li><a href="{{ work.path }}">{{ work.label }}</a> —
+              <a href="{{ work.citation_url }}">{{ work.citation or "Cited publication" }}</a></li>
+          {% endfor %}</ul>
+        </section>
+        {% if documented %}<footer class="record-footer"><p>Case documented <time datetime="{{ documented }}">{{ date_label(documented) }}</time>{% if updated and updated != documented %} · Updated <time datetime="{{ updated }}">{{ date_label(updated) }}</time>{% endif %}</p></footer>{% endif %}
       </article>
     </main>
   </body>

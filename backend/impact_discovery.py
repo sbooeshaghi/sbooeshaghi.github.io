@@ -2,9 +2,20 @@
 
 import json
 import sqlite3
+from datetime import date
 from urllib.parse import urlencode
 
 from flask import render_template
+
+
+def date_label(stamp: str) -> str:
+    """Use the precision of the verified source date, as on the listing."""
+    if len(stamp) == 4:
+        return stamp
+    if len(stamp) == 7:
+        return date.fromisoformat(stamp + "-01").strftime("%B %Y")
+    day = date.fromisoformat(stamp)
+    return f"{day:%B} {day.day}, {day.year}"
 
 
 def linked_caption(figure: dict) -> list[tuple[str, str]]:
@@ -40,7 +51,7 @@ def render_impact_page(database: sqlite3.Connection, selected: sqlite3.Row, orig
         "impact_detail.html",
         title=selected["label"],
         description=selected["description"],
-        date=metadata["date"],
+        date=metadata["date"], date_label=date_label,
         documented=metadata.get("documented"), updated=metadata.get("updated"),
         sources=metadata["sources"],
         figures=[

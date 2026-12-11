@@ -26,39 +26,38 @@
     </script>
   </head>
   <body class="object-detail-page">
+    {{ site_header }}
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a> <span aria-hidden="true">/</span>
-      <span>Scientific index</span> <span aria-hidden="true">/</span>
-      <span>{{ kind_label }}</span> <span aria-hidden="true">/</span>
+      {% if kind == 'software' %}<a href="/software">{{ kind_label }}</a>{% else %}<span>{{ kind_label }}</span>{% endif %} <span aria-hidden="true">/</span>
       <span class="breadcrumb-current">{{ title }}</span>
     </nav>
     <main class="work-page study-graph-page">
       <section class="study-focus" aria-label="Selected object">
         <div>
-          <span class="study-label">{{ kind_label }}</span>
           <h1>{{ title }}</h1>
           {% if kind == 'publication' and (note or authors) %}
           <p><strong>Cite this version:</strong>
             {% if authors %}{{ authors[:8] | join(', ') }}{% if authors|length > 8 %} and {{ authors|length - 8 }} others{% endif %}. {% endif %}{{ note }}</p>
           {% endif %}
-          {% if description and not guide %}<p>{{ description }}</p>{% endif %}
-          {% if links %}<div class="relation-identifiers study-object-identifiers">
-            {% for link in links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+          {% if description %}<p>{{ description }}</p>{% endif %}
+          {% if links or guide %}<div class="record-actions">
+            {% if guide %}<a href="{{ guide.guide_url }}" title="{{ guide.question }}">How to use {{ title }}</a>{% endif %}
+            {% for link in links %}<a href="{{ link.href }}">{{ 'Source code' if guide and link.namespace == 'repository' else link.label }}</a>{% endfor %}
           </div>{% endif %}
         </div>
-        <dl class="study-stats">
+        {% if counts and not guide %}<dl class="study-stats">
           <div><dt>Relations</dt><dd>{{ counts.values() | sum }}</dd></div>
           <div><dt>Kinds</dt><dd>{{ counts | length }}</dd></div>
-        </dl>
+        </dl>{% endif %}
       </section>
-      {% if guide %}<section class="relationship-list-panel">
-        <h2>{{ guide.question }}</h2><p>{{ description }}</p>
-        <p><a href="{{ guide.guide_url }}">How to use this tool</a> ·
-          <a href="{{ guide.citation.url }}">{{ guide.citation.label }}</a></p>
+      {% if guide %}<details class="record-notes">
+        <summary>Citations and examples</summary>
+        <p><a href="{{ guide.citation.url }}">{{ guide.citation.label }}</a></p>
         <p>{{ guide.relationship }}: <a href="{{ guide.work.url }}">{{ guide.work.label }}</a>.</p>
         {% for q in research_questions %}<p><a href="{{ q.url }}">{{ q.label }}</a></p>{% endfor %}
         {% if downstream %}<p>Documented downstream use: <a href="{{ downstream.url }}">{{ downstream.label }}</a>.</p>{% endif %}
-      </section>{% endif %}
+      </details>{% endif %}
       {% if context_links %}
       <section class="relationship-list-panel">
         <h2>{% if kind == 'work' %}Citable versions{% elif kind == 'publication' %}Version of{% else %}Indexed in{% endif %}</h2>
@@ -67,8 +66,8 @@
         {% endfor %}</ul>
       </section>
       {% endif %}
-      <section class="relationship-list-panel" id="connected-records" aria-labelledby="connections-heading">
-        <h2 id="connections-heading">Connected records</h2>
+      {% if groups %}<details class="record-notes" id="connected-records"{% if not guide or expanded %} open{% endif %}>
+        <summary>Related records</summary>
         {% if expanded %}<p><a href="{{ path }}#connected-records">Back to all relation types</a></p>{% endif %}
         {% for group in groups %}
         <section>
@@ -89,8 +88,8 @@
           {% if group.previous %}<a rel="prev" href="{{ group.previous }}">Previous {{ group.label|lower }}</a>{% endif %}
           {% if group.next %}<a rel="next" href="{{ group.next }}">Next {{ group.label|lower }}</a>{% endif %}
         </section>
-        {% else %}<p>No indexed relations.</p>{% endfor %}
-      </section>
+        {% endfor %}
+      </details>{% endif %}
       {% if counts %}
       <p data-object-status role="status" hidden></p>
       <details class="relationship-list-panel" data-object-content data-object-counts='{{ counts | tojson }}' hidden>
@@ -117,11 +116,8 @@
       </details>
       <script defer src="/object-page.js"></script>
       {% endif %}
-      <footer>
-        <nav aria-label="Explore the site"><a href="/publications.html">Selected works</a> ·
-          <a href="/questions.html">Questions</a> · <a href="/impact.html">Documented impact</a></nav>
-        <p>Read this record as <a href="{{ representations.json }}">JSON</a> or
-          <a href="{{ representations.markdown }}">Markdown</a>. <a href="/llms.txt">Catalog guide</a>.</p>
+      <footer class="record-footer">
+        <p><a href="{{ representations.json }}">JSON</a> · <a href="{{ representations.markdown }}">Markdown</a> · <a href="/llms.txt">For agents</a></p>
       </footer>
     </main>
   </body>

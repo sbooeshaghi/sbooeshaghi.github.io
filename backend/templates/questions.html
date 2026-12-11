@@ -13,11 +13,12 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
+    {{ site_header }}
+    {% if single %}
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> /
-      {% if single %}<a href="/questions.html">Questions</a> / <span aria-current="page">Answer</span>
-      {% else %}<span class="breadcrumb-current" aria-current="page">Questions</span>{% endif %}
+      <a href="/">Home</a> / <a href="/questions.html">Questions</a> / <span aria-current="page">Answer</span>
     </nav>
+    {% endif %}
     <main class="questions-page">
       {% if not single %}
       <h1>Questions</h1>

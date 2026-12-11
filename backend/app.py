@@ -14,10 +14,12 @@ from pathlib import Path
 from urllib.parse import urlencode, urljoin
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory
+from markupsafe import Markup
 
 from .impact_discovery import render_impact_page
 from .catalog_search import ranked
 from .object_discovery import render_object_page
+from .site_navigation import site_header
 from .work_discovery import render_rich_work, render_works, selected_works
 
 
@@ -569,6 +571,10 @@ def connections_for(
 
 def create_app() -> Flask:
     app = Flask(__name__, static_folder=None)
+
+    @app.context_processor
+    def navigation():
+        return {"site_header": Markup(site_header(ROOT, request.path))}
 
     def is_record_path():
         prefix = request.path.split("/", 2)[1]
