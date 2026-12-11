@@ -68,18 +68,23 @@ async function check(site) {
     const highlights = reader.getByRole("region", {name:"Highlights"}).getByRole("link");
     assert.equal(await highlights.count(), 4);
     assert.equal(await highlights.last().getAttribute("href"), "/posts/costco-hotdog.html");
-    for (const link of [...await menu.getByRole("link").all(), ...await highlights.all()]) {
+    const bio = reader.locator(".home-bio");
+    assert.ok(await bio.isVisible());
+    assert.ok((await bio.boundingBox()).y < (await menu.boundingBox()).y);
+    assert.equal(await reader.locator("details").count(), 0, "The homepage should not hide content in a dropdown");
+    assert.equal(await reader.getByRole("heading", {name:"Tools",exact:true}).count(), 0);
+    const profiles = reader.getByRole("navigation", {name:"Profiles",exact:true});
+    assert.deepEqual(await profiles.getByRole("link").allTextContents(),
+      ["ORCID", "Google Scholar", "GitHub", "Math Genealogy", "LinkedIn", "Twitter", "Instagram", "YouTube"]);
+    for (const link of [...await menu.getByRole("link").all(), ...await highlights.all(), ...await profiles.getByRole("link").all()]) {
       const box = await link.boundingBox();
       assert.ok(box && box.height >= 44 && box.width >= 44, "Small homepage tap target");
     }
     const firstHighlight = await highlights.first().boundingBox();
     assert.ok(firstHighlight.y + firstHighlight.height <= 760, "No complete finding on the first phone screen");
-    const about = reader.locator(".home-footer details");
-    const orcid = about.getByRole("link", {name:"ORCID", includeHidden:true});
-    assert.equal(await orcid.isVisible(), false);
-    await about.locator("summary").focus();
-    await reader.keyboard.press("Enter");
-    assert.equal(await orcid.isVisible(), true);
+    const orcid = profiles.getByRole("link", {name:"ORCID"});
+    await orcid.focus();
+    assert.ok(await orcid.evaluate(a => a === document.activeElement));
     // Follow the links as a reader would, with JavaScript disabled.
     for (const href of await highlights.evaluateAll(links => links.map(a => a.getAttribute("href")))) {
       await reader.goto(site + "/");
