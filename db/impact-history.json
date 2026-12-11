@@ -15,6 +15,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-07"
   },
+  "ffq-ffs-downloads": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
+  },
   "ffq-gut-bacterial-genome-metadata": {
     "documented": "2026-12-07",
     "updated": "2026-12-07"
@@ -34,6 +38,10 @@
   "ffq-nf-core": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
+  },
+  "ffq-physalia-fastq": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
   },
   "ffq-pituitary-atlas": {
     "documented": "2026-11-28",
@@ -123,13 +131,25 @@
     "documented": "2026-12-04",
     "updated": "2026-12-07"
   },
+  "kb-python-embryo-reference": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
+  },
   "kb-python-human-brain-metastases": {
     "documented": "2026-12-02",
     "updated": "2026-12-02"
   },
+  "kb-python-microglial-activation": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
+  },
   "kb-python-nih-biowulf": {
     "documented": "2026-11-29",
     "updated": "2026-12-02"
+  },
+  "kb-python-scrna-qc-report": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
   },
   "kb-python-seq2science": {
     "documented": "2026-11-28",
@@ -263,6 +283,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "pflog-ucla-visualization-benchmark": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
+  },
   "pflog-variable-gene-benchmark": {
     "documented": "2026-12-09",
     "updated": "2026-12-09"
@@ -315,6 +339,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "poseidon-ratberrypi": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
+  },
   "poseidon-robotic-intestine": {
     "documented": "2026-11-29",
     "updated": "2026-12-02"
@@ -341,7 +369,7 @@
   },
   "seqspec-igvf-standard": {
     "documented": "2026-11-28",
-    "updated": "2026-12-02"
+    "updated": "2026-12-11"
   },
   "seqspec-snm3c-read-layout": {
     "documented": "2026-12-04",
@@ -350,6 +378,10 @@
   "swabseq-ucla-testing": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
+  },
+  "thermocell-flow-power-comparison": {
+    "documented": "2026-12-11",
+    "updated": "2026-12-11"
   },
   "voyager-bioconductor-teaching": {
     "documented": "2026-11-28",

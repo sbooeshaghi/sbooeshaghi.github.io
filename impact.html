@@ -492,6 +492,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-microglial-activation" data-impact-card aria-labelledby="kb-python-microglial-activation-title">
+          <header>
+            <time class="impact-date" datetime="2026-07-29">July 29, 2026</time>
+            <h2 id="kb-python-microglial-activation-title"><a href="/impact/kb-python-microglial-activation">kb-python measured gene expression in a study of how human microglia respond to disease-related signals</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">McQuade, Mishra and colleagues used <strong>kb-python 0.29.1</strong> to turn single-cell RNA reads into gene-expression counts in microglia derived from human induced pluripotent stem cells. The counts supplied the RNA measurements for the team’s analysis of microglial activation; protein measurements came from a separate analysis.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-microglial-activation-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1016/j.neuron.2026.07.001" target="_blank" rel="noopener noreferrer">McQuade, Mishra et al., Neuron (2026)</a> — Published study of gene regulation in human microglial activation.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13505846/#S43" target="_blank" rel="noopener noreferrer">Published STAR Methods, “Single-cell RNA Sequence Alignment”</a> — The published methods identify kb-python 0.29.1 for the gene-expression libraries and cite the kallisto/bustools and kb-python protocol.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kb-python-vampire-bat-gene-expression" data-impact-card aria-labelledby="kb-python-vampire-bat-gene-expression-title">
           <header>
             <time class="impact-date" datetime="2026-07-24">July 24, 2026</time>
@@ -765,6 +788,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="pflog-ucla-visualization-benchmark" data-impact-card aria-labelledby="pflog-ucla-visualization-benchmark-title">
+          <header>
+            <time class="impact-date" datetime="2026-05-27">May 27, 2026</time>
+            <h2 id="pflog-ucla-visualization-benchmark-title"><a href="/impact/pflog-ucla-visualization-benchmark">A UCLA benchmark tested early PFlog as a preprocessing choice for visualizing single-cell atlases</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://www.biorxiv.org/content/10.1101/2022.05.06.490859v1" target="_blank" rel="noopener noreferrer" aria-label="PFlog v1: Depth normalization for single-cell genomics count data · bioRxiv, 2022" title="Depth normalization for single-cell genomics count data · bioRxiv, 2022">PFlog v1</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Zhiqian Zhai reimplemented the original PFlog1pPF transform as <strong>one of seven normalization methods</strong>. The benchmark compared 180 complete pipelines that combined normalization, integration and visualization; a pipeline using sctransform was favored overall. The comparison tested the early transform, not the later shifted CLR method.</p>
+          <details class="impact-details">
+            <summary aria-describedby="pflog-ucla-visualization-benchmark-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://escholarship.org/content/qt7vt623b9/qt7vt623b9.pdf#page=169" target="_blank" rel="noopener noreferrer">Zhai, UCLA dissertation, chapter 4</a> — The benchmark design and chapter discussion distinguish the normalization choices from the complete pipeline comparison.</li>
+                <li><a href="https://github.com/zhiqianZ/vizbench-r/blob/51a7040873722623d0d48685410ae18e53f7d01a/utils/normalize_utils.py#L47-L91" target="_blank" rel="noopener noreferrer">vizbench-r, normalization implementation</a> — Implements proportional fitting before and after the log1p transformation.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kallisto-bustools-leukemia-protein-tags" data-impact-card aria-labelledby="kallisto-bustools-leukemia-protein-tags-title">
           <header>
             <time class="impact-date" datetime="2026-05-22">May 22, 2026</time>
@@ -831,6 +877,8 @@
                 <li><a href="https://igvf.org/news/seqspec/" target="_blank" rel="noopener noreferrer">IGVF’s adoption announcement</a> — “every dataset submitted to the consortium includes an associated seqspec file”.</li>
                 <li><a href="https://bsky.app/profile/igvfconsortium.bsky.social/post/3mm7zv5kwps2n" target="_blank" rel="noopener noreferrer">IGVF’s dated adoption post</a></li>
                 <li><a href="https://github.com/IGVF/single-cell-pipeline#introduction" target="_blank" rel="noopener noreferrer">IGVF single-cell pipeline, Introduction and inputs</a> — documents the specification as a workflow input.</li>
+                <li><a href="https://github.com/DataBiosphere/meta-disco/issues/565" target="_blank" rel="noopener noreferrer">AnVIL IGVF Mouse R1, September 28, 2026 reconciliation</a> — A curator counted 1,949 seqspec YAML files: 1,947 associated with single-nucleus RNA sequencing and two with single-nucleus ATAC sequencing. These are metadata files, not sample counts. The issue asks how to classify the files.</li>
+                <li><a href="https://github.com/DataBiosphere/meta-disco/issues/599" target="_blank" rel="noopener noreferrer">Related AnVIL file-lineage discussion</a> — Tracks how to represent file relationships; it does not establish a change to the seqspec standard.</li>
               </ul>
             </section>
           </details>
@@ -1627,6 +1675,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="ffq-physalia-fastq" data-impact-card aria-labelledby="ffq-physalia-fastq-title">
+          <header>
+            <time class="impact-date" datetime="2024">2024</time>
+            <h2 id="ffq-physalia-fastq-title"><a href="/impact/ffq-physalia-fastq">A Physalia course used ffq to teach how to find the sequencing reads behind a published atlas</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">In Jacques Serizay’s single-cell course, learners start with a human epididymis atlas in GEO (GSE148963) and use ffq to look up its raw FASTQ files. The <strong>2024 and 2025 editions</strong> use the same exercise. Learners save the file links rather than downloading the whole dataset; SRA Explorer is offered as an alternative.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-physalia-fastq-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://jserizay.com/scRNAseq_Physalia_2024/content/day1/Lab1_Intro.html#raw-fastq-reads-from-geo" target="_blank" rel="noopener noreferrer">Physalia 2024, Lab 1, “Raw FASTQ reads from GEO”</a> — Identifies the atlas, the ffq lookup and the alternative.</li>
+                <li><a href="https://jserizay.com/scRNAseq_Physalia_2025/content/day1/Lab1_Intro.html#raw-fastq-reads-from-geo" target="_blank" rel="noopener noreferrer">Physalia 2025, same exercise</a> — Documents reuse of the lesson, not a second independent adoption.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="ffq-snparcher-download-fallback" data-impact-card aria-labelledby="ffq-snparcher-download-fallback-title">
           <header>
             <time class="impact-date" datetime="2023-12-09">December 9, 2023</time>
@@ -1740,6 +1811,53 @@
               <ul>
                 <li><a href="https://link.springer.com/article/10.1007/s00216-023-04981-4#Fig2" target="_blank" rel="noopener noreferrer">Ncongwane, Ndinteh &amp; Smit, Analytical and Bioanalytical Chemistry (2023), flow setup and Fig. 2B</a> — names the Poseidon controller and shows the two pumps.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12209999/#rcm10101-sec-0008" target="_blank" rel="noopener noreferrer">Ncongwane et al., Rapid Communications in Mass Spectrometry (2025), Methods §2.2</a> — the sample and reagent were “loaded onto the Poseidon pumps”; the authors cite their earlier procedure.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="ffq-ffs-downloads" data-impact-card aria-labelledby="ffq-ffs-downloads-title">
+          <header>
+            <time class="impact-date" datetime="2023-08-17">August 17, 2023</time>
+            <h2 id="ffq-ffs-downloads-title"><a href="/impact/ffq-ffs-downloads">An independent extension turned ffq’s sequencing-file locations into download scripts</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Dave Tang wrote ffs to turn the file locations returned by ffq into commands for FTP, Aspera or AWS. In his worked example, ffq located the data and Aspera transferred <strong>four FASTQ files from two sequencing runs</strong>.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-ffs-downloads-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://davetang.org/muse/2023/08/17/download-from-the-sra-using-ffq-and-ffs/" target="_blank" rel="noopener noreferrer">Dave Tang, August 2023 walkthrough and transfer log</a> — Shows the completed transfers for SRR292241 and SRR390728.</li>
+                <li><a href="https://github.com/davetang/research_parasite/blob/726358a9a520041cade4be294239d6ffdd34fd06/script/ffs#L20-L28" target="_blank" rel="noopener noreferrer">ffs source, supported transfer options</a> — The script belongs to Tang’s project, not to ffq.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="poseidon-ratberrypi" data-impact-card aria-labelledby="poseidon-ratberrypi-title">
+          <header>
+            <time class="impact-date" datetime="2023-08">August 2023</time>
+            <h2 id="poseidon-ratberrypi-title"><a href="/impact/poseidon-ratberrypi">A modified Poseidon pump supplies liquid rewards to multiple ports in a behavioral research system</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Caltech’s Siapas Laboratory built the reward system for ratBerryPi around a modified Poseidon pump. The system directs liquid from one syringe to multiple ports and refills the syringe from a reservoir without removing it. The lab published <strong>four printable pump parts</strong> and instructions for assembling them.</p>
+          <details class="impact-details">
+            <summary aria-describedby="poseidon-ratberrypi-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/Siapas-Laboratory/ratBerryPi/blob/45befbd06e4ca0c1dd2362dbb3047b7a73e5b9ac/README.md" target="_blank" rel="noopener noreferrer">Siapas Laboratory, August 2023 project description</a> — Documents the design by this date, not when the lab first adopted it.</li>
+                <li><a href="https://github.com/Siapas-Laboratory/ratBerryPi/blob/28f2e4bc5fc4417b5cfa20feff830bf696b7098e/README.md#overview" target="_blank" rel="noopener noreferrer">ratBerryPi, system overview</a> — Credits Poseidon and describes reward routing and refilling.</li>
+                <li><a href="https://github.com/Siapas-Laboratory/ratBerryPi/blob/28f2e4bc5fc4417b5cfa20feff830bf696b7098e/docs/hardware_assembly.md#pump-assembly" target="_blank" rel="noopener noreferrer">Pump assembly and printable parts</a> — Lists the four parts used in the pump assembly.</li>
               </ul>
             </section>
           </details>
@@ -2214,6 +2332,30 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="thermocell-flow-power-comparison" data-impact-card aria-labelledby="thermocell-flow-power-comparison-title">
+          <header>
+            <time class="impact-date" datetime="2021-09-24">September 24, 2021</time>
+            <h2 id="thermocell-flow-power-comparison-title"><a href="/impact/thermocell-flow-power-comparison">A flow thermocell supplied a published reference point for power recovered during cooling</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1039/C7SE00161D" target="_blank" rel="noopener noreferrer" aria-label="Flow thermocell: Thermo-electrochemical generator: energy harvesting &amp; thermoregulation for liquid cooling applications · Sustainable Energy &amp; Fuels, 2017" title="Thermo-electrochemical generator: energy harvesting &amp; thermoregulation for liquid cooling applications · Sustainable Energy &amp; Fuels, 2017">Flow thermocell</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Ikeda, Cho and Murakami measured <strong>10.2 W/m²</strong> with their own device and compared it with earlier work on recovering electricity during liquid cooling. They attributed <strong>0.05 W/m²</strong> to the 2017 thermocell paper I coauthored with Kazim, Stephens and Cola. The devices operated under different conditions; this was a comparison with published measurements, not a head-to-head test.</p>
+          <details class="impact-details">
+            <summary aria-describedby="thermocell-flow-power-comparison-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1039/D1SE01264A" target="_blank" rel="noopener noreferrer">Ikeda, Cho and Murakami, Sustainable Energy &amp; Fuels (2021)</a> — Page 5971, discussion of Fig. 4a: 0.05 W/m² is reference 23. The adjacent 0.36 W/m² belongs to reference 28, a different paper.</li>
+                <li><a href="https://doi.org/10.1039/C7SE00161D" target="_blank" rel="noopener noreferrer">Kazim, Booeshaghi, Stephens and Cola (2017), reference 23</a> — The original flow thermocell study used for this literature comparison.</li>
+                <li><a href="https://doi.org/10.1115/1.4040819" target="_blank" rel="noopener noreferrer">Kazim and Cola (2019), reference 28</a> — Source of the separate 0.36 W/m² comparison.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kallisto-bustools-cell-type-comparison" data-impact-card aria-labelledby="kallisto-bustools-cell-type-comparison-title">
           <header>
             <time class="impact-date" datetime="2021-09-14">September 14, 2021</time>
@@ -2233,6 +2375,29 @@
               <ul>
                 <li><a href="https://doi.org/10.1186/s12864-021-07930-6" target="_blank" rel="noopener noreferrer">Shainer &amp; Stemmer, BMC Genomics (2021), Results and read-preprocessing Methods</a> — “twenty-two published single-cell sequencing datasets from eight different organisms”; see Table 1 for inputs and Fig. 1 for the comparison.</li>
                 <li><a href="https://github.com/mstemmer/kb-helper" target="_blank" rel="noopener noreferrer">Companion kb-helper repository</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kb-python-embryo-reference" data-impact-card aria-labelledby="kb-python-embryo-reference-title">
+          <header>
+            <time class="impact-date" datetime="2021-08-17">August 17, 2021</time>
+            <h2 id="kb-python-embryo-reference-title"><a href="/impact/kb-python-embryo-reference">kb-python brought human embryo sequencing data into a common-reference comparison of early cell types</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Mackinlay and colleagues used kb-python with a custom read layout and barcode list to count gene expression in <strong>one of three datasets</strong> against the same human reference genome, GRCh38. They processed the other two with kallisto batch. Reanalyzing all three changed some marker genes and cell-type scores in Figures 2 and 4, but not the authors’ interpretation.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-embryo-reference-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.7554/eLife.63930" target="_blank" rel="noopener noreferrer">Mackinlay et al., eLife (2021), sequencing data analysis</a> — Identifies the Zhou embryo dataset (GSE109555) and distinguishes its processing from that of the other datasets.</li>
+                <li><a href="https://elifesciences.org/articles/63930/peer-reviews" target="_blank" rel="noopener noreferrer">Authors’ response to reviewer 1, point 1</a> — Reports what changed after the combined reanalysis and what did not.</li>
               </ul>
             </section>
           </details>
@@ -2349,6 +2514,29 @@
               <ul>
                 <li><a href="https://doi.org/10.1021/acs.jchemed.0c01115" target="_blank" rel="noopener noreferrer">Rogosic et al., Journal of Chemical Education (2021 issue), Modular Science Kit</a></li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7876798/#fig1" target="_blank" rel="noopener noreferrer">Fig. 1G: photograph of the pumps in the kit</a> — caption: “picture of the Poseidon pumps used.” Source article: CC BY-NC-ND; linked rather than reproduced.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kb-python-scrna-qc-report" data-impact-card aria-labelledby="kb-python-scrna-qc-report-title">
+          <header>
+            <time class="impact-date" datetime="2020-03-06">March 6, 2020</time>
+            <h2 id="kb-python-scrna-qc-report-title"><a href="/impact/kb-python-scrna-qc-report">A single-cell workflow turned kb-python output into a Cell Ranger-style quality report</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">The scRNA_pre_process workflow combines kallisto/bustools run statistics from kb-python with a filtered count matrix and a barcode-rank plot. Its published report for the blood-cell dataset pbmc_1k_v3 shows <strong>66,601,887 reads processed</strong> and <strong>1,226 estimated cells</strong>. DropletUtils, not kb-python, selected the cell barcodes.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-scrna-qc-report-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/Sarah145/scRNA_pre_process/blob/0331f4e85e6ea31028992bb95f065575a2170195/README.md" target="_blank" rel="noopener noreferrer">scRNA_pre_process, pipeline and report inputs</a> — Describes kb quantification, emptyDrops filtering and report generation from inspect.json, run_info.json and the filtered matrix.</li>
+                <li><a href="https://github.com/Sarah145/scRNA_pre_process/blob/0331f4e85e6ea31028992bb95f065575a2170195/imgs/example_html_summary.png" target="_blank" rel="noopener noreferrer">Rendered pbmc_1k_v3 report, March 6, 2020</a> — Displays the read count, estimated cell count and barcode-rank plot for this example.</li>
               </ul>
             </section>
           </details>
