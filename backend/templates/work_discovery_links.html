@@ -1,8 +1,10 @@
 <div class="work-reading">
 {% if reading %}<p><a class="work-read-link" href="{{ reading.href }}">{{ reading.label }}</a>{% if reading.venue %} · {{ reading.venue }}{% endif %}{% if reading.year %} ({{ reading.year }}){% endif %}</p>{% endif %}
+{% for r in related if r.resource_type == 'dataset' %}<p>Dataset: <a href="{{ r.url }}">{{ r.label }}</a></p>{% endfor %}
 <details class="work-discovery">
   <summary>Sources and related work</summary>
   <div class="work-discovery-content">
+  {% if related %}<h3>Related works</h3><ul>{% for r in related %}<li><a href="{{ r.url }}">{{ r.label }}</a> — {{ r.statement }}</li>{% endfor %}</ul>{% endif %}
   {% if questions %}<h3>What this work answered</h3>{% endif %}
   {% for q in questions %}<p><a href="{{ q.url }}">{{ q.label }}</a><br>{{ q.description }}</p>{% endfor %}
   {% if findings %}<h3>From the indexed paper</h3><ul>{% for f in findings %}

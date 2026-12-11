@@ -24,10 +24,10 @@
       {% for work in works %}
       <li class="publication-item"><article class="publication-card">
         <h2 class="publication-title"><a class="publication-page-link" href="{{ work.url }}">{{ work.title }}</a></h2>
-        <div class="publication-citation-metric" aria-label="{{ work.citations }} citations"><span class="publication-citation-number">{{ "{:,}".format(work.citations) }}</span><span class="publication-citation-label">citations</span></div>
+        {% if work.citations is not none %}{% set unit = 'citation' if work.citations == 1 else 'citations' %}<div class="publication-citation-metric" aria-label="{{ work.citations }} {{ unit }}"><span class="publication-citation-number">{{ "{:,}".format(work.citations) }}</span><span class="publication-citation-label">{{ unit }}</span></div>{% endif %}
         <p class="publication-summary">{{ work.summary }}</p>
         {% if work.versions %}
-        <div class="publication-card-versions"><span class="publication-card-versions-label">Versions:</span>
+        <div class="publication-card-versions"><span class="publication-card-versions-label">{{ {'dataset':'Dataset', 'thesis':'Thesis', 'preprint':'Preprint'}.get(work.resource_type, 'Versions') }}:</span>
           {% for version in work.versions %}
             {% set href = version.url or version.doi %}{% if href %}<a class="publication-card-version-link" href="{{ href }}">{% endif %}{{ version.name or 'Version' }} ({{ (version.date or 'n.d.')[:4] }}){% if href %}</a>{% endif %}{{ ", " if not loop.last }}
           {% endfor %}

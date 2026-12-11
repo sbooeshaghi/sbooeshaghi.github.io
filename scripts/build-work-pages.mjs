@@ -3,21 +3,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createWorkRelationProjector } from "./lib/work-relation-view.mjs";
+import { siteGraph } from "./lib/site-graph.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
 const publicationsPath = path.join(rootDir, "db", "publications.json");
 const citedByPath = path.join(rootDir, "db", "cited-by.json");
-const resourceIndexPath = path.join(rootDir, "db", "resource-index.json");
 const worksDir = path.join(rootDir, "works");
 
 const publications = JSON.parse(fs.readFileSync(publicationsPath, "utf8"));
 const citedByData = fs.existsSync(citedByPath)
   ? JSON.parse(fs.readFileSync(citedByPath, "utf8"))
   : { works: {} };
-const resourceIndex = fs.existsSync(resourceIndexPath)
-  ? JSON.parse(fs.readFileSync(resourceIndexPath, "utf8"))
-  : { objects: [], connections: [], sources: [] };
+const resourceIndex = siteGraph();
 const projectWorkRelations = createWorkRelationProjector(resourceIndex);
 const figuresPath = path.join(rootDir, "db", "work-figures.json");
 const figuresByWork = fs.existsSync(figuresPath)
@@ -248,10 +246,10 @@ function renderPage(publication) {
           <p>${summaryHTML}</p>
         </div>
         <dl class="study-stats">
-          <div>
+          ${citedByData.works?.[slug] ? `<div>
             <dt>Citations</dt>
             <dd>${citationCount}</dd>
-          </div>
+          </div>` : ""}
           <div>
             <dt>Relations</dt>
             <dd>${relationCount}</dd>

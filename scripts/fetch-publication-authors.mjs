@@ -11,8 +11,8 @@ const publicationAuthorsPath = path.join(
   "publication-authors.json"
 );
 const authorOrcidsPath = path.join(rootDir, "db", "author-orcids.json");
-const crossrefUserAgent =
-  "sbooeshaghi.github.io citation metadata build (mailto:sina@caltech.edu)";
+const crossrefUserAgent = "sina.bio bibliography/1.0";
+const missingOnly = process.argv.includes("--missing-only");
 
 const publications = JSON.parse(fs.readFileSync(publicationsPath, "utf8"));
 const existingPublicationAuthors = fs.existsSync(publicationAuthorsPath)
@@ -33,7 +33,7 @@ function slugify(value) {
 }
 
 function doiFromURL(value) {
-  return String(value).replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "");
+  return String(value || "").replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "");
 }
 
 function normalizeName(value) {
@@ -260,9 +260,9 @@ function applyAuthorOrcidOverrides(works) {
       continue;
     }
     if (author.orcid && author.orcid !== override) {
-      throw new Error(
-        `Author ORCID override conflicts with Crossref for ${author.name}`
-      );
+      // A name match is not evidence against an identifier on this byline.
+      console.warn(`Preserving the source ORCID for ${author.name}; not applying the name-only override.`);
+      continue;
     }
     author.orcid = override;
   }
@@ -273,10 +273,15 @@ const output = {
   sources: [
     "Crossref DOI metadata with cross-version and cross-work ORCID backfill",
     "Authorlink unique exact-name ORCID overrides",
+    "Reviewed DataCite and institutional repository creator bylines",
   ],
   works: {},
 };
 const failures = [];
+// A public Crossref work-list export can seed a batch without one request per DOI.
+const cachePath = process.argv.find(arg => arg.startsWith("--crossref-cache="))?.split("=").slice(1).join("=");
+const cached = new Map((cachePath ? JSON.parse(fs.readFileSync(cachePath)).message.items : [])
+  .map(item => [item.DOI.toLowerCase(), item]));
 
 for (const publication of publications) {
   const slug = slugify(publication.title);
@@ -286,12 +291,21 @@ for (const publication of publications) {
     const doi = doiFromURL(link.doi);
 
     try {
-      const message = await fetchCrossrefWork(doi);
-      const authors = parseAuthors(message);
+      const previous = existingPublicationAuthors?.works?.[slug]?.versions?.find(
+        row => row.date === link.date && row.name === link.name &&
+          (doi ? row.doi?.toLowerCase() === doi.toLowerCase() : row.url === link.url));
+      if (missingOnly && previous) {
+        versions.push(previous);
+        continue;
+      }
+      // DataCite and institutional handle records carry a reviewed creator byline.
+      const authors = link.authors || parseAuthors(cached.get(doi.toLowerCase()) || await fetchCrossrefWork(doi));
+      if (!authors.length) throw new Error("No public author byline");
 
       versions.push({
         name: link.name,
         doi,
+        ...(!doi && link.url ? {url: link.url} : {}),
         date: link.date,
         authors: uniqueAuthors(authors).map((author) => {
           if (!author.orcid) {
@@ -306,7 +320,7 @@ for (const publication of publications) {
     }
   }
 
-  backfillORCIDsAcrossVersions(versions);
+  if (!missingOnly) backfillORCIDsAcrossVersions(versions);
 
   output.works[slug] = {
     title: publication.title,
@@ -314,7 +328,7 @@ for (const publication of publications) {
   };
 }
 
-backfillORCIDsAcrossWorks(output.works);
+if (!missingOnly) backfillORCIDsAcrossWorks(output.works);
 applyAuthorOrcidOverrides(output.works);
 
 const authorCount = Object.values(output.works).reduce(

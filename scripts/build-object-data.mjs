@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bucketForObjectId, createObjectViewProjector } from "./lib/object-view.mjs";
+import { siteGraph } from "./lib/site-graph.mjs";
 
 const BUCKET_COUNT = 64;
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const indexPath = path.join(rootDir, "db", "resource-index.json");
 const outputDir = path.join(rootDir, "object-data");
-const resourceIndex = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+const resourceIndex = siteGraph();
 const projectObject = createObjectViewProjector(resourceIndex);
 const buckets = Array.from({ length: BUCKET_COUNT }, () => ({}));
 

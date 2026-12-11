@@ -32,7 +32,9 @@ def reading_link(versions):
                 continue
             href = "https://doi.org/" + v["doi"]
         is_preprint = bool(re.match(r"(?:bioRxiv|medRxiv|arXiv)\b", venue, re.I))
-        link = {"href": href, "label": "Read the preprint" if is_preprint else "Read the paper",
+        resource_type = v["resource_type"] if "resource_type" in v.keys() else None
+        label = {"dataset": "Open the dataset", "thesis": "Read the thesis"}.get(resource_type)
+        link = {"href": href, "label": label or ("Read the preprint" if is_preprint else "Read the paper"),
                 "venue": venue, "year": (v["date"] or "")[:4]}
         if not is_preprint:
             return link
@@ -79,9 +81,10 @@ def render_works(database, root, origin):
         works.append({
             "title": item["title"], "summary": item["summary"], "url": rows[work_id],
             "versions": item.get("versions") or item.get("links", []),
-            "citations": counts.get(work_id.removeprefix("work:"), 0),
+            "citations": counts.get(work_id.removeprefix("work:")),
+            "resource_type": item.get("resource_type", ""),
         })
-    ranked = sorted((w["citations"] for w in works), reverse=True)
+    ranked = sorted((w["citations"] for w in works if w["citations"] is not None), reverse=True)
     metrics = [(len(works), "works"), (coauthors, "coauthors"), (sum(ranked), "citations"),
                (sum(n >= rank for rank, n in enumerate(ranked, 1)), "h-index")]
     return render_template("publications.html", works=works, metrics=metrics, origin=origin)
@@ -98,7 +101,8 @@ def render_rich_work(database, selected, path, origin):
         SELECT o.url, json_extract(o.properties, '$.venue') AS venue,
                json_extract(o.properties, '$.date') AS date,
                json_extract(o.properties, '$.doi') AS doi,
-               json_extract(o.properties, '$.url') AS version_href, o.label, o.description
+               json_extract(o.properties, '$.url') AS version_href,
+               json_extract(o.properties, '$.resource_type') AS resource_type, o.label, o.description
         FROM json_each(?) ids CROSS JOIN objects o ON o.id=ids.value WHERE o.kind='publication'
         ORDER BY date DESC, o.id
     """, parameters).fetchall()
@@ -130,19 +134,25 @@ def render_rich_work(database, selected, path, origin):
         if row:
             findings.append(row)
     impacts = properties.get("impacts", [])
+    related = database.execute("""
+        SELECT o.label, o.url, json_extract(o.properties, '$.resource_type') AS resource_type, c.statement
+        FROM connections c JOIN objects o ON o.id = CASE WHEN c.source_id=? THEN c.target_id ELSE c.source_id END
+        WHERE (c.source_id=? OR c.target_id=?) AND o.kind='work' ORDER BY o.label
+    """, (selected["id"],)*3).fetchall()
     canonical = origin + selected["path"]
     api = "/api/fetch?" + urlencode({"id": selected["id"]})
-    schema = {"@context":"https://schema.org", "@type":"CreativeWork", "@id":canonical, "url":canonical,
+    types = {"dataset":"Dataset", "thesis":"Thesis"}
+    schema = {"@context":"https://schema.org", "@type":types.get(properties.get("resource_type"), "CreativeWork"), "@id":canonical, "url":canonical,
               "name":selected["label"], "description":selected["description"]}
     if versions:
-        schema["workExample"] = [{"@type":"ScholarlyArticle", "@id":origin + v["url"], "name":v["label"],
+        schema["workExample"] = [{"@type":types.get(v["resource_type"], "ScholarlyArticle"), "@id":origin + v["url"], "name":v["label"],
                                   **({"sameAs":"https://doi.org/" + v["doi"]} if v["doi"] else {})}
                                  for v in versions]
     head = render_template("work_discovery_head.html", canonical=canonical, api=api, schema=schema)
     details = render_template("work_discovery_links.html", versions=versions, software=software,
                               reading=reading_link(versions),
                               impacts=impacts, figures=properties.get("figures", []), api=api,
-                              questions=questions, findings=findings)
+                              questions=questions, findings=findings, related=related)
     # Put links before the (sometimes large) embedded inspector JSON, so even
     # clients that read only the start of an article reach its citable records.
     marker = '<section class="relationship-inspector"'

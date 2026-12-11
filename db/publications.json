@@ -1,5 +1,153 @@
 [
   {
+    "title": "UniPerturb: a unified end-to-end pipeline for reproducible analysis of consortium-scale single-cell CRISPR screen datasets",
+    "resource_type": "preprint",
+    "links": [
+      {
+        "title": "UniPerturb: a unified end-to-end pipeline for reproducible analysis of consortium-scale single-cell CRISPR screen datasets",
+        "doi": "https://doi.org/10.64898/2026.12.08.772420",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.12.08.772420v2",
+        "date": "2026-12-09",
+        "name": "bioRxiv v2",
+        "resource_type": "preprint"
+      }
+    ],
+    "summary": "Four labs ran the same single-cell CRISPR screen using different technologies. UniPerturb took their sequencing reads through the same analysis, allowing the labs to compare which genes responded to each perturbation."
+  },
+  {
+    "title": "Commons Cell Atlas Data — Raw Count Matrices",
+    "resource_type": "dataset",
+    "links": [
+      {
+        "title": "Commons Cell Atlas Data — Raw Count Matrices",
+        "doi": "https://doi.org/10.22002/vbbgs-2pk87",
+        "url": "https://data.caltech.edu/records/vbbgs-2pk87",
+        "date": "2026-11-17",
+        "name": "CaltechDATA",
+        "resource_type": "dataset",
+        "authors": [
+          {
+            "name": "Sina Booeshaghi",
+            "orcid": "https://orcid.org/0000-0002-6442-4502"
+          }
+        ]
+      }
+    ],
+    "summary": "These count matrices bring together 3,619,814 cells from 656 public human single-cell RNA-seq samples across 27 tissues. All samples were processed the same way, and each can be traced to its original study.",
+    "related_works": [
+      {
+        "id": "work:algorithms-for-a-commons-cell-atlas",
+        "statement": "The CaltechDATA deposit lists these count matrices as a supplement to Algorithms for a Commons Cell Atlas."
+      },
+      {
+        "id": "work:a-human-commons-cell-atlas-reveals-cell-type-specificity-for-oas1-isoforms",
+        "statement": "The CaltechDATA deposit lists these count matrices as a supplement to the study of OAS1 isoforms."
+      }
+    ]
+  },
+  {
+    "title": "Determining gene specificity from multivariate single-cell RNA sequencing data",
+    "links": [
+      {
+        "title": "Determining gene specificity from multivariate single-cell RNA sequencing data",
+        "doi": "https://doi.org/10.1186/s12859-026-06740-5",
+        "date": "2026-11-17",
+        "name": "BMC Bioinformatics",
+        "resource_type": "journal-article"
+      },
+      {
+        "doi": "https://doi.org/10.1101/2025.11.21.689845",
+        "date": "2025-11-24",
+        "name": "bioRxiv",
+        "summary": "Single-cell atlases can reveal where genes are specific, but marker interpretation becomes complicated when variation spans cell types, tissues, strains, and individuals. Existing specificity measures do not always satisfy clear information-theoretic properties or handle multivariate context. ember introduces entropy-based metrics for gene specificity and applies them to mouse and human datasets, revealing context-dependent markers, housekeeping genes, strain effects, and PBMC variation localized to classical monocytes."
+      }
+    ],
+    "summary": "Single-cell atlases can reveal where genes are specific, but marker interpretation becomes complicated when variation spans cell types, tissues, strains, and individuals. Existing specificity measures do not always satisfy clear information-theoretic properties or handle multivariate context. ember introduces entropy-based metrics for gene specificity and applies them to mouse and human datasets, revealing context-dependent markers, housekeeping genes, strain effects, and PBMC variation localized to classical monocytes."
+  },
+  {
+    "title": "Denoising single-cell ATAC-seq data with Shannon entropy",
+    "resource_type": "preprint",
+    "links": [
+      {
+        "title": "Denoising single-cell ATAC-seq data with Shannon entropy",
+        "doi": "https://doi.org/10.64898/2026.10.20.760589",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.10.20.760589v1",
+        "date": "2026-10-23",
+        "name": "bioRxiv",
+        "resource_type": "preprint"
+      }
+    ],
+    "summary": "Empty droplets and damaged nuclei can obscure which regions of DNA are accessible in a cell. SADE uses Shannon entropy to measure how sequencing reads are distributed across the genome. Filtering droplets by that measure made accessible regions easier to detect."
+  },
+  {
+    "title": "Single-Nucleus Analysis of Human White Adipose Tissue Reveals Adipocyte Subsets with Distinct Metabolic Profiles",
+    "links": [
+      {
+        "title": "Single-nucleus analysis of human white adipose tissue reveals adipocyte subsets with distinct metabolic profiles",
+        "doi": "https://doi.org/10.1038/s41467-026-75426-6",
+        "date": "2026-08-05",
+        "name": "Nature Communications",
+        "resource_type": "journal-article"
+      },
+      {
+        "doi": "https://doi.org/10.1101/2025.09.14.673351",
+        "date": "2025-09-16",
+        "name": "bioRxiv",
+        "summary": "Human white adipose tissue contributes to metabolic disease, but depot-level measurements can miss functionally distinct adipocyte states. The challenge is resolving adipocyte heterogeneity and linking those states to obesity, glycemia, diabetes, and regulators of adipogenesis. Single-nucleus profiling identifies ADIPOMAThi and ADIPOMATlo adipocytes with distinct metabolic profiles and implicates TSHZ3 as an in vivo regulator of adipose tissue development."
+      }
+    ],
+    "summary": "Human white adipose tissue contributes to metabolic disease, but depot-level measurements can miss functionally distinct adipocyte states. The challenge is resolving adipocyte heterogeneity and linking those states to obesity, glycemia, diabetes, and regulators of adipogenesis. Single-nucleus profiling identifies ADIPOMAThi and ADIPOMATlo adipocytes with distinct metabolic profiles and implicates TSHZ3 as an in vivo regulator of adipose tissue development."
+  },
+  {
+    "title": "Characterization of spatial homogeneous regions in tissues with concordex",
+    "links": [
+      {
+        "title": "Characterization of spatial homogeneous regions in tissues with concordex",
+        "doi": "https://doi.org/10.1186/s44330-026-00086-3",
+        "date": "2026-06-30",
+        "name": "BMC Methods",
+        "resource_type": "journal-article"
+      },
+      {
+        "doi": "https://doi.org/10.1101/2023.06.28.546949",
+        "date": "2023-06-30",
+        "name": "bioRxiv",
+        "summary": "Single-cell RNA-seq analyses often use labels, clusters, and integration assessments derived from kNN graphs, but two-dimensional embeddings can distort the graph while inviting visual overinterpretation. The gap is a direct, quantitative way to test whether categorical labels agree with local neighborhoods without depending on UMAP aesthetics or hyperparameters. CONCORDEX computes same-label and different-label neighbor fractions, compares concordance with random labelings, and shows strong agreement with simulated assignment accuracy while exposing misleading integration and cluster views."
+      }
+    ],
+    "versions": [
+      {
+        "title": "Characterization of spatial homogeneous regions in tissues with concordex",
+        "doi": "https://doi.org/10.1186/s44330-026-00086-3",
+        "date": "2026-06-30",
+        "name": "BMC Methods",
+        "resource_type": "journal-article"
+      },
+      {
+        "title": "Characterization of spatial homogeneous regions in tissues with concordex",
+        "url": "https://www.biorxiv.org/content/10.1101/2023.06.28.546949v3",
+        "date": "2025-06-19",
+        "name": "bioRxiv v3",
+        "summary": "Spatial transcriptomics can reveal tissue organization, but spatially variable gene calls are hard to interpret when cell-type composition and location are entangled. Existing domain methods may identify regions without separating cell-type effects from spatial effects or their interactions. concordex defines spatial homogeneous regions from kNN neighborhood composition, works with discrete or continuous labels across SRT platforms, and pairs those regions with a negative-binomial GLM to identify subtle spatial and cell-type interaction patterns."
+      },
+      {
+        "title": "Quantitative assessment of single-cell RNA-seq clustering with CONCORDEX",
+        "url": "https://www.biorxiv.org/content/10.1101/2023.06.28.546949v2?versioned=true",
+        "date": "2024-07-18",
+        "name": "bioRxiv v2",
+        "summary": "Spatial transcriptomics aims to organize cells into tissue regions whose composition reflects biology rather than plotting artifacts. Existing spatial-domain methods often rely on gene expression smoothing or neural networks, leaving the definition of a region ambiguous and sometimes conflating cell type with tissue domain. concordex builds neighborhood consolidation matrices on kNN graphs to identify spatial homogeneous regions across liver, cerebellum, and simulations, while also quantifying cluster and integration relationships in non-spatial transcriptomics."
+      },
+      {
+        "title": "Quantitative assessment of single-cell RNA-seq clustering with CONCORDEX",
+        "url": "https://www.biorxiv.org/content/10.1101/2023.06.28.546949v1?versioned=true",
+        "date": "2023-06-30",
+        "name": "bioRxiv v1",
+        "summary": "Single-cell RNA-seq analyses often use labels, clusters, and integration assessments derived from kNN graphs, but two-dimensional embeddings can distort the graph while inviting visual overinterpretation. The gap is a direct, quantitative way to test whether categorical labels agree with local neighborhoods without depending on UMAP aesthetics or hyperparameters. CONCORDEX computes same-label and different-label neighbor fractions, compares concordance with random labelings, and shows strong agreement with simulated assignment accuracy while exposing misleading integration and cluster views."
+      }
+    ],
+    "summary": "Spatial transcriptomics can reveal tissue organization, but spatially variable gene calls are hard to interpret when cell-type composition and location are entangled. Existing domain methods may identify regions without separating cell-type effects from spatial effects or their interactions. concordex defines spatial homogeneous regions from kNN neighborhood composition, works with discrete or continuous labels across SRT platforms, and pairs those regions with a negative-binomial GLM to identify subtle spatial and cell-type interaction patterns."
+  },
+  {
     "title": "The impact of package selection and versioning on single-cell RNA-seq analysis",
     "links": [
       {
@@ -76,30 +224,6 @@
       }
     ],
     "summary": "Long-read RNA sequencing can clarify transcript isoforms, but transcriptome-scale quantification still needs methods that are both accurate and computationally efficient. Existing long-read tools can be slower or more memory intensive, and enrichment strategies such as exome capture need quantitative evaluation. lr-kallisto adapts kallisto pseudoalignment for long reads and demonstrates accurate ONT quantification, improved performance with exome capture, and lower runtime and memory use."
-  },
-  {
-    "title": "Determining gene specificity from multivariate single-cell RNA sequencing data",
-    "links": [
-      {
-        "doi": "https://doi.org/10.1101/2025.11.21.689845",
-        "date": "2025-11-24",
-        "name": "bioRxiv",
-        "summary": "Single-cell atlases can reveal where genes are specific, but marker interpretation becomes complicated when variation spans cell types, tissues, strains, and individuals. Existing specificity measures do not always satisfy clear information-theoretic properties or handle multivariate context. ember introduces entropy-based metrics for gene specificity and applies them to mouse and human datasets, revealing context-dependent markers, housekeeping genes, strain effects, and PBMC variation localized to classical monocytes."
-      }
-    ],
-    "summary": "Single-cell atlases can reveal where genes are specific, but marker interpretation becomes complicated when variation spans cell types, tissues, strains, and individuals. Existing specificity measures do not always satisfy clear information-theoretic properties or handle multivariate context. ember introduces entropy-based metrics for gene specificity and applies them to mouse and human datasets, revealing context-dependent markers, housekeeping genes, strain effects, and PBMC variation localized to classical monocytes."
-  },
-  {
-    "title": "Single-Nucleus Analysis of Human White Adipose Tissue Reveals Adipocyte Subsets with Distinct Metabolic Profiles",
-    "links": [
-      {
-        "doi": "https://doi.org/10.1101/2025.09.14.673351",
-        "date": "2025-09-16",
-        "name": "bioRxiv",
-        "summary": "Human white adipose tissue contributes to metabolic disease, but depot-level measurements can miss functionally distinct adipocyte states. The challenge is resolving adipocyte heterogeneity and linking those states to obesity, glycemia, diabetes, and regulators of adipogenesis. Single-nucleus profiling identifies ADIPOMAThi and ADIPOMATlo adipocytes with distinct metabolic profiles and implicates TSHZ3 as an in vivo regulator of adipose tissue development."
-      }
-    ],
-    "summary": "Human white adipose tissue contributes to metabolic disease, but depot-level measurements can miss functionally distinct adipocyte states. The challenge is resolving adipocyte heterogeneity and linking those states to obesity, glycemia, diabetes, and regulators of adipogenesis. Single-nucleus profiling identifies ADIPOMAThi and ADIPOMATlo adipocytes with distinct metabolic profiles and implicates TSHZ3 as an in vivo regulator of adipose tissue development."
   },
   {
     "title": "Comparative survey-based study of noninvasive saliva collection devices",
@@ -250,41 +374,6 @@
     "summary": "Spatial organization is central to tissue function, and spatial omics needs exploratory tools that can reason directly over geometry, neighborhoods, and autocorrelation. Existing single-cell frameworks only partially incorporate the geospatial ESDA tradition and can also produce language-dependent results across R and Python implementations. Voyager combines SpatialFeatureExperiment geometry support, scalable univariate/bivariate/multivariate ESDA, reproducible tutorials, and compatibility-tested R/Python implementations to reveal signals such as library-size biology and negative spatial autocorrelation."
   },
   {
-    "title": "Characterization of spatial homogeneous regions in tissues with concordex",
-    "links": [
-      {
-        "doi": "https://doi.org/10.1101/2023.06.28.546949",
-        "date": "2023-06-30",
-        "name": "bioRxiv",
-        "summary": "Single-cell RNA-seq analyses often use labels, clusters, and integration assessments derived from kNN graphs, but two-dimensional embeddings can distort the graph while inviting visual overinterpretation. The gap is a direct, quantitative way to test whether categorical labels agree with local neighborhoods without depending on UMAP aesthetics or hyperparameters. CONCORDEX computes same-label and different-label neighbor fractions, compares concordance with random labelings, and shows strong agreement with simulated assignment accuracy while exposing misleading integration and cluster views."
-      }
-    ],
-    "versions": [
-      {
-        "title": "Characterization of spatial homogeneous regions in tissues with concordex",
-        "url": "https://www.biorxiv.org/content/10.1101/2023.06.28.546949v3",
-        "date": "2025-06-19",
-        "name": "bioRxiv v3",
-        "summary": "Spatial transcriptomics can reveal tissue organization, but spatially variable gene calls are hard to interpret when cell-type composition and location are entangled. Existing domain methods may identify regions without separating cell-type effects from spatial effects or their interactions. concordex defines spatial homogeneous regions from kNN neighborhood composition, works with discrete or continuous labels across SRT platforms, and pairs those regions with a negative-binomial GLM to identify subtle spatial and cell-type interaction patterns."
-      },
-      {
-        "title": "Quantitative assessment of single-cell RNA-seq clustering with CONCORDEX",
-        "url": "https://www.biorxiv.org/content/10.1101/2023.06.28.546949v2?versioned=true",
-        "date": "2024-07-18",
-        "name": "bioRxiv v2",
-        "summary": "Spatial transcriptomics aims to organize cells into tissue regions whose composition reflects biology rather than plotting artifacts. Existing spatial-domain methods often rely on gene expression smoothing or neural networks, leaving the definition of a region ambiguous and sometimes conflating cell type with tissue domain. concordex builds neighborhood consolidation matrices on kNN graphs to identify spatial homogeneous regions across liver, cerebellum, and simulations, while also quantifying cluster and integration relationships in non-spatial transcriptomics."
-      },
-      {
-        "title": "Quantitative assessment of single-cell RNA-seq clustering with CONCORDEX",
-        "url": "https://www.biorxiv.org/content/10.1101/2023.06.28.546949v1?versioned=true",
-        "date": "2023-06-30",
-        "name": "bioRxiv v1",
-        "summary": "Single-cell RNA-seq analyses often use labels, clusters, and integration assessments derived from kNN graphs, but two-dimensional embeddings can distort the graph while inviting visual overinterpretation. The gap is a direct, quantitative way to test whether categorical labels agree with local neighborhoods without depending on UMAP aesthetics or hyperparameters. CONCORDEX computes same-label and different-label neighbor fractions, compares concordance with random labelings, and shows strong agreement with simulated assignment accuracy while exposing misleading integration and cluster views."
-      }
-    ],
-    "summary": "Spatial transcriptomics can reveal tissue organization, but spatially variable gene calls are hard to interpret when cell-type composition and location are entangled. Existing domain methods may identify regions without separating cell-type effects from spatial effects or their interactions. concordex defines spatial homogeneous regions from kNN neighborhood composition, works with discrete or continuous labels across SRT platforms, and pairs those regions with a negative-binomial GLM to identify subtle spatial and cell-type interaction patterns."
-  },
-  {
     "title": "Assessing the multimodal tradeoff",
     "links": [
       {
@@ -369,6 +458,28 @@
     "summary": "Reliable genomics count analysis depends on normalization that preserves biological structure while removing technical effects. Common single-cell workflows still leave residual depth structure, alter within-cell ranks, or impose dense-memory costs. The 2026 v4 formulation defines PFlog as an Anscombe-calibrated shifted centered-log-ratio transform, proves it uniquely satisfies the desired equivariant criteria, and benchmarks it across hundreds of datasets with improved depth, rank, and geometry behavior."
   },
   {
+    "title": "Foundations and Applications of Single-Cell RNA Sequencing",
+    "resource_type": "thesis",
+    "links": [
+      {
+        "title": "Foundations and Applications of Single-Cell RNA Sequencing",
+        "doi": "https://doi.org/10.7907/ptbp-a779",
+        "url": "https://thesis.caltech.edu/14649/",
+        "date": "2022",
+        "name": "Caltech Ph.D. thesis",
+        "resource_type": "thesis",
+        "authors": [
+          {
+            "name": "Ali Sina Booeshaghi",
+            "orcid": "https://orcid.org/0000-0002-6442-4502"
+          }
+        ],
+        "existing_publication_id": "version:citing:2022-b-foundations-and-applications-of-single-cell-rna-sequencing"
+      }
+    ],
+    "summary": "This dissertation follows a single-cell experiment from collecting cells to measuring which RNA isoforms they express. It brings together the Poseidon and Colosseum instruments, kallisto and bustools, and a spatial map of isoform expression in the mouse primary motor cortex."
+  },
+  {
     "title": "A transcriptomic and epigenomic cell atlas of the mouse primary motor cortex",
     "links": [
       {
@@ -376,6 +487,14 @@
         "date": "2021-10-06",
         "name": "Nature",
         "summary": "Brain cell atlases are useful only when molecularly defined types are reproducible across assays and interpretable in anatomical context. Mouse primary motor cortex had fragmented transcriptomic and epigenomic evidence, including uncertainty about fine cell-type resolution and L4-like excitatory neurons. The atlas integrates more than 500,000 cells across RNA, DNA methylation, and chromatin-accessibility modalities, validates a reproducible taxonomy, links regulatory elements to cell types, and revises the view of MOp as strictly agranular."
+      },
+      {
+        "title": "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types",
+        "doi": "https://doi.org/10.1101/2020.02.29.970558",
+        "url": "https://www.biorxiv.org/content/10.1101/2020.02.29.970558v2",
+        "date": "2020-03-05",
+        "name": "bioRxiv v2",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Brain cell atlases are useful only when molecularly defined types are reproducible across assays and interpretable in anatomical context. Mouse primary motor cortex had fragmented transcriptomic and epigenomic evidence, including uncertainty about fine cell-type resolution and L4-like excitatory neurons. The atlas integrates more than 500,000 cells across RNA, DNA methylation, and chromatin-accessibility modalities, validates a reproducible taxonomy, links regulatory elements to cell types, and revises the view of MOp as strictly agranular."
@@ -388,6 +507,14 @@
         "date": "2021-10-06",
         "name": "Nature",
         "summary": "Understanding motor cortex organization requires a reference that connects molecular cell identities to anatomy, physiology, projections, spatial location, and species conservation. Before BICCN integration, these modalities were often measured in separate studies, leaving correspondence among cell-type definitions uncertain. The atlas combines coordinated mouse, marmoset, and human datasets into a conserved hierarchical taxonomy and registers multimodal phenotypes, wiring, genetic tools, and gene-regulatory features into a shared primary motor cortex framework."
+      },
+      {
+        "title": "A multimodal cell census and atlas of the mammalian primary motor cortex",
+        "doi": "https://doi.org/10.1101/2020.10.19.343129",
+        "url": "https://www.biorxiv.org/content/10.1101/2020.10.19.343129v1",
+        "date": "2020-10-21",
+        "name": "bioRxiv",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Understanding motor cortex organization requires a reference that connects molecular cell identities to anatomy, physiology, projections, spatial location, and species conservation. Before BICCN integration, these modalities were often measured in separate studies, leaving correspondence among cell-type definitions uncertain. The atlas combines coordinated mouse, marmoset, and human datasets into a conserved hierarchical taxonomy and registers multimodal phenotypes, wiring, genetic tools, and gene-regulatory features into a shared primary motor cortex framework."
@@ -400,6 +527,14 @@
         "date": "2021-10-06",
         "name": "Nature",
         "summary": "Isoform regulation is central to neuronal differentiation and disease, but most single-cell brain atlases collapse transcripts to gene-level counts. That gene-level view can miss cell-type-specific isoform switches and spatial patterns that matter for interpreting neuronal diversity. By linking SMART-seq isoform quantification with 10x cell-type assignments and MERFISH spatial data, the study builds a mouse MOp isoform atlas and identifies isoform markers, shifts, and regulatory programs hidden from gene-level analysis."
+      },
+      {
+        "title": "Isoform cell type specificity in the mouse primary motor cortex",
+        "doi": "https://doi.org/10.1101/2020.03.05.977991",
+        "url": "https://www.biorxiv.org/content/10.1101/2020.03.05.977991v3",
+        "date": "2020-03-08",
+        "name": "bioRxiv v3",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Isoform regulation is central to neuronal differentiation and disease, but most single-cell brain atlases collapse transcripts to gene-level counts. That gene-level view can miss cell-type-specific isoform switches and spatial patterns that matter for interpreting neuronal diversity. By linking SMART-seq isoform quantification with 10x cell-type assignments and MERFISH spatial data, the study builds a mouse MOp isoform atlas and identifies isoform markers, shifts, and regulatory programs hidden from gene-level analysis."
@@ -412,6 +547,14 @@
         "date": "2021-07-01",
         "name": "Nature Biomedical Engineering",
         "summary": "Frequent asymptomatic testing can suppress viral transmission, but RT-qPCR capacity, extraction workflows, and cost limited population-scale SARS-CoV-2 screening. SwabSeq addresses that bottleneck by combining sample barcodes, end-point RT-PCR, and synthetic RNA standards so pooled sequencing can call thousands of nasal or saliva specimens without RNA extraction. Clinical validation and deployment showed qPCR-comparable performance, extraction-free workflows, and more than 80,000 returned tests with sub-24-hour turnaround."
+      },
+      {
+        "title": "Swab-Seq: A high-throughput platform for massively scaled up SARS-CoV-2 testing",
+        "doi": "https://doi.org/10.1101/2020.08.04.20167874",
+        "url": "https://www.medrxiv.org/content/10.1101/2020.08.04.20167874v4",
+        "date": "2021-03-09",
+        "name": "medRxiv v4",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Frequent asymptomatic testing can suppress viral transmission, but RT-qPCR capacity, extraction workflows, and cost limited population-scale SARS-CoV-2 screening. SwabSeq addresses that bottleneck by combining sample barcodes, end-point RT-PCR, and synthetic RNA standards so pooled sequencing can call thousands of nasal or saliva specimens without RNA extraction. Clinical validation and deployment showed qPCR-comparable performance, extraction-free workflows, and more than 80,000 returned tests with sub-24-hour turnaround."
@@ -424,6 +567,14 @@
         "date": "2021-05-31",
         "name": "HardwareX",
         "summary": "Automated fraction collection is useful for microfluidics and chromatography, but commercial systems can be costly, bulky, and difficult to customize. Colosseum addresses this access gap with an open-source, 3D-printed, single-motor fraction collector that can be assembled cheaply from off-the-shelf parts. Bench tests and gradient collections show accurate, scalable sampling across common fluidics applications."
+      },
+      {
+        "title": "Low-cost, scalable, and automated fluid sampling for fluidics applications",
+        "doi": "https://doi.org/10.1101/2021.01.27.428538",
+        "url": "https://www.biorxiv.org/content/10.1101/2021.01.27.428538v2",
+        "date": "2021-02-16",
+        "name": "bioRxiv v2",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Automated fraction collection is useful for microfluidics and chromatography, but commercial systems can be costly, bulky, and difficult to customize. Colosseum addresses this access gap with an open-source, 3D-printed, single-motor fraction collector that can be assembled cheaply from off-the-shelf parts. Bench tests and gradient collections show accurate, scalable sampling across common fluidics applications."
@@ -436,6 +587,14 @@
         "date": "2021-04-01",
         "name": "Nature Biotechnology",
         "summary": "Single-cell RNA-seq preprocessing determines whether large assays can be analyzed accurately and affordably. Growing datasets expose bottlenecks in memory, speed, and workflow flexibility, especially when users need downstream analyses such as RNA velocity. The kallisto-bustools workflow uses BUS-based modular preprocessing to achieve near-optimal speed, constant memory, Cell Ranger-concordant counts, and scalable RNA velocity analysis."
+      },
+      {
+        "title": "Modular and efficient pre-processing of single-cell RNA-seq",
+        "doi": "https://doi.org/10.1101/673285",
+        "url": "https://www.biorxiv.org/content/10.1101/673285v2",
+        "date": "2019-07-26",
+        "name": "bioRxiv v2",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Single-cell RNA-seq preprocessing determines whether large assays can be analyzed accurately and affordably. Growing datasets expose bottlenecks in memory, speed, and workflow flexibility, especially when users need downstream analyses such as RNA velocity. The kallisto-bustools workflow uses BUS-based modular preprocessing to achieve near-optimal speed, constant memory, Cell Ranger-concordant counts, and scalable RNA velocity analysis."
@@ -460,6 +619,14 @@
         "date": "2021-03-02",
         "name": "Bioinformatics",
         "summary": "Single-cell atlases are often used to reason about clinically important genes, but sparse counts make naive comparisons fragile. For low-abundance targets such as ACE2, filtering to nonzero cells and applying log1p transformations can create misleading impressions of expression. These examples clarify the statistical interpretation of positive-cell fractions and warn that common normalization choices can distort comparative estimates when their limitations are ignored."
+      },
+      {
+        "title": "Normalization of single-cell RNA-seq counts by log(x+1)* or log(1+x)*",
+        "doi": "https://doi.org/10.1101/2020.05.19.100214",
+        "url": "https://www.biorxiv.org/content/10.1101/2020.05.19.100214v3",
+        "date": "2020-10-14",
+        "name": "bioRxiv v3",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Single-cell atlases are often used to reason about clinically important genes, but sparse counts make naive comparisons fragile. For low-abundance targets such as ACE2, filtering to nonzero cells and applying log1p transformations can create misleading impressions of expression. These examples clarify the statistical interpretation of positive-cell fractions and warn that common normalization choices can distort comparative estimates when their limitations are ignored."
@@ -472,6 +639,14 @@
         "date": "2020-12-10",
         "name": "Nature Scientific Reports",
         "summary": "Scalable infectious-disease testing depends on software that can turn multiplexed sequencing reads into reliable clinical calls. Sequencing-based SARS-CoV-2 assays promise high throughput, but they require transparent, portable, statistically sound analysis pipelines. The kallisto-bustools HMSA workflow processes SwabSeq and related assays quickly, validates sample classification and viral-load estimation, and generalizes to multiple diagnostic sequencing designs."
+      },
+      {
+        "title": "Fast and accurate diagnostics from highly multiplexed sequencing assays",
+        "doi": "https://doi.org/10.1101/2020.05.13.20100131",
+        "url": "https://www.medrxiv.org/content/10.1101/2020.05.13.20100131v1",
+        "date": "2020-05-16",
+        "name": "medRxiv",
+        "resource_type": "preprint"
       }
     ],
     "summary": "Scalable infectious-disease testing depends on software that can turn multiplexed sequencing reads into reliable clinical calls. Sequencing-based SARS-CoV-2 assays promise high throughput, but they require transparent, portable, statistically sound analysis pipelines. The kallisto-bustools HMSA workflow processes SwabSeq and related assays quickly, validates sample classification and viral-load estimation, and generalizes to multiple diagnostic sequencing designs."
@@ -553,5 +728,32 @@
       }
     ],
     "summary": "Recovering low-grade waste heat matters because data centers and other liquid-cooled systems spend substantial energy removing heat that is otherwise unused. Conventional thermoelectric approaches face material, geometry, and transport limitations, especially at low temperatures. The flow thermo-electrochemical cell couples liquid cooling with redox-based energy harvesting, demonstrating convective cooling, measurable power output, and a path toward temperature monitoring and recycled power in liquid-cooled infrastructure."
+  },
+  {
+    "title": "Analysis & characterization of a flow thermo-electrochemical cell for power generation & heat convection",
+    "resource_type": "thesis",
+    "links": [
+      {
+        "title": "Analysis & characterization of a flow thermo-electrochemical cell for power generation & heat convection",
+        "url": "https://hdl.handle.net/1721.1/112567",
+        "date": "2017",
+        "name": "MIT S.B. thesis",
+        "resource_type": "thesis",
+        "authors": [
+          {
+            "name": "Ali Sina Booeshaghi",
+            "orcid": "https://orcid.org/0000-0002-6442-4502"
+          }
+        ],
+        "handle": "1721.1/112567"
+      }
+    ],
+    "summary": "Can one device cool a surface and generate electricity from its waste heat? I built and tested a cell that circulates an electrolyte past a heated surface. In the experiment it carried heat away and produced up to 2.0 microwatts of electrical power.",
+    "related_works": [
+      {
+        "id": "work:thermo-electrochemical-generator-energy-harvesting-and-thermoregulation-for-liquid-cooling-applications",
+        "statement": "The MIT thesis and the journal article describe the flow thermo-electrochemical cell for simultaneous power generation and cooling."
+      }
+    ]
   }
 ]

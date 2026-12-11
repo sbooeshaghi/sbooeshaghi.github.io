@@ -90,7 +90,7 @@ function workTargets() {
   return publications.flatMap((publication) => {
     const workSlug = slugify(publication.title);
 
-    return publicationVersions(publication).map((version, index) => {
+    return publicationVersions(publication).filter(version => version.resource_type !== "dataset").map((version, index) => {
       const shortVersion = versionSlug(version, index);
 
       return {

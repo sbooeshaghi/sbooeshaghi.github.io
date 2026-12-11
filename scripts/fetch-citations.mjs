@@ -400,12 +400,14 @@ const output = {
 for (const [index, publication] of publications.entries()) {
   const slug = slugify(publication.title);
   const citationMap = new Map();
-  const linkedDois = publication.links.map((link) => normalizeDOI(link.doi));
+  const linkedDois = publication.links.map((link) => normalizeDOI(link.doi)).filter(Boolean);
+  if (!linkedDois.length) continue; // A repository handle is not a DOI lookup or a measured zero.
 
   console.log(`[${index + 1}/${publications.length}] ${publication.title}`);
 
   for (const link of publication.links) {
     const citedDoi = normalizeDOI(link.doi);
+    if (!citedDoi) continue;
     const openAlexWork = await fetchOpenAlexWork(citedDoi);
 
     if (openAlexWork) {

@@ -77,7 +77,8 @@ def _public_links(database, row, props):
             href = _external(value)
             label = {
                 "repository": "Software repository", "package_registry": "Package registry",
-                "version": "Read this publication version", "url": "Original resource",
+                "version": {"dataset": "Open the dataset", "thesis": "Read the thesis"}.get(
+                    props.get("resource_type"), "Read this publication version"), "url": "Original resource",
             }[namespace]
         if href and (href not in links or namespace == "doi"):
             # Keep the identifier legible even when the version URL itself is the DOI.
@@ -242,13 +243,18 @@ def render_object_page(
                    if isinstance(a, dict) and isinstance(a.get("name"), str) and a["name"]]
     versions = _context_links(database, selected, props)
     note = _version_note(kind, props)
-    kind_label = KINDS[kind][0]
+    typed = {"dataset": "Dataset", "thesis": "Thesis"}.get(props.get("resource_type"))
+    kind_label = typed or KINDS[kind][0]
     canonical = origin.rstrip("/") + selected["path"]
     date = props.get("date") or props.get("year")
     guide = props.get("guide") if kind == "software" else None
     page_title = (f"{label}: {guide['purpose']}" if guide else
                   f"{label}{' — ' + note if note else ''} | {kind_label}")
     schema = _schema(kind, canonical, label, description, links, authors, date)
+    if typed:
+        schema["@type"] = typed
+        if typed == "Dataset" and "author" in schema:
+            schema["creator"] = schema.pop("author")
     if guide:
         schema["citation"] = guide["citation"]["url"]
     return render_template(

@@ -156,6 +156,7 @@ const output = {
 for (const publication of publications) {
   const slug = slugify(publication.title);
 
+  if (!citationData.works?.[slug] && !googleScholarCitationData.works?.[slug]) continue;
   output.works[slug] = {
     title: publication.title,
     cited_by: mergeCitations(slug),

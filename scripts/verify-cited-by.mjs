@@ -134,7 +134,9 @@ for (const publication of publications) {
   const work = citedBy.works?.[slug];
   const authorWork = publicationAuthors.works?.[slug];
 
-  if (!work) {
+  const uncounted = Boolean(publication.resource_type && !citationData.works?.[slug] &&
+    !googleScholarCitationData.works?.[slug] && !work);
+  if (!work && !uncounted) {
     errors.push(`${slug}: missing cited_by data`);
     continue;
   }
@@ -144,14 +146,14 @@ for (const publication of publications) {
     continue;
   }
 
-  const rows = work.cited_by || [];
+  const rows = work?.cited_by || [];
   const authorVersions = authorWork.versions || [];
-  const renderedCount = htmlCitationCount(slug);
+  const renderedCount = uncounted ? null : htmlCitationCount(slug);
   const sourceKeys = sourceCitationKeys(slug);
   const hasApiSource = Boolean(citationData.works?.[slug]);
   const hasGoogleScholarSource = Boolean(googleScholarCitationData.works?.[slug]);
 
-  if (!hasApiSource && !hasGoogleScholarSource) {
+  if (!uncounted && !hasApiSource && !hasGoogleScholarSource) {
     errors.push(`${slug}: missing citation source data`);
   }
 
@@ -170,7 +172,7 @@ for (const publication of publications) {
   for (const [versionIndex, version] of authorVersions.entries()) {
     const versionKeys = Object.keys(version);
     const extraVersionKeys = versionKeys.filter(
-      (key) => !allowedAuthorVersionKeys.has(key)
+      (key) => !allowedAuthorVersionKeys.has(key) && !(key === "url" && !version.doi)
     );
     const missingVersionKeys = [...allowedAuthorVersionKeys].filter(
       (key) => !(key in version)
@@ -192,8 +194,8 @@ for (const publication of publications) {
       errors.push(`${slug}.versions[${versionIndex}]: missing name`);
     }
 
-    if (!version.doi) {
-      errors.push(`${slug}.versions[${versionIndex}]: missing doi`);
+    if (!version.doi && !publication.links.some(link => link.handle && link.url === version.url)) {
+      errors.push(`${slug}.versions[${versionIndex}]: missing DOI or cataloged handle`);
     }
 
     if (!Array.isArray(version.authors) || !version.authors.length) {

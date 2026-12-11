@@ -20,6 +20,7 @@ from xml.etree.ElementTree import Element, TreeBuilder
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from discovery_export import documents, enrich_catalog
+from work_bibliography import apply_bibliography
 
 
 ROUTE_KINDS = {
@@ -43,7 +44,7 @@ FIGURE_LICENSES = {
     "https://creativecommons.org/publicdomain/zero/1.0/",
 }
 PUBLIC_PROPERTY_KEYS = {
-    "work": {"aliases", "slug", "version_ids"},
+    "work": {"aliases", "slug", "version_ids", "resource_type"},
     "publication": {
         "aliases",
         "authors",
@@ -53,6 +54,7 @@ PUBLIC_PROPERTY_KEYS = {
         "url",
         "venue",
         "work_id",
+        "resource_type",
         "year",
     },
     "person": {"aliases"},
@@ -796,6 +798,10 @@ CREATE TABLE routes (
   slug TEXT NOT NULL,
   object_id TEXT NOT NULL UNIQUE REFERENCES objects(id) ON DELETE CASCADE
 );
+CREATE TABLE catalog_aliases (
+  old_id TEXT PRIMARY KEY, old_path TEXT NOT NULL UNIQUE,
+  object_id TEXT NOT NULL REFERENCES objects(id)
+);
 
 CREATE INDEX objects_kind_label_idx ON objects(kind, label COLLATE NOCASE, id);
 CREATE INDEX objects_url_idx ON objects(url);
@@ -823,8 +829,23 @@ def build(
     site_root: Path | None = None,
 ) -> None:
     graph = json.loads(source_path.read_text())
+    original_routes = route_candidates(graph.get("objects", []))
+    merged = apply_bibliography(graph, site_root)
     graph_objects = graph.get("objects", [])
-    routes = route_candidates(graph_objects)
+    # New versions often have the exact same title as an older version. Never
+    # displace a published URL merely because this catalog acquired a namesake.
+    routes = {k: v for k, v in original_routes.items() if k not in merged}
+    occupied = set(original_routes.values())
+    for key, (kind, base) in route_candidates(graph_objects).items():
+        if key in routes:
+            continue
+        name = base
+        if (kind, name) in occupied:
+            name = f"{base[:MAX_SLUG_LENGTH-9].rstrip('-')}-{short_hash(key)}"
+        if (kind, name) in occupied:
+            raise ValueError(f"Ambiguous new route for {key}")
+        routes[key] = kind, name
+        occupied.add((kind, name))
     figures_by_work = work_figures(site_root, graph_objects)
     # Some catalog summaries describe the whole Work rather than any one
     # version (in particular, the newest version may just be a correction).
@@ -940,6 +961,9 @@ def build(
                 ),
             )
 
+        for old, target in merged.items():
+            old_path = "/" + "/".join(original_routes[old])
+            connection.execute("INSERT INTO catalog_aliases VALUES (?, ?, ?)", (old, old_path, target))
         for source in graph.get("sources", []):
             connection.execute(
                 "INSERT INTO sources VALUES (?, ?, ?, ?, ?)",

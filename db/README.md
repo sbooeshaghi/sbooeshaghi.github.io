@@ -19,6 +19,18 @@ overlay. Its entries come from unique exact-name authorlink matches and are
 reapplied whenever publication author metadata is rebuilt; ambiguous matches
 are never included.
 
+For public bibliographic updates between scientific-index releases, add the
+reviewed version to `db/publications.json` with a `resource_type`, its published
+title/date/venue, and DOI or institutional handle. Use the version-specific
+URL when citing a particular revision. The author fetcher accepts
+`--missing-only`; DataCite and handle records can provide a reviewed creator
+byline in the catalog. Then regenerate the tracked Work pages with
+`SKIP_DOI2BIB=1 node scripts/build-work-pages.mjs` before building/staging.
+The site projects these records over the accepted graph without changing its
+evidence. Existing publication IDs are reused by DOI, or by an explicitly
+reviewed `existing_publication_id`. Old citing-work URLs and IDs remain
+resolvable when merged. No citation total is shown until a source is available.
+
 Manual Google Scholar rows use this minimal shape:
 
 ```json

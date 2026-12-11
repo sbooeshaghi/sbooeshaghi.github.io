@@ -407,9 +407,11 @@ def route_row(database: sqlite3.Connection, route_kind: str, slug: str) -> sqlit
         """
         SELECT o.id, o.kind, o.label, o.description, o.properties, r.path
         FROM routes r JOIN objects o ON o.id = r.object_id
-        WHERE r.route_kind = ? AND r.slug = ?
+        WHERE r.path = COALESCE(
+            (SELECT canonical.path FROM catalog_aliases a JOIN routes canonical
+             ON canonical.object_id = a.object_id WHERE a.old_path = ?), ?)
         """,
-        (route_kind, slug),
+        (f"/{route_kind}/{slug}", f"/{route_kind}/{slug}"),
     ).fetchone()
 
 
@@ -837,6 +839,9 @@ def create_app() -> Flask:
         offset = max(0 if requested_offset is None else requested_offset, 0)
 
         with connect() as database:
+            alias = database.execute("SELECT object_id FROM catalog_aliases WHERE old_id = ?", (object_id,)).fetchone()
+            if alias:
+                object_id = alias["object_id"]
             row = database.execute(
                 """
                 SELECT id, kind, label, description, content, url, properties
@@ -1034,7 +1039,8 @@ def create_app() -> Flask:
         if object_id:
             with connect() as database:
                 row = database.execute(
-                    "SELECT path FROM routes WHERE object_id = ?", (object_id,)
+                    "SELECT path FROM routes WHERE object_id = COALESCE("
+                    "(SELECT object_id FROM catalog_aliases WHERE old_id = ?), ?)", (object_id, object_id)
                 ).fetchone()
             if row:
                 return redirect(row["path"], code=308)
@@ -1053,6 +1059,8 @@ def create_app() -> Flask:
             selected = route_row(database, route_kind, slug)
             if not selected:
                 abort(404)
+            if selected["path"] != request.path:
+                return redirect(selected["path"], code=308)
             if route_kind == "impact":
                 return render_impact_page(database, selected, SITE_ORIGIN)
             if route_kind == "question":
