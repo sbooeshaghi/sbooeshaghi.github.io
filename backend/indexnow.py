@@ -17,7 +17,7 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 
 
 def read(url):
-    with urlopen(url, timeout=8) as response:
+    with urlopen(Request(url, headers={"User-Agent": "sina.bio-check"}), timeout=8) as response:
         if response.geturl() != url:
             raise ValueError("Unexpected redirect")
         return response.read()

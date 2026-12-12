@@ -3,7 +3,7 @@
 import argparse
 import json
 from urllib.parse import urlencode, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 # Do not add these strings to search code. Add genuinely new reader questions
@@ -32,7 +32,7 @@ TASKS = [
 def check(origin, report_only):
     def search(q, **opts):
         url = origin.rstrip("/") + "/api/search?" + urlencode({"q": q, "limit": 10, **opts})
-        with urlopen(url, timeout=20) as response:
+        with urlopen(Request(url, headers={"User-Agent": "sina.bio-check"}), timeout=20) as response:
             return json.load(response)["items"]
 
     def position(slug, items):

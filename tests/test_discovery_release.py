@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from flask import Flask, request
 
-from backend import discovery_admin, indexnow
+from backend import dashboard, discovery_admin, indexnow, traffic
 from backend.bylines import authors
 from backend.research_links import link_tools
 
@@ -43,6 +43,38 @@ class DiscoveryTest(unittest.TestCase):
             self.assertEqual(set(db.execute("SELECT bot,path,status,hits FROM visits")), {
                 ("OAI-SearchBot", "/software/ffq", 200, 2), ("Googlebot", "(error)", 404, 1)})
         self.assertNotIn(b"private", (self.state / "crawls.sqlite").read_bytes())
+
+    def test_referrers_are_allowlisted(self):
+        self.assertEqual(traffic.referrer("https://github.com/org/private"), "github.com")
+        self.assertEqual(traffic.referrer("https://github.com.example.org"), "Other website")
+        self.assertEqual(traffic.referrer("https://[malformed"), "Direct / unknown")
+        self.assertEqual(traffic.referrer("https://sina.bio/impact/private"), "Internal · Impact")
+
+    def test_monthly_rollup_preserves_visits_once_after_90_days(self):
+        self.assertEqual(dashboard.read_counts(self.state), [])
+        values = ("browser", "google.com", "Page", "/impact.html", "HTML")
+        with closing(sqlite3.connect(self.state / "crawls.sqlite")) as db, db:
+            traffic.increment(db, values)
+            db.execute("UPDATE traffic SET day=date('now','-90 days')")
+            traffic.increment(db, values)
+            for day in ("2020-01-31", "2020-01-01", "2020-02-01"):
+                db.execute("UPDATE traffic SET day=?", (day,))
+                traffic.increment(db, values)
+            traffic.increment(db, values)
+            daily = db.execute("SELECT hits FROM traffic").fetchall()
+        self.assertEqual(daily, [(2,)])
+        rows = dashboard.read_counts(self.state)
+        self.assertIn(("2020-01-01", *values, 2), rows)
+        self.assertIn(("2020-02-01", *values, 1), rows)
+        self.assertEqual(sum(row[-1] for row in rows), 6)
+
+    def test_offline_dashboard_cannot_send_data_or_inject_markup(self):
+        row = ("2026-01-01", "agent", "bingbot", "Page", "/</script><img>", "HTML", 1)
+        report = dashboard.render([row])
+        self.assertIn("default-src 'none'", report)
+        self.assertNotIn("</script><img>", report)
+        self.assertNotIn("googletagmanager", report)
+        self.assertIn("Private report", dashboard.render([]))
 
     def test_tool_links_preserve_text_and_skip_existing_links(self):
         self.assertEqual(link_tools("<ffq> & ffq"),

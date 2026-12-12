@@ -1,0 +1,373 @@
+{% if not fragment %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Traffic · sina.bio</title>
+<style>body{margin:0;color-scheme:light dark;background:light-dark(#f8f9f6,#161c1e)}</style>
+</head><body>
+{% endif %}
+<main id="sina-traffic">
+  <header>
+    <div>
+      <div class="eyebrow">sina.bio <span>/</span> {% if sample %}Sample data{% else %}Private report{% endif %}</div>
+      <h1>Traffic</h1>
+    </div>
+    <div class="period" role="group" aria-label="Time range">
+      <button type="button" data-days="1">Today</button>
+      <button type="button" data-days="7">7 days</button>
+      <button type="button" data-days="30">30 days</button>
+      <button type="button" data-days="0">All time</button>
+    </div>
+  </header>
+  <div class="summary" id="traffic-summary" aria-live="polite"></div>
+  <section aria-label="Requests over time">
+    <div class="row"><h2 id="traffic-grain">Daily requests</h2><span class="note" id="traffic-dates"></span></div>
+    <div id="traffic-chart"></div>
+    <div class="note" id="traffic-day" aria-live="polite"></div>
+  </section>
+  <div class="pair">
+    <section><h2>Where readers came from</h2><div id="traffic-sources"></div></section>
+    <section><h2>Which agents visited</h2><div id="traffic-agents"></div></section>
+  </div>
+  <section class="content">
+    <div class="row">
+      <h2>Top content</h2>
+      <select id="traffic-kind" aria-label="Content type"></select>
+    </div>
+    <div id="traffic-filter"></div>
+    <div id="traffic-content"></div>
+    <div class="row note" id="traffic-pagination"></div>
+  </section>
+  <div class="pair">
+    <section><h2>API requests</h2><div id="traffic-api"></div></section>
+    <section><h2>Response formats</h2><div id="traffic-formats"></div></section>
+  </div>
+  <footer>
+    <p>Successful requests, not unique visitors. Browser views estimate human reading. Agents identify themselves; other requests include scripts and browser data loads.</p>
+    <p id="traffic-stamp"></p>
+  </footer>
+</main>
+<style>
+#sina-traffic {
+  color-scheme: light dark;
+  --paper: light-dark(#f8f9f6,#161c1e);
+  --ink: light-dark(#1e2f33,#edf2f0);
+  --dim: light-dark(#546569,#a8bbbd);
+  --line: light-dark(#d5dddb,#3a4547);
+  --soft: light-dark(#e9eeec,#263134);
+  --browser: light-dark(#086c77,#64c7ca);
+  --agent: light-dark(#cf7840,#ffac71);
+  --other: light-dark(#a9b8be,#798d98);
+  --active: light-dark(#193e48,#cde8e9);
+  font: 15px/1.45 system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box; background:var(--paper); color:var(--ink);
+  padding:clamp(16px,4%,42px); margin:auto; max-width:1024px;
+  container-type:inline-size;
+  & * { box-sizing:border-box }
+  & h1, & h2, & h3, & p { margin:0; color:inherit }
+  & h1 { font-size:29px; font-weight:670; letter-spacing:-.04em; line-height:1.25 }
+  & h2 { font-size:16px; font-weight:630; letter-spacing:-.02em }
+  & header, & .row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px }
+  & .eyebrow, & .note, & footer { color:var(--dim); font-size:13px }
+  & .eyebrow { margin-bottom:5px; font-weight:550 }
+  & .eyebrow span { margin:0 5px; color:var(--other) }
+  & button, & select {
+    border:1px solid var(--line); padding:6px 12px; color:inherit;
+    font:inherit; font-size:13px; font-weight:540; background:var(--paper);
+    border-radius:5px; cursor:pointer; min-height:34px
+  }
+  & button:hover:not(:disabled) { background:var(--soft) }
+  & button:disabled { color:var(--other); cursor:default }
+  & .period { display:flex; gap:2px; padding:3px; border-radius:7px; background:var(--soft) }
+  & .period button { border:0; background:transparent }
+  & button[aria-pressed="true"], & .period button[aria-pressed="true"]:hover { background:var(--active); color:var(--paper) }
+  & section, & footer, & .summary { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); min-width:0 }
+  & .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:38px }
+  & .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+  & .summary article { display:grid; align-content:start; gap:3px }
+  & .summary strong { font-size:clamp(24px,4cqw,34px); line-height:1.2; letter-spacing:-.04em; font-weight:600 }
+  & .summary .label { font-size:14px; font-weight:550 }
+  & .label::before { content:""; display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px; background:var(--key) }
+  & #traffic-chart { display:grid; grid-template-columns:4ch 1fr; gap:10px; margin:22px 0 8px; font-size:12px; color:var(--dim) }
+  & .axis { height:132px; display:flex; flex-direction:column; justify-content:space-between; text-align:right }
+  & .bars { display:flex; height:132px; background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 50%; border-bottom:1px solid var(--line) }
+  & .day { flex:1; min-width:0; align-items:center; display:flex; flex-direction:column-reverse; position:relative; padding:0; border:0; border-radius:0; background:none }
+  & .day i { display:block; width:70%; max-width:42px; background:var(--key); transition:height 180ms }
+  & .day i:last-child { border-radius:2px 2px 0 0 }
+  & .day:hover { background:var(--soft) }
+  & .ticks { position:relative; height:20px; margin-top:5px }
+  & .ticks span { position:absolute; transform:translateX(-50%); white-space:nowrap }
+  & #traffic-day { min-height:20px; font-variant-numeric:tabular-nums }
+  & .rank { display:grid; grid-template-columns:minmax(0,1fr) minmax(48px,30%) 6ch; align-items:center; gap:10px; width:100%; border:none; border-radius:0; padding:7px 0; font-size:14px; background:none; text-align:left; font-weight:400 }
+  & .rank span { overflow-wrap:anywhere }
+  & .rank b { text-align:right; font-weight:520 }
+  & .rank i { height:6px; background:var(--key) }
+  & .rank:first-child { margin-top:9px }
+  & .rank[aria-pressed="true"] { background:var(--soft); color:var(--ink); font-weight:600 }
+  & .more { border:0; padding:3px 0; color:var(--dim); text-decoration:underline; text-underline-offset:3px }
+  & .empty { margin:12px 0; color:var(--dim); font-size:14px }
+  & table { border-collapse:collapse; color:inherit; font:inherit; width:100%; font-size:14px; margin:8px 0; table-layout:fixed }
+  & th, & td { background:none; color:inherit; padding:10px 0; text-align:right; border-bottom:1px solid var(--line); font-weight:450 }
+  & th { color:var(--dim); font-size:13px }
+  & th:first-child, & td:first-child { text-align:left; overflow-wrap:anywhere; width:62%; padding-right:12px }
+  & td span { display:block; font-size:12px; color:var(--dim) }
+  & #traffic-filter button { margin-top:10px }
+  & #traffic-pagination div { display:flex; gap:6px }
+  & footer p + p { margin-top:6px }
+  @container (max-width:635px) {
+    & .pair { grid-template-columns:auto }
+    & .summary .label { font-size:13px }
+    & th:first-child, & td:first-child { width:49% }
+    & .summary strong { font-size:22px }
+  }
+  @container (max-width:460px) {
+    & .period { display:grid; grid-template-columns:repeat(4,1fr); width:100% }
+    & .period button { padding:6px 2px }
+    & .summary { grid-template-columns:1fr; gap:10px }
+    & .summary article { display:grid; grid-template-columns:1fr auto; align-items:baseline }
+    & .summary .note { grid-column:span 2 }
+    & .rank { grid-template-columns:minmax(0,1fr) 21% 5ch; gap:6px }
+    & table, & tbody { display:block }
+    & thead { display:none }
+    & tr { display:grid; grid-template-columns:repeat(3,1fr); padding:9px 0; border-bottom:1px solid var(--line) }
+    & td:first-child { width:auto; grid-column:span 3; padding:0 0 6px; font-size:14px }
+    & td { padding:0; border:0; text-align:left; font-size:12px }
+    & td[data-label]::before { content:attr(data-label) " "; color:var(--dim) }
+    & .axis, & .bars { height:105px }
+  }
+  @media (pointer:coarse) { & button:not(.day), & .rank, & select { min-height:44px } }
+  @media (prefers-reduced-motion:reduce) { & .day i { transition:none } }
+}
+</style>
+<script type="application/json" id="traffic-data">{{ data|tojson }}</script>
+<script>
+(() => {
+  const root = document.getElementById("sina-traffic");
+  const el = id => root.querySelector("#traffic-" + id);
+  const {today, generated, rows, targets} = JSON.parse(document.getElementById("traffic-data").textContent);
+  const labels = {browser:"Browser views", agent:"Agent requests", other:"Other requests"};
+  const channels = Object.keys(labels);
+  const num = n => n.toLocaleString("en-US");
+  const total = data => data.reduce((s,r) => s + r.n, 0);
+  const midnight = Date.parse(today + "T00:00:00Z");
+  const offset = day => Math.round((midnight - Date.parse(day)) / 86400000);
+  const year = Number(today.slice(0,4));
+  const month = Number(today.slice(5,7)) - 1;
+  const data = rows.map(([day,ch,source,action,id,format,n]) => ({
+    age:offset(day), year:year-Number(day.slice(0,4)),
+    month:12*(year-Number(day.slice(0,4))) + month+1-Number(day.slice(5,7)),
+    ch,source,action,id,format,n
+  }));
+  const history = data.reduce((n,r) => Math.max(n,r.age + 1),0);
+  let period = 7, page = 0, filter = null, kind = "";
+  const expanded = new Set();
+  const size = 6;
+
+  function add(parent, tag, value, cls) {
+    const node = document.createElement(tag);
+    if (value !== undefined) node.textContent = value;
+    if (cls) node.className = cls;
+    parent.append(node);
+    return node;
+  }
+  function button(parent, label, onClick, cls) {
+    const node = add(parent, "button", label, cls);
+    node.type = "button";
+    node.onclick = onClick;
+    return node;
+  }
+  function counts(list, key) {
+    const result = new Map();
+    for (const r of list) result.set(r[key], (result.get(r[key]) || 0) + r.n);
+    return [...result].sort((a,b) => b[1]-a[1]);
+  }
+  function metrics(list) {
+    const group = el("summary");
+    group.replaceChildren();
+    for (const ch of channels) {
+      const n = total(list.filter(r => r.ch === ch));
+      const prior = total(data.filter(r => r.ch === ch && r.age >= period && r.age < 2*period));
+      const box = add(group, "article");
+      box.style.setProperty("--key", "var(--" + ch + ")");
+      add(box, "div", labels[ch], "label");
+      add(box, "strong", num(n));
+      if (!period) continue;
+      const diff = n - prior;
+      const comparison = (diff > 0 ? "+" : "") + num(diff) +
+        (period === 1 ? " vs yesterday" : " vs prior " + period + " days");
+      add(box, "div", history >= 2*period ? comparison : "Building history", "note");
+    }
+  }
+  function chart() {
+    const chart = el("chart");
+    chart.replaceChildren();
+    el("day").textContent = "";
+    if (!history) {
+      el("dates").textContent = "";
+      el("day").textContent = "No traffic recorded yet.";
+      return;
+    }
+    const grain = period || history <= 30 ? "age" :
+      (data.some(r => r.month >= 36) ? "year" : "month");
+    el("grain").textContent = {age:"Daily", month:"Monthly", year:"Yearly"}[grain] + " requests";
+    const date = i => {
+      if (grain === "year") return String(year-i);
+      const monthly = grain === "month";
+      const at = monthly ? Date.UTC(year, month-i, 1) : midnight-i*86400000;
+      return new Date(at).toLocaleDateString("en-US", {
+        timeZone:"UTC", month:"short", ...(monthly ? {year:"numeric"} : {day:"numeric"})
+      });
+    };
+    const span = period ? Math.min(history, Math.max(7,period)) :
+      data.reduce((n,r) => Math.max(n,r[grain]+1),0);
+    const days = Array.from({length:span}, (_,i) => ({
+      age:span-i-1, n:0, counts:[0,0,0]
+    }));
+    for (const r of data) {
+      if (r[grain] >= span) continue;
+      const bucket = days[span-r[grain]-1];
+      bucket.n += r.n;
+      bucket.counts[channels.indexOf(r.ch)] += r.n;
+    }
+    el("dates").textContent = (span > 1 ? date(span-1) + " – " : "") + date(0) + " · UTC";
+    const max = Math.max(2,...days.map(d => d.n));
+    const step = 10**Math.floor(Math.log10(max/2));
+    const top = Math.ceil(max/(step*2))*step*2;
+    const axis = add(chart,"div",undefined,"axis");
+    for (const n of [top,top/2,0]) add(axis,"span",n.toLocaleString("en-US",{notation:"compact"}));
+    const plot = add(chart,"div");
+    const bars = add(plot,"div",undefined,"bars");
+    for (const day of days) {
+      const detail = date(day.age) + " · " + num(day.n) + " total · " +
+        day.counts.map((n,i) => num(n) + " " + channels[i]).join(" · ");
+      const show = () => { el("day").textContent = detail; };
+      const bar = button(bars, "", show, "day");
+      bar.setAttribute("aria-label", detail);
+      bar.onpointerenter = bar.onfocus = show;
+      if (period===1 && day.age) bar.style.opacity = "0.45";
+      for (const [i,n] of day.counts.entries()) {
+        if (!n) continue;
+        const part = add(bar,"i");
+        part.style.height = 100*n/top+"%";
+        part.style.setProperty("--key","var(--"+channels[i]+")");
+      }
+      if (!day.age) show();
+    }
+    const ticks = add(plot,"div",undefined,"ticks");
+    const count = Math.min(span, root.clientWidth < 500 ? 3 : 7);
+    const inset = span > 7 ? Math.ceil(span * 28 / Math.max(root.clientWidth-72,1)) : 0;
+    for (let i=0; i<count; i++) {
+      const col = inset + Math.round(i*(span-1-2*inset)/Math.max(count-1,1));
+      add(ticks,"span",date(span-col-1)).style.left = (col+.5)*100/span+"%";
+    }
+  }
+  function rank(id, list, key, color) {
+    const host = el(id);
+    host.replaceChildren();
+    const values = counts(list,key);
+    if (!values.length) add(host,"p","No requests in this period.","empty");
+    for (const [name,n] of values.slice(0, expanded.has(id) ? undefined : 5)) {
+      const active = filter?.id === id && filter.name === name;
+      const selectable = key === "source";
+      const row = selectable ? button(host, "", () => {
+        filter = active ? null : {id, key, name};
+        page = 0;
+        render();
+        el(id).querySelectorAll(".rank")[values.findIndex(v => v[0] === name)]?.focus({preventScroll:true});
+      }, "rank") : add(host,"div",undefined,"rank");
+      if (selectable) {
+        row.setAttribute("aria-pressed", String(active));
+        row.setAttribute("aria-label", "Show content for " + name + ", " + num(n) + " requests");
+      }
+      const label = name.startsWith("/api/objects/") ?
+        (name.endsWith("/relations") ? "Object relations" : "Object details") : name;
+      add(row,"span",label);
+      const bar = add(row,"i");
+      bar.style.width = n/values[0][1]*100+"%";
+      bar.style.setProperty("--key","var(--"+color+")");
+      add(row,"b",num(n));
+    }
+    if (values.length > 5) {
+      button(host, expanded.has(id) ? "Show less" : "All " + values.length + " ›", () => {
+        if (!expanded.delete(id)) expanded.add(id);
+        rank(id,list,key,color);
+        host.querySelector(".more").focus({preventScroll:true});
+      },"more");
+    }
+  }
+  function selected(list) {
+    return filter ? list.filter(r => r.source === filter.name &&
+      r.ch === (filter.id === "agents" ? "agent" : "browser")) : list;
+  }
+  function table(list) {
+    const host = el("content"), paging = el("pagination"), active = el("filter");
+    host.replaceChildren();
+    paging.replaceChildren();
+    active.replaceChildren();
+    if (filter) {
+      button(active,filter.name + "  ×",() => { filter=null;page=0;render(); },"clear");
+    }
+    const totals = new Map();
+    for (const r of list) {
+      if (r.id < 0 || (kind && targets[r.id][0] !== kind)) continue;
+      if (!totals.has(r.id)) totals.set(r.id, {browser:0, agent:0, other:0, n:0});
+      const row = totals.get(r.id);
+      row[r.ch] += r.n;
+      row.n += r.n;
+    }
+    const sorted = [...totals].sort((a,b) => b[1].n - a[1].n);
+    if (!sorted.length) {
+      add(host,"p","No matching pages or objects in this period.","empty");
+      return;
+    }
+    const table = add(host,"table"), header = table.createTHead().insertRow();
+    table.setAttribute("aria-label","Most requested pages and objects");
+    for (const col of ["Page or object","Browser","Agent","Other"]) add(header,"th",col).scope="col";
+    const body = table.createTBody();
+    for (const [id,values] of sorted.slice(page*size,(page+1)*size)) {
+      const tr = body.insertRow(), title = tr.insertCell();
+      const [type,name] = targets[id];
+      add(title,"span",type);
+      title.append(name);
+      for (const ch of channels) {
+        const cell = tr.insertCell();
+        cell.dataset.label = labels[ch].split(" ")[0];
+        cell.textContent = num(values[ch]);
+      }
+    }
+    if (sorted.length > size) {
+      add(paging,"span",(page*size+1)+"–"+Math.min(sorted.length,(page+1)*size)+" of "+num(sorted.length));
+      const controls = add(paging,"div");
+      button(controls,"Previous",() => {page--;render()}).disabled = !page;
+      button(controls,"Next",() => {page++;render()}).disabled = (page+1)*size>=sorted.length;
+    }
+  }
+  const ranges = root.querySelectorAll("[data-days]");
+  const select = el("kind");
+  select.add(new Option("All content",""));
+  for (const k of [...new Set(targets.map(t => t[0]))].sort()) select.add(new Option(k,k));
+  const render = () => {
+    const list = period ? data.filter(r => r.age < period) : data;
+    for (const b of ranges) b.setAttribute("aria-pressed", String(Number(b.dataset.days) === period));
+    el("stamp").textContent = "Generated " + generated + " · Today is partial" +
+      (history && history < period ? " · " + history + " days available" : "");
+    metrics(list);
+    chart();
+    rank("sources",list.filter(r=>r.ch==="browser"),"source","browser");
+    rank("agents",list.filter(r=>r.ch==="agent"),"source","agent");
+    const subset = selected(list);
+    rank("api",subset.filter(r=>r.action.startsWith("/api/")),"action","other");
+    rank("formats",subset,"format","other");
+    table(subset);
+  };
+  select.onchange = () => { kind = select.value; page = 0; render(); };
+  for (const b of ranges) b.onclick = () => {
+    period = Number(b.dataset.days); page = 0; filter = null; render();
+  };
+  render();
+})();
+</script>
+{% if not fragment %}</body></html>{% endif %}

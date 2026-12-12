@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlencode, urljoin
 
-from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory
+from flask import Flask, Response, abort, g, jsonify, redirect, render_template, request, send_from_directory
 from markupsafe import Markup
 
 from .api_description import description as api_description
@@ -723,7 +723,8 @@ def create_app() -> Flask:
                 response.cache_control.max_age = 60 if request.path == "/api/search" else 300
             response.add_etag()
             response.make_conditional(request)
-        discovery.count_request(discovery.STATE, request, response.status_code)
+        discovery.count_request(discovery.STATE, request, response.status_code,
+                                response.mimetype, g.get("traffic_target"))
         return response
 
     @app.get("/healthz")
@@ -896,6 +897,7 @@ def create_app() -> Flask:
         }
         response = markdown_response(fetch_markdown(payload)) if representation == "markdown" else jsonify(payload)
         if row["url"].startswith("/"):
+            g.traffic_target = row["url"]
             response.headers["Link"] = (f'<{absolute_url(row["url"])}>; rel="alternate"; type="text/html", '
                                         f'<{absolute_url(row["url"])}>; rel="canonical"')
         return response
@@ -910,6 +912,7 @@ def create_app() -> Flask:
                 abort(404)
             identifiers = identifiers_for(database, [row["id"]]).get(row["id"], [])
             counts = relation_counts(database, row["id"])
+            g.traffic_target = row["path"]
         return jsonify({"object": object_payload(row, identifiers), "relation_counts": counts})
 
     @app.get("/api/objects/<route_kind>/<slug>/relations")
@@ -927,6 +930,7 @@ def create_app() -> Flask:
             if not selected:
                 abort(404)
             parameters: list[object] = [selected["id"], selected["id"], selected["id"]]
+            g.traffic_target = selected["path"]
             kind_filter = ""
             if requested_kind:
                 kind_filter = " AND neighbor.kind = ?"

@@ -45,6 +45,7 @@ def add_site_navigation(source, staged):
     from backend.site_navigation import site_header
     from backend.research_links import link_tools
 
+    google_tag = (Path(__file__).resolve().parents[1] / "backend/templates/google_tag.html").read_text()
     for page in (*staged.glob("*.html"), *(staged / "posts").glob("*.html"),
                  *(staged / "works").glob("*.html")):
         if page.name == "index.html" and page.parent == staged:
@@ -52,6 +53,8 @@ def add_site_navigation(source, staged):
         header = site_header(source, "/" + page.relative_to(staged).as_posix())
         if header:
             html = page.read_text()
+            if page.name != "404.html" and "googletagmanager.com/gtag/js" not in html:
+                html = html.replace("</head>", google_tag + "</head>", 1)
             if page.name == "impact.html":
                 html = re.sub(r'(<p class="impact-description">)(.*?)(</p>)',
                               lambda m: m[1] + link_tools(m[2], formatted=True) + m[3], html, flags=re.S)

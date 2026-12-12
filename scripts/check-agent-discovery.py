@@ -36,11 +36,19 @@ def path(url):
 
 
 def check(origin):
+    tagged = set()
+
     def get(local, accept):
-        request = Request(origin.rstrip("/") + local, headers={"Accept": accept})
+        request = Request(origin.rstrip("/") + local, headers={"Accept": accept, "User-Agent": "sina.bio-check"})
         with urlopen(request, timeout=20) as response:
             assert response.headers.get_content_type() == accept, (local, response.headers)
-            return response.read().decode()
+            body = response.read().decode()
+        if accept == "text/html":
+            head = body.split("</head>", 1)[0]
+            assert head.count("googletagmanager.com/gtag/js?id=G-6P1ZQ0CC8F") == 1, local
+            assert len(re.findall(r'gtag\("config",\s*"G-6P1ZQ0CC8F"\)', head)) == 1, local
+            tagged.add(local)
+        return body
 
     def catalog(**query):
         items = []
@@ -199,6 +207,9 @@ def check(origin):
     markdown = get("/tools.html", "text/markdown")
     assert "https://github.com/sbooeshaghi/seqcheck" in markdown and "btae168" in markdown
     assert "/software/seqspec" in Page(get("/tools.html", "text/html")).links
+    for url in sorted(curated - tagged):
+        get(url, "text/html")
+    print(f"Verified one Analytics tag per curated page ({len(curated)} URLs).")
     print(f"Verified {len(works)} authored Works, {len(versions)} citable versions, "
           f"{len(impacts)} impact permalinks, {len(questions)} questions, "
           f"{figure_count} Work figures, {len(software)} software records and {len(posts)} essays, "

@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import sqlite3
 
+from . import traffic
+
 STATE = Path(os.environ["SINA_DISCOVERY_DIR"]) if os.getenv("SINA_DISCOVERY_DIR") else None
 TAGS = {"google": "google-site-verification", "bing": "msvalidate.01"}
 TOKEN = re.compile(r"[A-Za-z0-9_-]{8,160}")
@@ -34,30 +36,39 @@ def verification_tags(state):
                      if (value := read_public_value(state, site)))
 
 
-def count_request(state, request, status):
-    """Count self-reported crawler names only, never raw agents, IPs, queries or referrers."""
+def count_request(state, request, status, mime="text/html", target=None):
+    """Keep historical crawler counters and new aggregate traffic in one transaction."""
     if not state or request.method not in {"GET", "HEAD"}:
         return
-    match = BOT.search(request.headers.get("User-Agent", ""))
-    if not match:
+    ua = request.headers.get("User-Agent", "")
+    if ua == "sina.bio-check":
         return
-    name = next(s for s in BOTS if s.lower() == match[0].lower())
+    match = BOT.search(ua)
+    agent = next(s for s in BOTS if s.lower() == match[0].lower()) if match else None
     path = request.path
     if status >= 400:
         path = "(error)"
-    elif request.endpoint in {"search", "fetch", "stats", "fetch_object", "fetch_relations"}:
+    elif status not in (200, 304):
+        return
+    elif request.endpoint in {"search", "fetch", "stats", "fetch_object", "fetch_relations", "work_tab"}:
         path = request.url_rule.rule
-    elif path not in PAGES and not (status in (200, 304) and
-            (request.endpoint == "object_page" or (path.startswith("/posts/") and path.endswith(".html")))):
+    elif path not in PAGES and not (request.endpoint == "object_page" and
+            (mime == "text/html" or target or path.startswith("/posts/"))):
+        return
+    values = traffic.dimensions(request, agent, mime, target) if status < 400 else None
+    if not agent and not values:
         return
     try:
         with closing(sqlite3.connect(state / "crawls.sqlite", timeout=0.05)) as db, db:
-            db.execute("""CREATE TABLE IF NOT EXISTS visits(
-                day TEXT, bot TEXT, path TEXT, status INTEGER, hits INTEGER,
-                PRIMARY KEY(day, bot, path, status)) WITHOUT ROWID""")
-            db.execute("""INSERT INTO visits VALUES(date('now'), ?, ?, ?, 1)
-                          ON CONFLICT DO UPDATE SET hits=hits+1""", (name, path, status))
-            db.execute("DELETE FROM visits WHERE day < date('now', '-89 days')")
+            if values:
+                traffic.increment(db, values)
+            if agent:
+                db.execute("""CREATE TABLE IF NOT EXISTS visits(
+                    day TEXT, bot TEXT, path TEXT, status INTEGER, hits INTEGER,
+                    PRIMARY KEY(day, bot, path, status)) WITHOUT ROWID""")
+                db.execute("""INSERT INTO visits VALUES(date('now'), ?, ?, ?, 1)
+                              ON CONFLICT DO UPDATE SET hits=hits+1""", (agent, path, status))
+                db.execute("DELETE FROM visits WHERE day < date('now', '-89 days')")
     except sqlite3.Error:
         # A busy reporting database must never break a public response.
         return
@@ -69,6 +80,9 @@ def report(state, days):
         print("No crawler observations yet.")
         return
     with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='visits'").fetchone():
+            print("No crawler observations yet.")
+            return
         print("hits\tlast_utc\tstatus\tself_reported_agent\tpage")
         for row in db.execute("""SELECT SUM(hits), MAX(day), status, bot, path FROM visits
                 WHERE day >= date('now', ?) GROUP BY bot, path, status ORDER BY 1 DESC, bot, path""",

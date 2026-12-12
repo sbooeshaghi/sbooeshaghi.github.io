@@ -447,6 +447,30 @@ class SiteTest(unittest.TestCase):
         self.assertIn('class="publication-citation-metric" aria-label="0 citations"', html)
         self.assertIn('<span class="publication-citation-number">0</span>', html)
 
+    def test_traffic_only_counts_public_targets_and_known_sources(self):
+        from backend.dashboard import read_counts
+        with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)):
+            human = {"User-Agent": "Mozilla/5.0 Firefox/131", "Referer": "https://scholar.google.com/?private"}
+            bot = {"User-Agent": "OAI-SearchBot/1.0"}
+            work = "/work/a-test-work"
+            for path in ["/healthz", "/dashboard", "/backend/dashboard.html", "/crawls.sqlite"]:
+                self.assertEqual(self.client.get(path, headers=human).status_code, 200 if path == "/healthz" else 404)
+            self.client.get(work, headers={**human, "Sec-Purpose": "prefetch"})
+            self.client.get(work, headers={"User-Agent": "sina.bio-check"})
+            self.client.head(work, headers=bot)
+            self.client.get(work + "?q=private", headers=human)
+            self.client.get("/api/fetch?id=work:test&format=markdown", headers=bot)
+            self.client.get("/api/search?q=private", headers=human)
+            self.client.get("/api/objects/work/a-test-work/relations", headers=bot)
+            rows = read_counts(Path(folder))
+            self.assertEqual({row[1:] for row in rows}, {
+                ("browser", "scholar.google.com", "Page", work, "HTML", 1),
+                ("agent", "OAI-SearchBot", "/api/fetch", work, "Markdown", 1),
+                ("agent", "OAI-SearchBot", "/api/objects/<route_kind>/<slug>/relations", work, "JSON", 1),
+                ("other", "Browser client", "/api/search", "", "JSON", 1),
+            })
+            self.assertNotIn(b"private", (Path(folder) / "crawls.sqlite").read_bytes())
+
     def test_owner_controls_are_private_except_the_configured_public_proofs(self):
         with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)):
             (Path(folder) / "google").write_text("sample123_TEST")

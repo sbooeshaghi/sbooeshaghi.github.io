@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 async function check(site) {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({viewport: {width: 900, height: 720}});
+    const page = await browser.newPage({userAgent: "sina.bio-check", viewport: {width: 900, height: 720}});
     const files = new Set(), errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", route => {
@@ -47,7 +47,7 @@ async function check(site) {
     }
     assert.deepEqual(errors, []);
     console.log("Verified lazy tabs, result → claim → evidence → source, BibTeX, figures, and both mobile image renditions.");
-    const reader = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:760}});
+    const reader = await browser.newPage({userAgent: "sina.bio-check", javaScriptEnabled:false, viewport:{width:320,height:760}});
     await reader.route("**/*", r => new URL(r.request().url()).origin === site ? r.continue() : r.abort());
     await reader.goto(site + "/");
     assert.ok(await reader.locator('.profile-welcome bdi[lang="fa"][dir="rtl"]').isVisible());

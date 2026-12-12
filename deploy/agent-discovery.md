@@ -148,6 +148,43 @@ Counts are requests reaching the application by **self-reported** user agent,
 not verified bots, people or citations. Errors are grouped without the path.
 The counters never store IPs, full agent strings, query terms or referrers.
 
+### Private traffic dashboard
+
+The dashboard is a standalone HTML snapshot, not a public route or a live
+Google Analytics connection. From your **local** machine, use your normal
+SSH host and deployment directory. Keep the output outside any web root:
+
+```sh
+umask 077
+ssh HOST 'cd /path/to/checkout && docker compose exec -T website python -m backend.dashboard' > "$HOME/sina-traffic.html"
+open "$HOME/sina-traffic.html"  # macOS, or open it in a browser
+```
+
+Regenerate and reload for fresh data. The snapshot contains aggregate counts;
+keep it private. It needs no network access. The site does not serve it.
+Today, 7 days and 30 days compare against the preceding period. Today is
+partial (UTC). All time includes every recorded request since these counters
+started, without reconstructing visits from historical access logs or the
+older crawler-only table. After 90 days, daily counts are folded into monthly
+totals in the same private volume. All-time charts switch to monthly and
+then yearly buckets as history grows. No visitor-level history is needed.
+
+- Views are browser-like successful HTML GETs, not verified people or sessions.
+  The referring site is grouped into a fixed list of domains, internal
+  navigation, other websites, or direct/unknown. Select a source or agent
+  to narrow content, API requests and formats. Content counts use resolved
+  catalog targets; an API search without a target contributes only to totals.
+- Agent names are self-reported. Unidentified scripts, browser data requests
+  (including Work tab loads) and other automation are counted separately.
+  These are server requests, not evidence of citations, attention or impact.
+- Counts include HTTP 200 and 304. Static assets, health checks, marked
+  prefetches and the site's own discovery checks are excluded. The crawler
+  command above also covers HEAD and error responses. Heavy database
+  contention can drop counts rather than delay the site.
+- Only aggregate counters are added; no raw referrers, IPs, user agents,
+  query strings or cookies in these tables. Existing web server access logs
+  and the public Google tag have their own data policies.
+
 ### Measure results
 
 - Inspect a Work, a tool and an individual impact URL with [Google URL
