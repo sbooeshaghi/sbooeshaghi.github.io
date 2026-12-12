@@ -246,10 +246,10 @@ function renderPage(publication) {
           <p>${summaryHTML}</p>
         </div>
         <dl class="study-stats">
-          ${citedByData.works?.[slug] ? `<div>
+          <div>
             <dt>Citations</dt>
             <dd>${citationCount}</dd>
-          </div>` : ""}
+          </div>
           <div>
             <dt>Relations</dt>
             <dd>${relationCount}</dd>

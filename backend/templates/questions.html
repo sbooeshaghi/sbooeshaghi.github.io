@@ -5,15 +5,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ entry.label if single else 'Questions' }} | Sina Booeshaghi</title>
-    <meta name="description" content="{{ entry.description if single else 'Research questions A. Sina Booeshaghi and collaborators have answered, with the original evidence for each finding.' }}">
+    <title>{{ entry.label if single else 'Research questions: single-cell genomics, open hardware and AI' }} | Sina Booeshaghi</title>
+    <meta name="description" content="{{ entry.description if single else 'What do gene counts miss? Can we link papers that never cite each other? Read the answers, see the figures and check the original research.' }}">
     <link rel="canonical" href="{{ origin }}{{ entry.path if single else '/questions.html' }}">
     <link rel="alternate" type="application/json" href="{{ api }}">
     <link rel="alternate" type="text/markdown" href="{{ api }}&amp;format=markdown">
     {% if single %}
     <script type="application/ld+json">{{ {
         "@context": "https://schema.org", "@type": "Question", "@id": origin ~ entry.path,
-        "name": entry.label, "dateModified": entry.updated,
+        "name": entry.label, "dateModified": entry.updated, "about": entry.about, "mentions": entry.mentions,
         "acceptedAnswer": {"@type": "Answer", "text": entry.description,
                            "citation": entry.sources|map(attribute="url")|list}
     }|tojson }}</script>
@@ -37,7 +37,7 @@
         <article class="question-card">
           {% if single %}<h1>{{ card.label }}</h1>
           {% else %}<h2><a href="{{ card.path }}">{{ card.label }}</a></h2>{% endif %}
-          <p class="question-answer">{{ card.description }}</p>
+          <p class="question-answer">{{ card.linked_answer }}</p>
           <p class="question-sources">
             {% for source in card.sources %}<a href="{{ source.url }}">{{ source.title }}</a> · {% endfor %}
             {% for work in card.related_works %}<a href="{{ work.url }}" aria-label="Work record: {{ work.label }}">Work record</a>{% if not loop.last %} · {% endif %}{% endfor %}

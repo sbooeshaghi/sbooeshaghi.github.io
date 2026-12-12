@@ -62,6 +62,22 @@ def check(origin):
     assert any(a.get("rel") == "service-desc" and path(a["href"]) == "/openapi.json" for a in home.metadata)
     spec = json.loads(get("/openapi.json", "application/json"))
     assert {"/api/search", "/api/fetch", "/api/stats"} <= spec["paths"].keys()
+    assert any(a.get("type") == "application/ld+json" and path(a["href"]) == "/graph.jsonld" for a in home.metadata)
+    nodes = json.loads(get("/graph.jsonld", "application/ld+json"))["@graph"]
+    ids = {node["@id"] for node in nodes}
+    assert len(nodes) == len(ids)
+    for collection in (works, impacts, questions, software):
+        assert {o["url"] for o in collection.values()} <= ids
+    def check_refs(value):
+        if isinstance(value, list):
+            for part in value:
+                check_refs(part)
+        if isinstance(value, dict):
+            if "@id" in value:
+                assert value["@id"] in ids, value["@id"]
+            for part in value.values():
+                check_refs(part)
+    check_refs(nodes)
     questions_page = Page(get("/questions.html", "text/html"))
     assert {u for u in questions_page.links if u.startswith("/question/")} == set(questions)
     assert "/tools.html" in questions_page.links
@@ -102,6 +118,10 @@ def check(origin):
         metadata = record["metadata"]
         schemas = [json.loads(body) for body in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
         assert any(data.get("dateModified") == metadata["updated"] for data in schemas), url
+        if item["kind"] in {"impact", "question"}:
+            for data in schemas:
+                for ref in data.get("mentions", []):
+                    assert ref["@id"] in ids and path(ref["@id"]) in human.links, (url, ref)
         images = {im["contentUrl"]: im for data in schemas for im in data.get("image", [])}
         for figure in metadata.get("figures", []):
             image = images[figure["url"]]

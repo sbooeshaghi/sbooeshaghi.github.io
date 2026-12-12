@@ -7,9 +7,18 @@ services:
       - "127.0.0.1:${SINA_BIO_PORT:-8780}:8080"
     restart: unless-stopped
     read_only: true
+    environment:
+      SINA_DISCOVERY_DIR: /var/lib/sinabio
+    volumes:
+      - discovery:/var/lib/sinabio
+    post_start:
+      - command: ["python", "-m", "backend.indexnow", "--on-deploy"]
     tmpfs:
       - /tmp:size=32m,mode=1777
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
+
+volumes:
+  discovery:

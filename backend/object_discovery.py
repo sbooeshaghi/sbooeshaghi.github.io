@@ -10,6 +10,8 @@ from urllib.parse import quote, urlencode, urlsplit
 
 from flask import render_template, request
 
+from .bylines import CONSORTIA, authors as byline_authors
+
 
 KINDS = {
     "work": ("Work", "Works"),
@@ -93,11 +95,9 @@ def _version_note(kind, props):
 
 
 def _structured_authors(byline, origin):
-    for author in byline:
-        name = author.get("name")
-        if not name or "(alphabetical by last name)" in name or "(ordered by contribution)" in name:
-            continue  # Consortium section headings are not personal authors.
-        data = {"@type": "Organization" if name.endswith(" Consortium") else "Person", "name": name}
+    for author in byline_authors(byline):
+        name = author["name"]
+        data = {"@type": "Organization" if name in CONSORTIA else "Person", "name": name}
         if profile := author.get("profile"):
             data["@id"] = data["url"] = origin + profile
         orcid = author.get("orcid", "")
@@ -285,6 +285,10 @@ def render_object_page(
             schema["creator"] = schema.pop("author")
     if guide:
         schema["citation"] = guide["citation"]["url"]
+        schema["mentions"] = {"@id": origin + guide["work"]["url"]}
+        schema["subjectOf"] = {"@id": origin + guide["guide_url"]}
+    if kind in {"result", "claim"} and versions:
+        schema["isBasedOn"] = [{"@id": origin + v["path"]} for v in versions]
     return render_template(
         "scientific_object.html", title=label, kind=kind, kind_label=kind_label,
         description=description, page_title=page_title + " | Sina Booeshaghi",

@@ -92,6 +92,64 @@ not search rankings or a comparison of model providers.
 
 ## After deployment
 
+The HTML, API and [research graph](https://sina.bio/graph.jsonld) use the same
+canonical URLs. The graph describes the authored catalog and its research
+context, not every citing paper. A tool mention is not an authorship or
+adoption claim. The scientific snapshot and its evidence remain read-only.
+
+### Owner verification
+
+Add `https://sina.bio/` as a **URL-prefix** property in Google Search Console
+and select HTML tag. Copy just the public `content` value into the prompt:
+
+```sh
+docker compose exec website python -m backend.discovery_admin google
+```
+
+Click Verify. In Bing Webmaster Tools import the verified property from
+Google, or use Bing's HTML meta method and run the same command with `bing`.
+Submit `https://sina.bio/sitemap.xml` in each dashboard and inspect the
+software and research question pages. Do not paste account keys or passwords.
+The public tags are read from the private discovery volume on each homepage
+request; no code edit or rebuild is required. Leave them in place.
+
+### Change notifications and crawl counts
+
+Use Compose 2.30+ for the post-start hook. To opt in **once**, take a hash
+snapshot of the old healthy public service before publishing changes:
+
+```sh
+python3 -m backend.indexnow --snapshot build/indexnow-before.json
+```
+
+After deploying and verifying the new site, enable notifications:
+
+```sh
+docker compose exec -T website python -m backend.indexnow --enable < build/indexnow-before.json
+```
+
+Subsequent Compose starts compare the curated sitemap and rendered HTML
+against the last accepted snapshot. Changed, added and removed URLs are sent
+to IndexNow only if the public site serves this installation's proof file.
+HTTP 202 means key validation is pending. Neither 200 nor 202 guarantees
+indexing. Retry deferred submissions with
+`docker compose exec -T website python -m backend.indexnow`. Unchanged pages
+are skipped. Other installations do not notify unless explicitly enabled.
+
+The site-specific Docker volume persists verification values, notification
+state and crawler counts outside the site and index. Keep it across releases.
+Inspect the most recent 7 UTC days (up to 90 days):
+
+```sh
+docker compose exec -T website python -m backend.discovery_admin crawls --days 7
+```
+
+Counts are requests reaching the application by **self-reported** user agent,
+not verified bots, people or citations. Errors are grouped without the path.
+The counters never store IPs, full agent strings, query terms or referrers.
+
+### Measure results
+
 - Inspect a Work, a tool and an individual impact URL with [Google URL
   Inspection](https://support.google.com/webmasters/answer/9012289). Monitor the
   sitemap and rerun the unbranded searches after the pages are indexed.

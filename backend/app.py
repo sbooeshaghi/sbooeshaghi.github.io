@@ -17,9 +17,11 @@ from flask import Flask, Response, abort, jsonify, redirect, render_template, re
 from markupsafe import Markup
 
 from .api_description import description as api_description
+from . import discovery_admin as discovery
 from .impact_discovery import render_impact_page
 from .catalog_search import ranked
 from .object_discovery import render_object_page
+from .research_links import link_tools, tool_paths
 from .site_navigation import site_header
 from .work_discovery import render_rich_work, render_works, selected_works
 
@@ -618,6 +620,7 @@ def create_app() -> Flask:
                                 "profile": absolute_url("/author/a-sina-booeshaghi"), "guide": absolute_url("/llms.txt"),
                                 "tools": absolute_url("/tools.html"), "sitemap": absolute_url("/sitemap.xml"),
                                 "openapi": absolute_url("/openapi.json"),
+                                "graph": absolute_url("/graph.jsonld"),
                                 "search": absolute_url("/api/search"), "fetch": absolute_url("/api/fetch"),
                                 "collections": [{"url": absolute_url(path), "kinds": kinds}
                                                 for path, kinds in COLLECTIONS.items()]})
@@ -720,6 +723,7 @@ def create_app() -> Flask:
                 response.cache_control.max_age = 60 if request.path == "/api/search" else 300
             response.add_etag()
             response.make_conditional(request)
+        discovery.count_request(discovery.STATE, request, response.status_code)
         return response
 
     @app.get("/healthz")
@@ -986,6 +990,7 @@ def create_app() -> Flask:
     @app.get("/sitemap.xml")
     @app.get("/sitemap-curated.xml")
     @app.get("/sitemap-graph.xml")
+    @app.get("/graph.jsonld")
     @app.get("/impact.atom")
     def discovery_document():
         candidates = [request.path]
@@ -999,7 +1004,9 @@ def create_app() -> Flask:
                     break
         if not row:
             abort(404)
-        response = Response(row["value"], mimetype="application/atom+xml" if request.path.endswith(".atom") else "application/xml")
+        mime = {"/graph.jsonld": "application/ld+json", "/impact.atom": "application/atom+xml"}
+        response = Response(row["value"], mimetype=mime.get(request.path, "application/xml"))
+        response.vary.add("Accept-Encoding")
         response.set_etag(row["etag"])
         if key.endswith(":gzip"):
             response.headers["Content-Encoding"] = "gzip"
@@ -1024,6 +1031,10 @@ def create_app() -> Flask:
 
     def render_questions(rows, *, single=False):
         cards = [{**dict(row), **json.loads(row["properties"])} for row in rows]
+        for card in cards:
+            card["linked_answer"] = Markup(link_tools(card["description"]))
+            card["mentions"] = [{"@id": SITE_ORIGIN + url} for url in tool_paths(card["description"])]
+            card["about"] = [{"@id": SITE_ORIGIN + w["url"]} for w in card["related_works"]]
         return render_template("questions.html", cards=cards, single=single, origin=SITE_ORIGIN)
 
     @app.get("/questions.html")
@@ -1098,6 +1109,12 @@ def create_app() -> Flask:
     @app.get("/", defaults={"asset_path": "index.html"})
     @app.get("/<path:asset_path>")
     def static_site(asset_path: str):
+        if asset_path == "index.html" and (tags := discovery.verification_tags(discovery.STATE)):
+            return (ROOT / asset_path).read_text().replace("<head>", "<head>\n" + tags, 1)
+        if re.fullmatch(r"[a-f0-9]{32}\.txt", asset_path):
+            key = discovery.read_public_value(discovery.STATE, "indexnow")
+            if key and asset_path == key + ".txt":
+                return Response(key, mimetype="text/plain", headers={"X-Robots-Tag": "noindex"})
         path = ROOT / asset_path
         if not path.is_file() or ROOT not in path.resolve().parents:
             abort(404)

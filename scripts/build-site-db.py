@@ -19,7 +19,9 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree.ElementTree import Element, TreeBuilder
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discovery_export import documents, enrich_catalog, modified
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from backend.research_graph import research_graph
+from discovery_export import ORIGIN, documents, enrich_catalog, modified
 from public_records import link_authors, project_records, version_citations
 from work_bibliography import apply_bibliography
 
@@ -921,7 +923,9 @@ def build(
     connection = sqlite3.connect(temporary_path)
     try:
         connection.executescript(SCHEMA)
-        for path, value in documents(public_objects, authored).items():
+        exports = documents(public_objects, authored)
+        exports["/graph.jsonld"] = research_graph(public_objects, authored, graph["connections"], ORIGIN)
+        for path, value in exports.items():
             raw = value.encode()
             assets = [(path, value), (path + ":etag", hashlib.sha256(raw).hexdigest())]
             if len(raw) >= 1024:

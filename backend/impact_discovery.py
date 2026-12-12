@@ -6,6 +6,9 @@ from datetime import date
 from urllib.parse import urlencode
 
 from flask import render_template
+from markupsafe import Markup
+
+from .research_links import link_tools, tool_paths
 
 
 def date_label(stamp: str) -> str:
@@ -59,6 +62,9 @@ def render_impact_page(database: sqlite3.Connection, selected: sqlite3.Row, orig
         "impact_detail.html",
         title=selected["label"],
         description=selected["description"],
+        linked_description=Markup(link_tools(selected["description"])),
+        mentions=[{"@id": origin + url} for url in tool_paths(selected["description"])],
+        about=[{"@id": origin + work_paths[w["id"]]} for w in works],
         date=metadata["date"], date_label=date_label,
         documented=metadata.get("documented"), updated=metadata.get("updated"),
         sources=metadata["sources"],

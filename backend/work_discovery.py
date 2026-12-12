@@ -54,7 +54,7 @@ def selected_works(root):
 
 @lru_cache(maxsize=4)
 def _metrics(root):
-    citations = {slug: len(row.get("cited_by", []))
+    citations = {slug: len(row.get("cited_by") or [])
                  for slug, row in _read(root, "cited-by.json")["works"].items()}
     coauthors = set()
     for work in _read(root, "publication-authors.json")["works"].values():
@@ -81,10 +81,10 @@ def render_works(database, root, origin):
         works.append({
             "title": item["title"], "summary": item["summary"], "url": rows[work_id],
             "versions": item.get("versions") or item.get("links", []),
-            "citations": counts.get(work_id.removeprefix("work:")),
+            "citations": counts.get(work_id.removeprefix("work:"), 0),
             "resource_type": item.get("resource_type", ""),
         })
-    ranked = sorted((w["citations"] for w in works if w["citations"] is not None), reverse=True)
+    ranked = sorted((w["citations"] for w in works), reverse=True)
     metrics = [(len(works), "works"), (coauthors, "coauthors"), (sum(ranked), "citations"),
                (sum(n >= rank for rank, n in enumerate(ranked, 1)), "h-index")]
     return render_template("publications.html", works=works, metrics=metrics, origin=origin)
@@ -146,6 +146,11 @@ def render_rich_work(database, selected, path, origin):
               "name":selected["label"], "description":selected["description"]}
     if updated := properties.get("updated"):
         schema["dateModified"] = updated
+    mentions = [*software, *related, *findings]
+    if mentions:
+        schema["mentions"] = [{"@id": origin + item["url"]} for item in mentions]
+    if impacts or questions:
+        schema["subjectOf"] = [{"@id": origin + item["url"]} for item in [*questions, *impacts]]
     if figures := properties.get("figures"):
         schema["image"] = [
             {"@type": "ImageObject", "contentUrl": origin + f["url"], "name": f["label"],

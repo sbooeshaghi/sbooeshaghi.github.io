@@ -148,7 +148,7 @@ for (const publication of publications) {
 
   const rows = work?.cited_by || [];
   const authorVersions = authorWork.versions || [];
-  const renderedCount = uncounted ? null : htmlCitationCount(slug);
+  const renderedCount = htmlCitationCount(slug);
   const sourceKeys = sourceCitationKeys(slug);
   const hasApiSource = Boolean(citationData.works?.[slug]);
   const hasGoogleScholarSource = Boolean(googleScholarCitationData.works?.[slug]);

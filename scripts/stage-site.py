@@ -43,6 +43,7 @@ PUBLIC_DATABASE_FILES = [
 def add_site_navigation(source, staged):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from backend.site_navigation import site_header
+    from backend.research_links import link_tools
 
     for page in (*staged.glob("*.html"), *(staged / "posts").glob("*.html"),
                  *(staged / "works").glob("*.html")):
@@ -51,6 +52,9 @@ def add_site_navigation(source, staged):
         header = site_header(source, "/" + page.relative_to(staged).as_posix())
         if header:
             html = page.read_text()
+            if page.name == "impact.html":
+                html = re.sub(r'(<p class="impact-description">)(.*?)(</p>)',
+                              lambda m: m[1] + link_tools(m[2], formatted=True) + m[3], html, flags=re.S)
             page.write_text(re.sub(r"(<body\b[^>]*>)", lambda m: m[0] + "\n" + header,
                                    html, count=1, flags=re.I))
 

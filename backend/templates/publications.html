@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Works | Sina Booeshaghi</title>
-    <meta name="description" content="Scientific works by A. Sina Booeshaghi, with citable publication versions, software, figures and documented downstream uses.">
+    <title>Genomics papers, preprints and datasets | Sina Booeshaghi</title>
+    <meta name="description" content="Find Sina Booeshaghi’s papers, theses and datasets on single-cell RNA sequencing, spatial genomics and open instruments, with figures and version-specific citations.">
     <link rel="canonical" href="{{ origin }}/publications.html">
     <link rel="alternate" type="application/json" href="/api/search?kind=work&amp;scope=authored">
     <link rel="alternate" type="text/markdown" href="/api/search?kind=work&amp;scope=authored&amp;format=markdown">
@@ -24,7 +24,8 @@
       {% for work in works %}
       <li class="publication-item"><article class="publication-card">
         <h2 class="publication-title"><a class="publication-page-link" href="{{ work.url }}">{{ work.title }}</a></h2>
-        {% if work.citations is not none %}{% set unit = 'citation' if work.citations == 1 else 'citations' %}<div class="publication-citation-metric" aria-label="{{ work.citations }} {{ unit }}"><span class="publication-citation-number">{{ "{:,}".format(work.citations) }}</span><span class="publication-citation-label">{{ unit }}</span></div>{% endif %}
+        {% set unit = 'citation' if work.citations == 1 else 'citations' %}
+        <div class="publication-citation-metric" aria-label="{{ work.citations }} {{ unit }}"><span class="publication-citation-number">{{ "{:,}".format(work.citations) }}</span><span class="publication-citation-label">{{ unit }}</span></div>
         <p class="publication-summary">{{ work.summary }}</p>
         {% if work.versions %}
         <div class="publication-card-versions"><span class="publication-card-versions-label">{{ {'dataset':'Dataset', 'thesis':'Thesis', 'preprint':'Preprint'}.get(work.resource_type, 'Versions') }}:</span>

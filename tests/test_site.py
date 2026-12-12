@@ -8,6 +8,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from xml.etree.ElementTree import fromstring
 
@@ -68,7 +69,7 @@ class SiteTest(unittest.TestCase):
         cls.directory = Path(cls.temporary.name)
         cls.site = cls.directory / "site"
         cls.site.mkdir()
-        (cls.site / "index.html").write_text("home")
+        (cls.site / "index.html").write_text("<html><head></head><body>home</body></html>")
         (cls.site / "tools.html").write_text(
             '<meta name="description" content="Research tool guide"><main><h1>Tools</h1>'
             '<p>A tool for <a href="https://example.org/barcode">barcode checks</a>.</p></main>'
@@ -440,6 +441,24 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(markdown.mimetype, "text/markdown")
         self.assertIn("id=work%3Atest", markdown.text.split("Next connections:")[-1])
         self.assertEqual(self.client.get("/work/missing", headers={"Accept": "application/json"}).status_code, 404)
+
+    def test_work_without_a_citation_record_shows_zero(self):
+        html = self.client.get("/publications.html").text
+        self.assertIn('class="publication-citation-metric" aria-label="0 citations"', html)
+        self.assertIn('<span class="publication-citation-number">0</span>', html)
+
+    def test_owner_controls_are_private_except_the_configured_public_proofs(self):
+        with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)):
+            (Path(folder) / "google").write_text("sample123_TEST")
+            (Path(folder) / "bing").write_text("abc123456789")
+            (Path(folder) / "indexnow").write_text("d" * 32)
+            html = self.client.get("/").text
+            self.assertIn('name="google-site-verification" content="sample123_TEST"', html)
+            self.assertIn('name="msvalidate.01" content="abc123456789"', html)
+            self.assertNotIn("d" * 32, html)
+            self.assertEqual(self.client.get("/" + "d" * 32 + ".txt").text, "d" * 32)
+            for path in ("/" + "b" * 32 + ".txt", "/google", "/bing", "/indexnow", "/crawls.sqlite"):
+                self.assertEqual(self.client.get(path).status_code, 404)
 
     def test_script_free_collections(self):
         html = self.client.get("/links.html").text

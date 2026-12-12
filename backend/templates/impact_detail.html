@@ -13,7 +13,7 @@
     {% if documented %}<script type="application/ld+json">{{ {
       "@context":"https://schema.org","@type":"WebPage","@id":canonical,"name":title,"description":description,
       "dateCreated":documented,"dateModified":updated,"citation":sources|map(attribute="url")|list,
-      "image": images
+      "image": images, "mentions": mentions, "about": about
     }|tojson }}</script>{% endif %}
     <link rel="alternate" type="application/json" href="{{ fetch_url }}&amp;format=json" />
     <link rel="alternate" type="text/markdown" href="{{ fetch_url }}&amp;format=markdown" />
@@ -32,7 +32,7 @@
           <p class="impact-date"><time datetime="{{ date }}">{{ date_label(date) }}</time></p>
           <h1>{{ title }}</h1>
         </header>
-        <p class="impact-description">{{ description }}</p>
+        <p class="impact-description">{{ linked_description }}</p>
         <section aria-labelledby="sources">
           <h2 id="sources">Sources</h2>
           <ul>
