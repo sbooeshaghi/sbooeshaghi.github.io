@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from flask import Flask, request
 
-from backend import dashboard, discovery_admin, indexnow, traffic
+from backend import dashboard, discovery_admin, indexnow, public_stats, traffic
 from backend.bylines import authors
 from backend.research_links import link_tools
 
@@ -75,6 +75,27 @@ class DiscoveryTest(unittest.TestCase):
         self.assertNotIn("</script><img>", report)
         self.assertNotIn("googletagmanager", report)
         self.assertIn("Private report", dashboard.render([]))
+
+    def test_legacy_and_attributed_counters_survive_monthly_rollup_exactly_once(self):
+        base = ("agent", "Googlebot", "/api/fetch", "/claim/a", "Markdown")
+        fields = ("/llms.txt", "source: x", "Format in URL", "")
+        with closing(sqlite3.connect(self.state / "crawls.sqlite")) as db, db:
+            traffic.increment(db, base)
+            traffic.increment(db, (*base, *fields))
+            db.execute("UPDATE traffic SET day='2020-01-02'")
+            db.execute("UPDATE traffic_v2 SET day='2020-01-02'")
+            traffic.increment(db, (*base, *fields))
+            db.execute("UPDATE traffic_v2 SET day='2020-01-31'")
+            traffic.increment(db, (*base, '/sitemap.xml', '', 'Default', ''))
+        detail = dashboard.read_counts(self.state, attribution=True)
+        self.assertIn(("2020-01-01", *base, 1, None, None, None, None), detail)
+        self.assertIn(("2020-01-01", *base, 2, *fields), detail)
+        self.assertEqual(sum(row[6] for row in detail), 4)
+        self.assertIn(("2020-01-01", *base, 3), dashboard.read_counts(self.state))
+        public = list(public_stats._rows(self.state, "2020-01-01", "2020-02-01"))
+        self.assertEqual(sum(row[-1] for row in public), 3)
+        self.assertNotIn("source: x", str(public))
+        self.assertNotIn("/llms.txt", str(public))
 
     def test_tool_links_preserve_text_and_skip_existing_links(self):
         self.assertEqual(link_tools("<ffq> & ffq"),

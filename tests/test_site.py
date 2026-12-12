@@ -8,6 +8,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from unittest.mock import patch
 from pathlib import Path
 from xml.etree.ElementTree import fromstring
@@ -309,7 +310,7 @@ class SiteTest(unittest.TestCase):
         source.write_text(json.dumps(graph))
         database = cls.directory / "site.sqlite"
         load_builder().build(source, database, cls.site)
-        with sqlite3.connect(database) as built:
+        with closing(sqlite3.connect(database)) as built:
             cls.database_text = " ".join(
                 str(value)
                 for table, column in [
@@ -471,6 +472,58 @@ class SiteTest(unittest.TestCase):
             })
             self.assertNotIn(b"private", (Path(folder) / "crawls.sqlite").read_bytes())
 
+    def test_private_attribution_separates_referrer_link_request_and_format(self):
+        from backend import dashboard
+        from backend.app import connect
+
+        bot = {"User-Agent": "Googlebot/2.1 private-client"}
+        work = "/work/a-test-work"
+        with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)):
+            def visit(url, **headers):
+                response = self.client.get(url, headers={**bot, **headers})
+                self.assertEqual(response.status_code, 200)
+                response.close()
+
+            visit(work + "?utm_source=x&utm_medium=social&utm_campaign=private-id",
+                  **{"User-Agent": "Firefox/129", "Referer": "https://github.com/private?q=private"})
+            visit("/api/fetch?id=claim:test&format=md", Referer="https://sina.bio" + work + "?private")
+            visit("/api/fetch?id=claim:test", Accept="*/*")
+            visit(work, Accept="text/markdown", Referer="https://sina.bio/work/private")
+            visit("/api/search?kind=claim&q=privatezzz&utm_source=private")
+            visit("/api/search?kind=claim")
+            visit("/api/stats?format=md", Referer="https://sina.bio/llms.txt")
+            rows = dashboard.read_counts(Path(folder), attribution=True)
+            self.assertEqual(sum(row[6] for row in rows), 7)
+            self.assertIn(("github.com", "source: x · medium: social", "Default", ""), [r[7:] for r in rows])
+            self.assertEqual({(r[5],r[7],r[9]) for r in rows if r[3]=="/api/fetch"}, {
+                ("Markdown", work, "Format in URL"), ("JSON", "Direct / unknown", "Default")})
+            self.assertIn(("Internal · Work", "", "Listed in Accept", ""), [r[7:] for r in rows])
+            self.assertIn(("/llms.txt", "", "Fixed format", ""), [r[7:] for r in rows])
+            self.assertEqual({r[10] for r in rows if r[3]=="/api/search"}, {"No results · claim", "List · claim"})
+            self.assertNotIn(b"private", (Path(folder) / "crawls.sqlite").read_bytes())
+            with connect() as db:
+                report = dashboard.render(rows, db, authored=["work:test"])
+            payload = json.loads(report.split('id="traffic-data">')[1].split("</script>")[0])
+            self.assertEqual({t[3]: t[4] for t in payload["targets"]},
+                             {"work:test": "work:test", "claim:test": "work:test"})
+
+    def test_work_data_loads_resolve_to_the_same_work_without_creating_a_view(self):
+        from backend import dashboard
+
+        data = self.site / "work-data" / "test"
+        data.mkdir(parents=True, exist_ok=True)
+        (data / "figures.json").write_text("[]")
+        work = "/work/a-test-work"
+        with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)):
+            headers = {"User-Agent": "Mozilla/5.0 Firefox/131", "Referer": "https://sina.bio" + work}
+            response = self.client.get("/work-data/test/figures.json", headers=headers)
+            self.assertEqual(response.status_code, 200)
+            response.close()
+            rows = dashboard.read_counts(Path(folder), attribution=True)
+            self.assertEqual([r[1:] for r in rows], [
+                ("other", "Browser client", "Work tab", work, "JSON", 1,
+                 work, "", "Fixed format", "Work tab · figures")])
+
     def test_public_stats_are_delayed_and_suppress_small_groups(self):
         from backend import traffic
         with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)), \
@@ -479,7 +532,7 @@ class SiteTest(unittest.TestCase):
             clock.now.return_value.date.return_value = date(2026, 12, 28)
             self.assertIn('href="/stats?format=json"', self.client.get("/stats").text)
             self.assertEqual(self.client.get("/stats?format=json").json["months"], [])
-            with sqlite3.connect(Path(folder) / "crawls.sqlite") as db:
+            with closing(sqlite3.connect(Path(folder) / "crawls.sqlite")) as db, db:
                 traffic.increment(db, ("other", "Unknown client", "Page", "/", "HTML"))
                 db.execute("DELETE FROM traffic")
                 db.executemany("INSERT INTO traffic VALUES(?,?,?,?,?,?,?)", [

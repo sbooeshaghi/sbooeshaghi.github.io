@@ -146,7 +146,7 @@ docker compose exec -T website python -m backend.discovery_admin crawls --days 7
 
 Counts are requests reaching the application by **self-reported** user agent,
 not verified bots, people or citations. Errors are grouped without the path.
-The counters never store IPs, full agent strings, query terms or referrers.
+These crawler counters never store IPs, full agent strings, query terms or referrers.
 
 ### Private traffic dashboard
 
@@ -162,18 +162,43 @@ open "$HOME/sina-traffic.html"  # macOS, or open it in a browser
 
 Regenerate and reload for fresh data. The snapshot contains aggregate counts;
 keep it private. It needs no network access. The site does not serve it.
-Today, 7 days and 30 days compare against the preceding period. Today is
-partial (UTC). All time includes every recorded request since these counters
+Today, 7 days and 30 days include today (partial, UTC). All time includes
+every recorded request since these counters
 started, without reconstructing visits from historical access logs or the
 older crawler-only table. After 90 days, daily counts are folded into monthly
 totals in the same private volume. All-time charts switch to monthly and
 then yearly buckets as history grows. No visitor-level history is needed.
 
-- Views are browser-like successful HTML GETs, not verified people or sessions.
-  The referring site is grouped into a fixed list of domains, internal
-  navigation, other websites, or direct/unknown. Select a source or agent
-  to narrow content, API requests and formats. Content counts use resolved
-  catalog targets; an API search without a target contributes only to totals.
+- **What gained traffic?** “What changed” compares the last 1, 7 or 30
+  **complete** UTC days to the preceding equal period, excluding today and
+  the initial partial day. It ranks client/referrer/destination combinations by
+  absolute change. Select one to inspect the trend. Before two full periods
+  have elapsed it won't treat missing history as zero. Gaps in collection or
+  attribution can still affect comparisons.
+- **Which records?** Search a title, public path, object ID or fetch URL.
+  Select a title for its exact path and ID. The Work selector includes the
+  paper, versions, claims, results and source documents with that direct
+  parent; it does not count citations or related projects. Tab requests are
+  data loads, sometimes automatic, not extra readers.
+- **Where from?** Select browser views, named agents or other requests.
+  A referrer is one reported hop, never a session or proof of causation.
+  Only known public same-site paths and fixed external domain labels are
+  retained; an origin alone may look like Home. No usable referrer does not
+  imply a typed URL. “Not recorded” means the older counters didn't measure
+  that dimension. Choosing requests referred by a page switches to that
+  source, retaining the time range and traffic type.
+- **Which links?** For external sharing only, use tags such as
+  `https://sina.bio/software/ffq?utm_source=x&utm_medium=social&utm_campaign=tutorial`.
+  Only individual labels in `backend/traffic.py`'s `TAGS` are counted.
+  Use a different source for a newsletter or a slide; never tag internal
+  navigation or embed recipient identifiers. A forwarded link or crawler can
+  carry those same tags. The report keeps them separate from the referrer.
+- **How was it requested?** Filter by route and returned format together.
+  A format in the URL can come from a published alternate link; an Accept
+  header can list multiple types. Neither implies intent. Search, empty
+  searches and collection listings are split by kind, without terms or
+  assumed click-through. Requests without an object count outside Top content.
+- Browser views are browser-like successful HTML GETs, not verified people or sessions.
 - Agent names are self-reported. Unidentified scripts, browser data requests
   (including Work tab loads) and other automation are counted separately.
   These are server requests, not evidence of citations, attention or impact.
@@ -184,6 +209,11 @@ then yearly buckets as history grows. No visitor-level history is needed.
 - Only aggregate counters are added; no raw referrers, IPs, user agents,
   query strings or cookies in these tables. Existing web server access logs
   and the public Google tag have their own data policies.
+
+Each successful counted request writes to one generation of traffic counters,
+not both. Reports combine legacy and attributed rows, including months that
+straddle the release. A rollback can still write the old counters. Do not
+discard the site volume or backfill missing referrals from guessed crawl paths.
 
 ### Public traffic summary
 

@@ -21,31 +21,46 @@
       <button type="button" data-days="0">All time</button>
     </div>
   </header>
+  <div class="controls">
+    <input id="traffic-query" type="search" aria-label="Find a page or object" placeholder="Title, URL or object ID">
+    <select id="traffic-work" aria-label="Work and its records"></select>
+    <select id="traffic-kind" aria-label="Content type"></select>
+    <select id="traffic-channel" aria-label="Traffic type">
+      <option value="">All traffic</option><option value="browser">Browser views</option>
+      <option value="agent">Named agents</option><option value="other">Other requests</option>
+    </select>
+  </div>
+  <div id="traffic-filter"></div>
   <div class="summary" id="traffic-summary" aria-live="polite"></div>
   <section aria-label="Requests over time">
     <div class="row"><h2 id="traffic-grain">Daily requests</h2><span class="note" id="traffic-dates"></span></div>
     <div id="traffic-chart"></div>
     <div class="note" id="traffic-day" aria-live="polite"></div>
   </section>
-  <div class="pair">
-    <section><h2>Where readers came from</h2><div id="traffic-sources"></div></section>
-    <section><h2>Which agents visited</h2><div id="traffic-agents"></div></section>
-  </div>
   <section class="content">
     <div class="row">
       <h2>Top content</h2>
-      <select id="traffic-kind" aria-label="Content type"></select>
+      <span class="note">Choose a title or ranked row to filter the report.</span>
     </div>
-    <div id="traffic-filter"></div>
     <div id="traffic-content"></div>
     <div class="row note" id="traffic-pagination"></div>
   </section>
+  <section id="traffic-changes"></section>
   <div class="pair">
-    <section><h2>API requests</h2><div id="traffic-api"></div></section>
+    <section><h2>Referring sites &amp; pages</h2><p id="traffic-coverage" class="note"></p><div id="traffic-sources"></div></section>
+    <section><h2>Clients &amp; agents</h2><div id="traffic-agents"></div></section>
+  </div>
+  <div class="pair">
+    <section><h2>Request routes</h2><div id="traffic-api"></div></section>
     <section><h2>Response formats</h2><div id="traffic-formats"></div></section>
+    <section><h2>How the format was chosen</h2><div id="traffic-selection"></div></section>
+    <section><h2>Tagged links</h2><div id="traffic-campaign"></div></section>
+    <section><h2>Search, lists &amp; Work tabs</h2><div id="traffic-detail"></div></section>
+    <section><h2>Requests by route &amp; format</h2><div id="traffic-mix"></div></section>
   </div>
   <footer>
     <p>Successful requests, not unique visitors. Browser views estimate human reading. Agents identify themselves; other requests include scripts and browser data loads.</p>
+    <p>Referrers describe one reported hop. Tags identify shared links, not verified origins. Neither proves how a crawler discovered a link or why it fetched it. Earlier counters lack some details.</p>
     <p id="traffic-stamp"></p>
   </footer>
 </main>
@@ -74,11 +89,21 @@
   & .eyebrow, & .note, & footer { color:var(--dim); font-size:13px }
   & .eyebrow { margin-bottom:5px; font-weight:550 }
   & .eyebrow span { margin:0 5px; color:var(--other) }
-  & button, & select {
+  & button, & select, & input {
     border:1px solid var(--line); padding:6px 12px; color:inherit;
     font:inherit; font-size:13px; font-weight:540; background:var(--paper);
     border-radius:5px; cursor:pointer; min-height:34px
   }
+  & .controls { display:grid; gap:8px; margin-top:20px; grid-template-columns:2fr 1.5fr 1fr 1.1fr }
+  & .controls > * { width:100%; min-width:0; text-overflow:ellipsis }
+  & input { cursor:text }
+  & #traffic-filter { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+  & #traffic-filter button { overflow-wrap:anywhere; text-align:left }
+  & .target { text-align:left; border:0; padding:2px 0; min-height:0; font-size:14px; font-weight:500; color:var(--browser); overflow-wrap:anywhere }
+  & .target:hover { text-decoration:underline }
+  & #traffic-changes[hidden] { display:none }
+  & .delta { font-weight:600 }
+  & .rise { color:var(--browser) }
   & button:hover:not(:disabled) { background:var(--soft) }
   & button:disabled { color:var(--other); cursor:default }
   & .period { display:flex; gap:2px; padding:3px; border-radius:7px; background:var(--soft) }
@@ -118,6 +143,7 @@
   & #traffic-pagination div { display:flex; gap:6px }
   & footer p + p { margin-top:6px }
   @container (max-width:635px) {
+    & .controls { grid-template-columns:repeat(2,minmax(0,1fr)) }
     & .pair { grid-template-columns:auto }
     & .summary .label { font-size:13px }
     & th:first-child, & td:first-child { width:49% }
@@ -147,7 +173,7 @@
 (() => {
   const root = document.getElementById("sina-traffic");
   const el = id => root.querySelector("#traffic-" + id);
-  const {today, generated, rows, targets} = JSON.parse(document.getElementById("traffic-data").textContent);
+  const {today, generated, rows, targets, works} = JSON.parse(document.getElementById("traffic-data").textContent);
   const labels = {browser:"Browser views", agent:"Agent requests", other:"Other requests"};
   const channels = Object.keys(labels);
   const num = n => n.toLocaleString("en-US");
@@ -156,13 +182,18 @@
   const offset = day => Math.round((midnight - Date.parse(day)) / 86400000);
   const year = Number(today.slice(0,4));
   const month = Number(today.slice(5,7)) - 1;
-  const data = rows.map(([day,ch,source,action,id,format,n]) => ({
+  const data = rows.map(([day,ch,source,action,id,format,n,via,campaign,selection,detail]) => ({
     age:offset(day), year:year-Number(day.slice(0,4)),
     month:12*(year-Number(day.slice(0,4))) + month+1-Number(day.slice(5,7)),
-    ch,source,action,id,format,n
+    ch,action,id,format,n,detail,campaign,selection:selection || "Not recorded",
+    client:ch === "browser" ? "Browser view" : source,
+    via:via || (ch === "browser" ? source : "Not recorded"),
+    mix:(action.startsWith("/api/") ? "API" : action) + " · " + format
   }));
   const history = data.reduce((n,r) => Math.max(n,r.age + 1),0);
-  let period = 7, page = 0, filter = null, kind = "";
+  let period = 7, page = 0;
+  const filters = new Map();
+  const query = el("query"), kind = el("kind"), work = el("work"), channel = el("channel");
   const expanded = new Set();
   const size = 6;
 
@@ -189,19 +220,13 @@
     group.replaceChildren();
     for (const ch of channels) {
       const n = total(list.filter(r => r.ch === ch));
-      const prior = total(data.filter(r => r.ch === ch && r.age >= period && r.age < 2*period));
       const box = add(group, "article");
       box.style.setProperty("--key", "var(--" + ch + ")");
       add(box, "div", labels[ch], "label");
       add(box, "strong", num(n));
-      if (!period) continue;
-      const diff = n - prior;
-      const comparison = (diff > 0 ? "+" : "") + num(diff) +
-        (period === 1 ? " vs yesterday" : " vs prior " + period + " days");
-      add(box, "div", history >= 2*period ? comparison : "Building history", "note");
     }
   }
-  function chart() {
+  function chart(scoped) {
     const chart = el("chart");
     chart.replaceChildren();
     el("day").textContent = "";
@@ -226,13 +251,14 @@
     const days = Array.from({length:span}, (_,i) => ({
       age:span-i-1, n:0, counts:[0,0,0]
     }));
-    for (const r of data) {
+    for (const r of scoped) {
       if (r[grain] >= span) continue;
       const bucket = days[span-r[grain]-1];
       bucket.n += r.n;
       bucket.counts[channels.indexOf(r.ch)] += r.n;
     }
-    el("dates").textContent = (span > 1 ? date(span-1) + " – " : "") + date(0) + " · UTC";
+    el("dates").textContent = (span > 1 ? date(span-1) + " – " : "") + date(0) + " · UTC" +
+      (period === 1 && span > 1 ? " · Previous days dimmed" : "");
     const max = Math.max(2,...days.map(d => d.n));
     const step = 10**Math.floor(Math.log10(max/2));
     const top = Math.ceil(max/(step*2))*step*2;
@@ -264,27 +290,27 @@
       add(ticks,"span",date(span-col-1)).style.left = (col+.5)*100/span+"%";
     }
   }
+  function label(value) {
+    if (value === "/") return "Home / site origin";
+    if (value === "Direct / unknown") return "No usable referrer";
+    if (value.startsWith("/api/objects/")) return value.endsWith("/relations") ? "Object relations" : "Object details";
+    return value;
+  }
+  function toggle(key, value) {
+    if (filters.get(key) === value) filters.delete(key);
+    else filters.set(key, value);
+    page = 0;
+    render();
+  }
   function rank(id, list, key, color) {
     const host = el(id);
     host.replaceChildren();
-    const values = counts(list,key);
-    if (!values.length) add(host,"p","No requests in this period.","empty");
+    const values = counts(list.filter(r => r[key]),key);
+    if (!values.length) add(host,"p","None recorded in this selection.","empty");
     for (const [name,n] of values.slice(0, expanded.has(id) ? undefined : 5)) {
-      const active = filter?.id === id && filter.name === name;
-      const selectable = key === "source";
-      const row = selectable ? button(host, "", () => {
-        filter = active ? null : {id, key, name};
-        page = 0;
-        render();
-        el(id).querySelectorAll(".rank")[values.findIndex(v => v[0] === name)]?.focus({preventScroll:true});
-      }, "rank") : add(host,"div",undefined,"rank");
-      if (selectable) {
-        row.setAttribute("aria-pressed", String(active));
-        row.setAttribute("aria-label", "Show content for " + name + ", " + num(n) + " requests");
-      }
-      const label = name.startsWith("/api/objects/") ?
-        (name.endsWith("/relations") ? "Object relations" : "Object details") : name;
-      add(row,"span",label);
+      const row = button(host, "", () => toggle(key,name), "rank");
+      row.setAttribute("aria-pressed", String(filters.get(key) === name));
+      add(row,"span",label(name));
       const bar = add(row,"i");
       bar.style.width = n/values[0][1]*100+"%";
       bar.style.setProperty("--key","var(--"+color+")");
@@ -298,21 +324,13 @@
       },"more");
     }
   }
-  function selected(list) {
-    return filter ? list.filter(r => r.source === filter.name &&
-      r.ch === (filter.id === "agents" ? "agent" : "browser")) : list;
-  }
   function table(list) {
-    const host = el("content"), paging = el("pagination"), active = el("filter");
+    const host = el("content"), paging = el("pagination");
     host.replaceChildren();
     paging.replaceChildren();
-    active.replaceChildren();
-    if (filter) {
-      button(active,filter.name + "  ×",() => { filter=null;page=0;render(); },"clear");
-    }
     const totals = new Map();
     for (const r of list) {
-      if (r.id < 0 || (kind && targets[r.id][0] !== kind)) continue;
+      if (r.id < 0) continue;
       if (!totals.has(r.id)) totals.set(r.id, {browser:0, agent:0, other:0, n:0});
       const row = totals.get(r.id);
       row[r.ch] += r.n;
@@ -329,9 +347,24 @@
     const body = table.createTBody();
     for (const [id,values] of sorted.slice(page*size,(page+1)*size)) {
       const tr = body.insertRow(), title = tr.insertCell();
-      const [type,name] = targets[id];
-      add(title,"span",type);
-      title.append(name);
+      const [path,type,name,key,parent] = targets[id];
+      add(title,"span",type + (parent && type !== "Work" ? " · " + works[parent] : ""));
+      const short = !filters.has("id") && name.length > 155 ? name.slice(0,152)+"…" : name;
+      const entry = button(title,short,() => toggle("id",id),"target");
+      entry.title = path;
+      if (filters.has("id")) {
+        add(title,"span",path);
+        if (key && key !== path) add(title,"span",key);
+        if (data.some(r => r.via === path)) {
+          button(title,"See requests referred by this page ›",()=>{
+            filters.clear();
+            filters.set("via",path);
+            query.value=kind.value=work.value="";
+            page=0;
+            render();
+          },"more");
+        }
+      }
       for (const ch of channels) {
         const cell = tr.insertCell();
         cell.dataset.label = labels[ch].split(" ")[0];
@@ -345,27 +378,122 @@
       button(controls,"Next",() => {page++;render()}).disabled = (page+1)*size>=sorted.length;
     }
   }
+  const historyV2 = data.reduce((n,r) => r.selection === "Not recorded" ? n : Math.max(n,r.age),0);
+  function changes(scoped) {
+    const host = el("changes");
+    host.hidden = !period;
+    host.replaceChildren();
+    if (!period) return;
+    add(host,"h2","What changed");
+    const unit = period === 1 ? "day" : period + " days";
+    if (historyV2 <= 2*period) {
+      add(host,"p","Waiting for two full periods of attribution data (" + unit + " each).","note");
+      return;
+    }
+    add(host,"p","Last complete " + unit + " vs. the preceding " + unit + " · UTC · by client, referrer and destination","note");
+    const pairs = new Map();
+    for (const r of scoped) {
+      if (!r.age || r.age > 2*period) continue;
+      const target = r.id < 0 ? r.action : r.id;
+      const key = JSON.stringify([r.client,r.via,target]);
+      if (!pairs.has(key)) pairs.set(key,{r,now:0,prior:0});
+      pairs.get(key)[r.age <= period ? "now" : "prior"] += r.n;
+    }
+    const sorted = [...pairs.values()].filter(p=>p.now !== p.prior)
+      .sort((a,b)=>Math.abs(b.now-b.prior)-Math.abs(a.now-a.prior));
+    if (!sorted.length) {
+      add(host,"p","No changes for this selection.","empty");
+      return;
+    }
+    const grid = add(host,"table"), head = grid.createTHead().insertRow();
+    for (const col of ["Traffic to content","Prior","Last","Change"]) add(head,"th",col).scope="col";
+    const body = grid.createTBody();
+    for (const {r,prior,now} of sorted.slice(0,expanded.has("changes") ? undefined : 5)) {
+      const tr = body.insertRow(), title = tr.insertCell();
+      add(title,"span",r.client+" · "+label(r.via));
+      button(title,targets[r.id]?.[2] || label(r.action), () => {
+        filters.set("client", r.client);
+        filters.set("via", r.via);
+        if (r.id >= 0) filters.set("id",r.id);
+        else filters.set("action",r.action);
+        page=0;
+        render();
+      },"target");
+      for (const [key,n] of [["Prior",prior],["Last",now],["Change",now-prior]]) {
+        const cell = tr.insertCell();
+        cell.dataset.label = key;
+        cell.textContent = (key === "Change" && n>0 ? "+" : "")+num(n);
+        if (key === "Change") cell.className = n>0 ? "delta rise" : "delta";
+      }
+    }
+    if (sorted.length > 5) button(host,expanded.has("changes") ? "Show less" : "All "+sorted.length+" ›",()=>{
+      if (!expanded.delete("changes")) expanded.add("changes");
+      changes(scoped);
+    },"more");
+  }
   const ranges = root.querySelectorAll("[data-days]");
-  const select = el("kind");
-  select.add(new Option("All content",""));
-  for (const k of [...new Set(targets.map(t => t[0]))].sort()) select.add(new Option(k,k));
-  const render = () => {
-    const list = period ? data.filter(r => r.age < period) : data;
+  kind.add(new Option("All content",""));
+  for (const k of [...new Set(targets.map(t => t[1]))].sort()) kind.add(new Option(k,k));
+  work.add(new Option("All works & pages",""));
+  for (const [k,title] of Object.entries(works).sort((a,b)=>a[1].localeCompare(b[1]))) {
+    work.add(new Option(title,k));
+  }
+  const searchable = targets.map(([path,type,name,key]) => (path+" "+name+" "+key).toLowerCase());
+  const fields = {id:"Focus", client:"Client", via:"From", action:"Route", mix:"Response",
+                  format:"Format", detail:"Activity", campaign:"Tags", selection:"Selection"};
+  function render() {
+    const raw = query.value.trim().replace(/^https?:\/\/(www\.)?sina\.bio\b/i,"") || (query.value.trim() ? "/" : "");
+    const path = raw.split(/[?#]/)[0];
+    const fetchKey = path === "/api/fetch" ? new URLSearchParams(raw.split("?")[1]).get("id") : "";
+    const term = (fetchKey || path).toLowerCase();
+    const active = el("filter");
+    active.replaceChildren();
+    for (const [key,value] of filters) {
+      const text = key==="id" ? targets[value][1]+" · "+targets[value][0] : label(value);
+      button(active,fields[key]+": "+text+" ×",()=>toggle(key,value),"clear");
+    }
+    if (filters.size || query.value || kind.value || channel.value || work.value) {
+      button(active,"Reset filters",()=>{
+        filters.clear();
+        query.value=kind.value=work.value=channel.value="";
+        page=0; render();
+      },"more");
+    }
+    const scoped = data.filter(r=>{
+      if (channel.value && r.ch !== channel.value) return false;
+      if (kind.value && targets[r.id]?.[1] !== kind.value) return false;
+      if (work.value && targets[r.id]?.[4] !== work.value) return false;
+      if (term === "/" ? targets[r.id]?.[0] !== "/" : term && !searchable[r.id]?.includes(term)) return false;
+      for (const [key,value] of filters) if (r[key] !== value) return false;
+      return true;
+    });
+    const list = period ? scoped.filter(r => r.age < period) : scoped;
     for (const b of ranges) b.setAttribute("aria-pressed", String(Number(b.dataset.days) === period));
     el("stamp").textContent = "Generated " + generated + " · Today is partial" +
       (history && history < period ? " · " + history + " days available" : "");
     metrics(list);
-    chart();
-    rank("sources",list.filter(r=>r.ch==="browser"),"source","browser");
-    rank("agents",list.filter(r=>r.ch==="agent"),"source","agent");
-    const subset = selected(list);
-    rank("api",subset.filter(r=>r.action.startsWith("/api/")),"action","other");
-    rank("formats",subset,"format","other");
-    table(subset);
+    chart(scoped);
+    table(list);
+    changes(scoped);
+    const recorded = list.filter(r=>r.via !== "Not recorded");
+    const reported = recorded.filter(r=>r.via !== "Direct / unknown");
+    el("coverage").textContent = recorded.length
+      ? num(total(reported))+" of "+num(total(recorded))+" measured requests supplied a referrer."
+      : "";
+    rank("sources",list,"via","browser");
+    rank("agents",list,"client","agent");
+    for (const [id,key] of [["api","action"],["formats","format"],["selection","selection"],
+                             ["campaign","campaign"],["detail","detail"],["mix","mix"]]) {
+      rank(id,list,key,"other");
+    }
+  }
+  query.oninput = () => { filters.delete("id"); page=0; render(); };
+  for (const select of [kind,work,channel]) select.onchange = () => {
+    if (select !== channel) filters.delete("id");
+    page=0; render();
   };
-  select.onchange = () => { kind = select.value; page = 0; render(); };
   for (const b of ranges) b.onclick = () => {
-    period = Number(b.dataset.days); page = 0; filter = null; render();
+    period = Number(b.dataset.days); page = 0; render();
   };
   render();
 })();

@@ -7,6 +7,7 @@ import json
 import sqlite3
 
 from .discovery_admin import BOTS
+from .traffic import tables
 
 MINIMUM = 10
 HISTORY = 6
@@ -31,10 +32,7 @@ def _rows(state, start, end):
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         # An older month can straddle the 90-day archive boundary.
         db.execute("BEGIN")
-        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        for table, stamp in (("traffic", "day"), ("traffic_months", "month")):
-            if table not in tables:
-                continue
+        for table, stamp, _ in tables(db):
             yield from db.execute(f"""
                 SELECT substr({stamp}, 1, 7), channel,
                        CASE WHEN channel='agent' THEN source END,

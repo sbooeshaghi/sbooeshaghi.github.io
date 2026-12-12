@@ -11,6 +11,7 @@ from collections import defaultdict
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode, urljoin
 
@@ -586,6 +587,16 @@ def connections_for(
 def create_app() -> Flask:
     app = Flask(__name__, static_folder=None)
 
+    @lru_cache(maxsize=1)
+    def traffic_catalog():
+        # The deployed index is immutable. Never cache a user-supplied URL.
+        paths = discovery.PAGES | {"/api/search", "/api/fetch", "/api/stats"}
+        with connect() as db:
+            paths.update(row[0] for row in db.execute("SELECT url FROM objects WHERE url GLOB '/*'"))
+            works = {"/work/" + row[0][5:]: row[1] for row in db.execute(
+                "SELECT id, url FROM objects WHERE kind='work' AND id NOT LIKE 'work:citing:%'")}
+        return paths, works
+
     @app.context_processor
     def navigation():
         return {"site_header": Markup(site_header(ROOT, request.path))}
@@ -606,6 +617,7 @@ def create_app() -> Flask:
             return None
         # One rule for the front door, collections and records. Wildcard
         # clients get HTML, and queryable alternates work without custom headers.
+        g.traffic_negotiable = True
         formats = {"html": "text/html", "markdown": "text/markdown", "md": "text/markdown", "json": "application/json"}
         fmt = request.args.get("format", "").lower()
         if fmt and fmt not in formats:
@@ -733,7 +745,9 @@ def create_app() -> Flask:
             response.add_etag()
             response.make_conditional(request)
         discovery.count_request(discovery.STATE, request, response.status_code,
-                                response.mimetype, g.get("traffic_target"))
+                                response.mimetype, g.get("traffic_target"), catalog=traffic_catalog,
+                                detail=g.get("traffic_detail", ""),
+                                negotiable=g.get("traffic_negotiable") or request.endpoint in {"fetch", "search"})
         return response
 
     @app.get("/healthz")
@@ -851,6 +865,9 @@ def create_app() -> Flask:
                     [object_kind, *scope_args, limit, offset],
                 ).fetchall()
 
+        # Capture the operation and outcome, never the search terms.
+        operation = ("Search" if total else "No results") if query else "List"
+        g.traffic_detail = operation + " · " + (object_kind or "all kinds")
         items = [search_payload(row) for row in rows]
         payload = {
             "items": items,
@@ -932,6 +949,9 @@ def create_app() -> Flask:
             g.traffic_target = row["url"]
             response.headers["Link"] = (f'<{absolute_url(row["url"])}>; rel="alternate"; type="text/html", '
                                         f'<{absolute_url(row["url"])}>; rel="canonical"')
+        elif row["kind"] in {"link", "quote"}:
+            # Their destination URLs are external. Use the resolved public ID.
+            g.traffic_target = row["id"]
         return response
 
     @app.get("/api/objects/<route_kind>/<slug>")

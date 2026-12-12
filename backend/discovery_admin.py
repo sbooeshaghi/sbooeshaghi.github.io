@@ -36,7 +36,8 @@ def verification_tags(state):
                      if (value := read_public_value(state, site)))
 
 
-def count_request(state, request, status, mime="text/html", target=None):
+def count_request(state, request, status, mime="text/html", target=None, *,
+                  catalog=None, detail="", negotiable=False):
     """Keep historical crawler counters and new aggregate traffic in one transaction."""
     if not state or request.method not in {"GET", "HEAD"}:
         return
@@ -55,10 +56,11 @@ def count_request(state, request, status, mime="text/html", target=None):
     elif path not in PAGES and not (request.endpoint == "object_page" and
             (mime == "text/html" or target or path.startswith("/posts/"))):
         return
-    values = traffic.dimensions(request, agent, mime, target) if status < 400 else None
-    if not agent and not values:
-        return
     try:
+        values = traffic.dimensions(request, agent, mime, target, catalog=catalog, detail=detail,
+                                    negotiable=negotiable) if status < 400 else None
+        if not agent and not values:
+            return
         with closing(sqlite3.connect(state / "crawls.sqlite", timeout=0.05)) as db, db:
             if values:
                 traffic.increment(db, values)
@@ -69,7 +71,7 @@ def count_request(state, request, status, mime="text/html", target=None):
                 db.execute("""INSERT INTO visits VALUES(date('now'), ?, ?, ?, 1)
                               ON CONFLICT DO UPDATE SET hits=hits+1""", (agent, path, status))
                 db.execute("DELETE FROM visits WHERE day < date('now', '-89 days')")
-    except sqlite3.Error:
+    except (sqlite3.Error, RuntimeError):
         # A busy reporting database must never break a public response.
         return
 
