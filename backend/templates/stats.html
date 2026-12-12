@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  {% set selected = data.selected_month %}
+  {% set suffix = '?month=' ~ selected if request.args.get('month') else '' %}
+  {% set base = '/stats' ~ suffix %}
+  {% set alt = base ~ ('&' if suffix else '?') ~ 'format=' %}
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Site stats{% if suffix %} · {{ months[selected].strftime('%B %Y') }}{% endif %} | Sina Booeshaghi</title>
+    <meta name="description" content="Monthly browser views, agent activity and API requests on sina.bio, including the most viewed works, software and examples of research impact.">
+    <link rel="canonical" href="{{ origin }}{{ base }}">
+    <link rel="alternate" type="application/json" href="{{ alt }}json">
+    <link rel="alternate" type="text/markdown" href="{{ alt }}markdown">
+    <link rel="stylesheet" href="/styles.css">
+    {% include "google_tag.html" %}
+  </head>
+  <body>
+    {{ site_header }}
+    <main class="stats-page">
+      <h1>Stats</h1>
+      {% if not selected %}
+      <nav class="works-summary stats-catalog" aria-label="Current catalog">
+        {% for kind, path in [('work', '/publications.html'), ('software', '/software'), ('impact', '/impact.html')] %}
+        <a class="works-summary-item" href="{{ path }}">
+          <span class="works-summary-number">{{ data.catalog.get(kind, 0) }}</span>
+          {{ {'work':'Works', 'software':'Tools', 'impact':'Impacts'}[kind] }}
+        </a>
+        {% endfor %}
+      </nav>
+      <h2>Monthly traffic</h2>
+      {% if today < first_report %}
+      <p>Tracking began {{ started.strftime('%B %-d, %Y') }} (UTC).
+        The first report is due {{ first_report.strftime('%B %-d, %Y') }}.</p>
+      {% else %}
+      <p>No completed month has enough traffic to show yet.</p>
+      {% endif %}
+      {% else %}
+      {% set metrics = [('browser_views', 'Browser views'), ('agent_requests', 'Agent requests'), ('api_requests', 'API requests')] %}
+      <table class="stats-history">
+        <thead><tr><th scope="col">Month</th>
+          {% for key, label in metrics %}<th scope="col">{{ label }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+          {% for row in data.months %}
+          <tr>
+            <th scope="row">
+              <a href="/stats?month={{ row.month }}" {% if row.month == selected %}aria-current="true"{% endif %}>
+                <time datetime="{{ row.month }}">{{ months[row.month].strftime('%b %Y') }}</time>
+              </a>
+            </th>
+            {% for key, label in metrics %}
+            <td>
+              {% if row[key] %}
+              {{ "{:,}".format(row[key]) }}
+              {% if data.months|length > 1 %}
+              <span aria-hidden="true" style="width: {{ (row[key] / peak * 100)|round(2) }}%"></span>
+              {% endif %}
+              {% else %}—{% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if data.agents or data.api_formats or data.most_viewed %}
+      <section aria-labelledby="stats-month">
+        <h2 id="stats-month">{{ months[selected].strftime('%B %Y') }}</h2>
+        {% if data.agents or data.api_formats %}
+        <div class="stats-split">
+          {% for name, rows in [('Agents', data.agents), ('API formats', data.api_formats)] if rows %}
+          <section>
+            <h3>{{ name }}</h3>
+            <dl>
+              {% for row in rows %}
+              <div><dt>{{ row.label }}</dt><dd>{{ "{:,}".format(row.requests) }}</dd></div>
+              {% endfor %}
+            </dl>
+          </section>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if data.most_viewed %}
+        <h3>Most viewed</h3>
+        {% for kind, rows in data.most_viewed.items() %}
+        <section class="stats-pages">
+          <h4>{{ sections[kind] }}</h4>
+          <dl>
+          {% for page in rows %}
+          <div>
+            <dt><a href="{{ page.url }}">{{ page.label }}</a></dt>
+            <dd>{{ "{:,}".format(page.views) }}</dd>
+          </div>
+          {% endfor %}
+          </dl>
+        </section>
+        {% endfor %}
+        {% endif %}
+      </section>
+      {% endif %}
+      {% endif %}
+      <footer class="record-footer">
+        <p>{{ note }}
+          Only completed UTC months are shown. Counts below {{ data.minimum_count }} are hidden.
+          {% if selected %}Tracking began {{ started.strftime('%B %-d, %Y') }}.{% endif %}</p>
+        <a href="{{ alt }}json">JSON</a> · <a href="{{ alt }}markdown">Markdown</a>
+      </footer>
+    </main>
+  </body>
+</html>

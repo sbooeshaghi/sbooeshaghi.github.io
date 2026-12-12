@@ -185,6 +185,19 @@ then yearly buckets as history grows. No visitor-level history is needed.
   query strings or cookies in these tables. Existing web server access logs
   and the public Google tag have their own data policies.
 
+### Public traffic summary
+
+`/stats` reads the last six **closed** UTC months from the same counters.
+No scheduled export is needed. Select a published month with `?month=YYYY-MM`.
+HTML, JSON and Markdown use the same filtered report. `/api/stats` still
+describes the catalog, not traffic.
+
+Counts under 10 are withheld (null in monthly JSON totals). If a small
+agent or format count could be recovered by subtraction, one additional
+entry is omitted. A month with no publishable totals is omitted. Page
+rankings use browser views of authored Works, software and impacts only.
+The summary never includes referrers or per-agent page histories.
+
 ### Measure results
 
 - Inspect a Work, a tool and an individual impact URL with [Google URL

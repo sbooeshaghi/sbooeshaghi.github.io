@@ -10,6 +10,7 @@ import sqlite3
 from collections import defaultdict
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urljoin
 
@@ -18,6 +19,7 @@ from markupsafe import Markup
 
 from .api_description import description as api_description
 from . import discovery_admin as discovery
+from . import public_stats
 from .impact_discovery import render_impact_page
 from .catalog_search import ranked
 from .object_discovery import render_object_page
@@ -600,7 +602,7 @@ def create_app() -> Flask:
             query = request.query_string.decode("latin-1")
             return redirect(SITE_ORIGIN + path + ("?" + query if query else ""), code=308)
         kinds = COLLECTIONS.get(request.path)
-        if request.method not in {"GET", "HEAD"} or (request.path != "/" and not kinds and not is_record_path()):
+        if request.method not in {"GET", "HEAD"} or (request.path not in {"/", "/stats"} and not kinds and not is_record_path()):
             return None
         # One rule for the front door, collections and records. Wildcard
         # clients get HTML, and queryable alternates work without custom headers.
@@ -612,6 +614,8 @@ def create_app() -> Flask:
             ["text/html", "text/markdown", "application/json"], default="text/html")
         if preferred == "text/html":
             return None
+        if request.path == "/stats":
+            return site_stats(preferred)
         if request.path == "/":
             if preferred == "text/markdown":
                 return markdown_response((ROOT / "llms.txt").read_text())
@@ -619,6 +623,7 @@ def create_app() -> Flask:
                 return jsonify({"name": "A. Sina Booeshaghi", "url": SITE_ORIGIN + "/",
                                 "profile": absolute_url("/author/a-sina-booeshaghi"), "guide": absolute_url("/llms.txt"),
                                 "tools": absolute_url("/tools.html"), "sitemap": absolute_url("/sitemap.xml"),
+                                "traffic": absolute_url("/stats?format=json"),
                                 "openapi": absolute_url("/openapi.json"),
                                 "graph": absolute_url("/graph.jsonld"),
                                 "search": absolute_url("/api/search"), "fetch": absolute_url("/api/fetch"),
@@ -644,11 +649,15 @@ def create_app() -> Flask:
         links = []
         if request.path in {"/", "/llms.txt"} or request.path.startswith("/api/"):
             links.append(f'<{SITE_ORIGIN}/openapi.json>; rel="service-desc"; type="application/json"')
-        if request.path == "/":
+        if request.path in {"/", "/stats"}:
             response.vary.add("Accept")
-            links.append(f'<{SITE_ORIGIN}/>; rel="canonical"')
+            canonical = SITE_ORIGIN + request.path
+            if request.path == "/stats" and response.status_code == 200 and "month" in request.args:
+                canonical += "?" + urlencode({"month": request.args["month"]})
+            links.append(f'<{canonical}>; rel="canonical"')
             for fmt, mime in (("json", "application/json"), ("markdown", "text/markdown")):
-                links.append(f'<{SITE_ORIGIN}/?format={fmt}>; rel="alternate"; type="{mime}"')
+                sep = "&" if "?" in canonical else "?"
+                links.append(f'<{canonical}{sep}format={fmt}>; rel="alternate"; type="{mime}"')
         if request.path in COLLECTIONS:
             response.vary.add("Accept")
             for k in COLLECTIONS[request.path]:
@@ -739,6 +748,29 @@ def create_app() -> Flask:
     @app.get("/openapi.json")
     def openapi():
         return jsonify(api_description(SITE_ORIGIN, PUBLIC_KINDS, ROUTE_KIND_TO_OBJECT_KIND))
+
+    @app.get("/stats")
+    def site_stats(preferred="text/html"):
+        today = datetime.now(timezone.utc).date()
+        month = request.args.get("month")
+        with connect() as database:
+            try:
+                data = public_stats.report(discovery.STATE, database, selected_works(ROOT), today, month)
+            except ValueError:
+                abort(404)
+        if data is None:
+            abort(503)
+        if preferred == "application/json":
+            return jsonify(data)
+        if preferred == "text/markdown":
+            return markdown_response(public_stats.markdown(data, SITE_ORIGIN))
+
+        months = {r["month"]: date.fromisoformat(r["month"] + "-01") for r in data["months"]}
+        peak = max((n for r in data["months"] for k, n in r.items() if k != "month" and n), default=1)
+        return render_template("stats.html", origin=SITE_ORIGIN, data=data, months=months,
+                               note=public_stats.NOTE, sections=public_stats.SECTIONS,
+                               started=public_stats.START, today=today, peak=peak,
+                               first_report=public_stats.FIRST_REPORT)
 
     @app.get("/api/stats")
     def stats():

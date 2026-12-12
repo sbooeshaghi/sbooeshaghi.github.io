@@ -13,7 +13,7 @@ from .discovery_admin import STATE
 SECTIONS = {
     "/": "Home", "/publications.html": "Works", "/impact.html": "Impact",
     "/questions.html": "Questions", "/links.html": "Links & quotes", "/blog.html": "Blog",
-    "/tools.html": "Tools by task", "/software": "Software directory",
+    "/tools.html": "Tools by task", "/software": "Software directory", "/stats": "Stats",
 }
 
 

@@ -67,6 +67,10 @@ def check(origin):
     assert works and impacts and questions
     home = Page(get("/", "text/html"))
     assert "/questions.html" in home.links
+    assert "/stats" in home.links
+    traffic = json.loads(get("/stats", "application/json"))
+    assert "months" in traffic and "rows" not in traffic
+    assert get("/stats", "text/markdown").startswith("# sina.bio traffic")
     assert any(a.get("rel") == "service-desc" and path(a["href"]) == "/openapi.json" for a in home.metadata)
     spec = json.loads(get("/openapi.json", "application/json"))
     assert {"/api/search", "/api/fetch", "/api/stats"} <= spec["paths"].keys()
@@ -102,7 +106,7 @@ def check(origin):
             "application/xml")).findall("{*}url/{*}loc")} for name in ("curated", "graph")]
     assert not curated & graph
     assert graph and all(url.startswith(("/author/", "/result/")) for url in graph)
-    assert (works.keys() | impacts.keys() | questions.keys() | software.keys() | {"/tools.html", "/questions.html"}) <= curated
+    assert (works.keys() | impacts.keys() | questions.keys() | software.keys() | {"/tools.html", "/questions.html", "/stats"}) <= curated
 
     figure_count = 0
     versions = {}

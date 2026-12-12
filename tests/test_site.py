@@ -471,6 +471,63 @@ class SiteTest(unittest.TestCase):
             })
             self.assertNotIn(b"private", (Path(folder) / "crawls.sqlite").read_bytes())
 
+    def test_public_stats_are_delayed_and_suppress_small_groups(self):
+        from backend import traffic
+        with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)), \
+                patch("backend.app.datetime") as clock:
+            from datetime import date
+            clock.now.return_value.date.return_value = date(2026, 12, 28)
+            self.assertIn('href="/stats?format=json"', self.client.get("/stats").text)
+            self.assertEqual(self.client.get("/stats?format=json").json["months"], [])
+            with sqlite3.connect(Path(folder) / "crawls.sqlite") as db:
+                traffic.increment(db, ("other", "Unknown client", "Page", "/", "HTML"))
+                db.execute("DELETE FROM traffic")
+                db.executemany("INSERT INTO traffic VALUES(?,?,?,?,?,?,?)", [
+                    ("2027-01-12", "browser", "secret", "Page", "/work/a-test-work", "HTML", 9587),
+                    ("2027-01-14", "agent", "ClaudeBot", "Page", "/", "HTML", 9),
+                    ("2027-01-16", "agent", "bingbot", "Page", "/", "HTML", 1),
+                    ("2026-12-18", "browser", "secret", "Page", "/work/a-test-work", "HTML", 6),
+                    ("2026-12-19", "browser", "private", "Page", "/impact/chamber-testing", "HTML", 9),
+                    ("2026-12-20", "agent", "bingbot", "/api/search", "", "JSON", 30),
+                    ("2026-12-20", "agent", "ClaudeBot", "/api/search", "", "Markdown", 5),
+                    ("2026-12-20", "agent", "Googlebot", "Page", "/", "HTML", 70),
+                    ("2026-12-20", "other", "Unknown client", "/api/fetch", "/work/a-test-work", "Markdown", 5),
+                ])
+                db.execute("CREATE TABLE traffic_months AS SELECT day AS month, channel, source, action, "
+                           "target, format, hits FROM traffic WHERE 0")
+                db.execute("INSERT INTO traffic_months VALUES('2026-12-01','browser','secret','Page',"
+                           "'/work/a-test-work','HTML',4)")
+
+            clock.now.return_value.date.return_value = date(2027, 1, 20)
+            page = self.client.get("/stats")
+            self.assertIn("December 2026", page.text)
+            self.assertIn("Accept", page.vary)
+            self.assertEqual(page.text.count("googletagmanager.com/gtag/js"), 1)
+            doc = self.client.get("/stats", headers={"Accept": "application/json"})
+            self.assertEqual(doc.json["months"], [{"month": "2026-12", "browser_views": 19,
+                                                   "agent_requests": 105, "api_requests": 40}])
+            self.assertEqual(doc.json["agents"], [{"label": "Googlebot", "requests": 70}])
+            self.assertEqual(doc.json["most_viewed"]["work"][0]["views"], 10)
+            self.assertEqual(len(doc.json["api_formats"]), 2)
+            md = self.client.get("/stats?month=2026-12&format=md")
+            self.assertEqual(md.mimetype, "text/markdown")
+            for response in (page, doc, md):
+                self.assertIn("A Test Work", response.text)
+                for hidden in ["secret", "private", "9587", "ClaudeBot", "bingbot", "chamber-testing"]:
+                    self.assertNotIn(hidden, response.text)
+            self.assertEqual(self.client.get("/stats?month=2027-01").status_code, 404)
+            self.assertEqual(self.client.get("/stats?format=csv").status_code, 400)
+            self.assertEqual(set(self.client.get("/api/stats").json), {"objects", "connections"})
+            clock.now.return_value.date.return_value = date(2027, 2, 1)
+            january = self.client.get("/stats?format=json").json
+            self.assertEqual(january["selected_month"], "2027-01")
+            self.assertEqual(january["months"][0]["agent_requests"], 10)
+            self.assertEqual(january["agents"], [])
+            self.assertIsNone(january["months"][0]["api_requests"])
+            self.assertNotIn("ClaudeBot", self.client.get("/stats").text)
+            self.assertEqual(self.client.get("/stats?month=2026-12&format=json").json["agents"],
+                             doc.json["agents"])
+
     def test_owner_controls_are_private_except_the_configured_public_proofs(self):
         with tempfile.TemporaryDirectory() as folder, patch("backend.discovery_admin.STATE", Path(folder)):
             (Path(folder) / "google").write_text("sample123_TEST")

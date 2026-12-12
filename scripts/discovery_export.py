@@ -10,7 +10,7 @@ ATOM = "http://www.w3.org/2005/Atom"
 IMAGE = "http://www.google.com/schemas/sitemap-image/1.1"
 ET.register_namespace("image", IMAGE)
 COLLECTIONS = {"/", "/blog.html", "/publications.html", "/impact.html", "/questions.html",
-               "/links.html", "/software", "/tools.html"}
+               "/links.html", "/software", "/tools.html", "/stats"}
 
 # Last substantive structured-data revisions. Never use the build clock, file
 # mtimes, or a study's publication date to claim the website changed.

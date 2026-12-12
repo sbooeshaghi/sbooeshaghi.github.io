@@ -1,4 +1,4 @@
-"""Private per-site operations; no public reporting or configuration endpoints."""
+"""Private per-site counters and configuration; never serve these tables directly."""
 import argparse
 from contextlib import closing
 import os
@@ -15,7 +15,7 @@ BOTS = ("Googlebot", "bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchB
         "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "DuckDuckBot",
         "GPTBot", "ClaudeBot", "Google-InspectionTool")
 BOT = re.compile(r"\b(" + "|".join(BOTS) + r")\b", re.I)
-PAGES = {"/", "/blog.html", "/links.html", "/tools.html", "/software", "/impact.html",
+PAGES = {"/", "/blog.html", "/links.html", "/tools.html", "/software", "/impact.html", "/stats",
          "/questions.html", "/publications.html", "/llms.txt", "/openapi.json",
          "/robots.txt", "/graph.jsonld", "/impact.atom", "/sitemap.xml",
          "/sitemap-curated.xml", "/sitemap-graph.xml"}
