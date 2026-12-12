@@ -1,6 +1,7 @@
 {
   "seqcheck": {
     "name": "seqcheck",
+    "terms": "validate verification observed reads file quality control molecule tag library design orientation coverage",
     "updated": "2026-12-10",
     "purpose": "Check FASTQ reads against a barcode and UMI layout",
     "task": "Do my FASTQ reads match the expected barcode and UMI layout?",
@@ -12,6 +13,7 @@
   },
   "seqgen": {
     "name": "seqgen",
+    "terms": "simulate simulation test data synthetic errors mistakes ground truth sequencing noise",
     "updated": "2026-12-10",
     "purpose": "Generate synthetic FASTQ reads with known errors",
     "task": "How can I generate synthetic FASTQ reads with known errors to test a sequencing pipeline?",
@@ -23,6 +25,7 @@
   },
   "kb-python": {
     "name": "kb-python",
+    "terms": "FASTQ quantification counting gene expression single nucleus matrix cells scRNA-seq snRNA-seq",
     "updated": "2026-12-10",
     "purpose": "Build RNA count matrices with kallisto and bustools",
     "task": "How do I turn RNA sequencing reads into a count matrix?",
@@ -33,6 +36,7 @@
   },
   "ffq": {
     "name": "ffq",
+    "terms": "resolve SRA GEO ENA series run file URLs download locations public databases accession",
     "updated": "2026-12-10",
     "purpose": "Find sequencing metadata and FASTQ links from a DOI or accession",
     "task": "How do I get raw sequencing data from a paper DOI or an accession?",
@@ -43,6 +47,7 @@
   },
   "concordex": {
     "name": "concordex",
+    "terms": "cluster spatial domains tissue layers neighbours neighbourhood composition cell types",
     "updated": "2026-12-10",
     "purpose": "Find tissue regions with similar cell neighborhoods",
     "task": "How do I find homogeneous regions in spatial transcriptomics data?",
@@ -53,6 +58,7 @@
   },
   "seqspec": {
     "name": "seqspec",
+    "terms": "read structure assay specification sample index transcript insert YAML machine readable molecule tag",
     "updated": "2026-12-10",
     "purpose": "Describe sequencing library structure in a machine-readable format",
     "task": "How do I describe the layout of reads in a sequencing library?",
@@ -63,6 +69,7 @@
   },
   "poseidon": {
     "name": "Poseidon",
+    "terms": "inexpensive low cost programmable 3D printed microfluidics fluid handling laboratory instrument lab-on-chip",
     "updated": "2026-12-10",
     "purpose": "Build and adapt an open-source syringe pump",
     "task": "Can I build and adapt an open-source syringe pump for a microfluidics experiment?",

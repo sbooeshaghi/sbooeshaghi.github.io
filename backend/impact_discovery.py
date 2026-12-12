@@ -37,6 +37,14 @@ def linked_caption(figure: dict) -> list[tuple[str, str]]:
 def render_impact_page(database: sqlite3.Connection, selected: sqlite3.Row, origin: str) -> str:
     metadata = json.loads(selected["properties"])
     works = metadata["related_works"]
+    images = []
+    for figure in metadata["figures"]:
+        image = {"@type": "ImageObject", "contentUrl": origin + figure["url"],
+                 "caption": figure["caption"], "isBasedOn": figure["source_url"]}
+        for link in figure["caption_links"]:
+            if link["url"].startswith("https://creativecommons.org/licenses/"):
+                image["license"] = link["url"]
+        images.append(image)
     # The source's citation may point to a particular preprint version. Keep it
     # alongside (not in place of) the accepted Work's canonical first-party URL.
     placeholders = ",".join("?" for _ in works)
@@ -54,6 +62,7 @@ def render_impact_page(database: sqlite3.Connection, selected: sqlite3.Row, orig
         date=metadata["date"], date_label=date_label,
         documented=metadata.get("documented"), updated=metadata.get("updated"),
         sources=metadata["sources"],
+        images=images,
         figures=[
             {**figure, "caption_parts": linked_caption(figure)} for figure in metadata["figures"]
         ],

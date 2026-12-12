@@ -163,7 +163,10 @@ def apply_bibliography(graph, root):
 
 
 if __name__ == "__main__":
+    from public_records import project_records
+
     root = Path(__file__).resolve().parents[1]
     graph = json.loads((root / "db/resource-index.json").read_text())
     apply_bibliography(graph, root)
+    project_records(graph)
     json.dump(graph, sys.stdout, ensure_ascii=False, separators=(",", ":"))

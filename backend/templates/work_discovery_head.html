@@ -1,4 +1,8 @@
 <link rel="canonical" href="{{ canonical }}">
 <link rel="alternate" type="application/json" href="{{ api }}">
 <link rel="alternate" type="text/markdown" href="{{ api }}&amp;format=markdown">
+{% if schema.image %}
+<meta property="og:image" content="{{ schema.image[0].contentUrl }}">
+<meta property="og:image:alt" content="{{ schema.image[0].name }} · {{ schema.name }}">
+{% endif %}
 <script type="application/ld+json">{{ schema|tojson }}</script>

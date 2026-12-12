@@ -1,5 +1,6 @@
 """Small, deterministic lexical search. Exact identities win; prose needn't match filler words."""
 import re
+from urllib.parse import urlsplit
 
 STOP = set("a an and are as at be by can could do does for from get how i if in into is it me my of on or our that the their them they to we what when where which who with would you your".split())
 
@@ -9,13 +10,22 @@ def ranked(database, query, kind, scope_filter, scope_args, limit, offset):
     filters = (" AND o.kind=?" if kind else "") + scope_filter
     filter_args = ([kind] if kind else []) + scope_args
     identity = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", query.strip(), flags=re.I)
+    orcid = re.fullmatch(r"(?:orcid:\s*|https?://orcid\.org/)?(\d{4}-\d{4}-\d{4}-\d{3}[\dX])/?", identity, re.I)
+    if orcid:
+        identity = "https://orcid.org/" + orcid[1].upper()
     if re.fullmatch(r"10\.\d{4,9}/\S+", identity) or re.fullmatch(r"[a-z_]+:[^\s]+", identity):
         # An ID is not a bag of words. A DOI belongs to a version, never to
         # everything whose prose or reference list happens to mention it.
+        local = urlsplit(identity).path if re.match(r"https?://(?:www\.)?sina\.bio/", identity, re.I) else None
         source = (" FROM objects o WHERE (o.id=? OR o.id IN "
-                  "(SELECT object_id FROM identifiers WHERE value=? COLLATE NOCASE))" + filters)
-        args = [identity, identity, *filter_args]
+                  "(SELECT object_id FROM identifiers WHERE value=? COLLATE NOCASE)"
+                  " OR (o.url=? AND o.kind NOT IN ('quote','link')))" + filters)
+        args = [identity, identity, local, *filter_args]
         total = database.execute("SELECT COUNT(*)" + source, args).fetchone()[0]
+        if not total and identity.startswith("10.") and identity.endswith((".", ",")):
+            # Keep significant punctuation when it is part of a registered DOI.
+            args[1] = identity.rstrip(".,")
+            total = database.execute("SELECT COUNT(*)" + source, args).fetchone()[0]
         return database.execute(fields + source + " ORDER BY o.id LIMIT ? OFFSET ?",
                                 [*args, limit, offset]).fetchall(), total, "identifier" if total else "none"
     tokens = list(dict.fromkeys(re.findall(r"\w+", query.casefold())))[:24]
@@ -44,12 +54,15 @@ def ranked(database, query, kind, scope_filter, scope_args, limit, offset):
             continue  # A whole-site guide can match words spread across unrelated tools.
         boost = "0 + 0"
         boost_args = []
-        if relaxed:
-            hits = " + ".join("(instr(lower(o.description || ' ' || COALESCE("
-                              "json_extract(o.properties,'$.guide.question'),o.label)),?) > 0)" for _ in terms)
-            boost = ("CASE WHEN (o.kind='question' OR json_type(o.properties,'$.guide') IS NOT NULL)"
-                     f" AND ({hits}) >= ? THEN 1 ELSE 0 END")
-            boost_args = [*terms, max(2, (len(terms)+1)//2)]
+        if len(terms) >= 2:
+            # Prefer a focused tool or answered question covering most of the task.
+            # Break ties by coverage before BM25, which favors short claim snippets.
+            hits = " + ".join("(instr(lower(o.label || ' ' || o.description || ' ' || "
+                              "search_fts.content),?) > 0)" for _ in terms)
+            boost = ("CASE WHEN o.kind='question' OR "
+                     "(o.kind='software' AND json_type(o.properties,'$.guide') IS NOT NULL) "
+                     f"THEN max(0, ({hits}) - ?) ELSE 0 END")
+            boost_args = [*terms, max(2, (len(terms)+1)//2)-1]
         rows = database.execute(fields + source + """ ORDER BY
             (o.id = ? OR o.label = ? COLLATE NOCASE OR EXISTS
                 (SELECT 1 FROM identifiers i WHERE i.object_id=o.id AND i.value=? COLLATE NOCASE)) DESC,

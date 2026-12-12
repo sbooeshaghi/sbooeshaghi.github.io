@@ -19,6 +19,13 @@ TASKS = [
     ("seqgen", "Generate synthetic reads with errors to test a sequencing pipeline"),
     ("kb-python", "Convert single cell RNA reads to count matrices"),
     ("seqspec", "Describe the layout of reads in a sequencing library"),
+    ("seqcheck", "Can I validate a seqspec file against the actual reads?"),
+    ("ffq", "What program resolves a GEO series to ENA file links?"),
+    ("concordex", "Can I identify tissue domains from the neighbours of each cell?"),
+    ("seqgen", "How do I simulate FASTQs with known sequencing mistakes?"),
+    ("poseidon", "I need an inexpensive programmable pump for a lab on a chip"),
+    ("kb-python", "How do I turn a single-nucleus RNA-seq experiment into a gene-by-cell matrix?"),
+    ("seqspec", "How do I describe which bits of a read are sample index vs transcript?"),
 ]
 
 

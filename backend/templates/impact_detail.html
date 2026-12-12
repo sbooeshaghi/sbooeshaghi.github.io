@@ -9,9 +9,11 @@
     <link rel="alternate" type="application/atom+xml" href="/impact.atom" title="New and updated evidence">
     <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
+    {% if images %}<meta property="og:image" content="{{ images[0].contentUrl }}">{% endif %}
     {% if documented %}<script type="application/ld+json">{{ {
       "@context":"https://schema.org","@type":"WebPage","@id":canonical,"name":title,"description":description,
-      "dateCreated":documented,"dateModified":updated,"citation":sources|map(attribute="url")|list
+      "dateCreated":documented,"dateModified":updated,"citation":sources|map(attribute="url")|list,
+      "image": images
     }|tojson }}</script>{% endif %}
     <link rel="alternate" type="application/json" href="{{ fetch_url }}&amp;format=json" />
     <link rel="alternate" type="text/markdown" href="{{ fetch_url }}&amp;format=markdown" />

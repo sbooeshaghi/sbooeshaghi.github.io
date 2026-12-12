@@ -19,7 +19,8 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree.ElementTree import Element, TreeBuilder
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discovery_export import documents, enrich_catalog
+from discovery_export import documents, enrich_catalog, modified
+from public_records import link_authors, project_records, version_citations
 from work_bibliography import apply_bibliography
 
 
@@ -96,6 +97,7 @@ class PostListParser(HTMLParser):
         elif "post-card-date" in classes:
             field = "date_text"
             self.current["date"] = attributes.get("datetime") or ""
+            self.current["updated"] = attributes.get("data-updated")
             self.current["date_text"] = []
         self.fields.append(field)
 
@@ -399,6 +401,7 @@ def published_post_objects(site_root: Path) -> list[dict]:
                 "url": path,
                 "properties": {
                     "date": post["date"],
+                    "updated": modified("post", post["date"], post.get("updated")),
                     "content_type": "text/markdown",
                     "authors": authors,
                     "images": list(dict.fromkeys(text_parser.images)),
@@ -714,6 +717,7 @@ def question_objects(root: Path, works: dict[str, dict]) -> list[dict]:
             "route": ("question", slug), "identifiers": [],
             "properties": {
                 "position": position,
+                "updated": modified("question", card.get("updated")),
                 "sources": sources,
                 "related_works": [{"id": work["id"], "label": work["label"], "url": work["url"]}],
             },
@@ -831,6 +835,7 @@ def build(
     graph = json.loads(source_path.read_text())
     original_routes = route_candidates(graph.get("objects", []))
     merged = apply_bibliography(graph, site_root)
+    project_records(graph)
     graph_objects = graph.get("objects", [])
     # New versions often have the exact same title as an older version. Never
     # displace a published URL merely because this catalog acquired a namesake.
@@ -888,7 +893,23 @@ def build(
 
     if work_summaries:
         raise ValueError(f"Catalog summary refers to an unknown Work: {list(work_summaries)}")
+    link_authors(public_objects, graph.get("connections", []))
     works = {obj["id"]: obj for obj in public_objects if obj["kind"] == "work"}
+    authored = {
+        "work:" + slugify(item["title"].replace("&", " and "))
+        for item in (json.loads(catalog.read_text()) if catalog and catalog.is_file() else [])
+    }
+    publications = {o["id"]: o for o in public_objects if o["kind"] == "publication"}
+    for wid in authored:
+        work = works[wid]
+        for vid, bibtex in version_citations(site_root, work).items():
+            version = publications[vid]
+            if version["properties"]["work_id"] != wid:
+                raise ValueError(f"Wrong Work for citation {vid}")
+            version["properties"]["bibtex"] = bibtex
+            if version["properties"].get("resource_type") == "dataset" and not version["description"]:
+                version["description"] = work["description"]
+                version["content"] = work["description"]
     content_objects = site_content_objects(site_root, graph_objects, works)
     public_objects.extend(content_objects)
     enrich_catalog(site_root, public_objects, works)
@@ -900,10 +921,6 @@ def build(
     connection = sqlite3.connect(temporary_path)
     try:
         connection.executescript(SCHEMA)
-        authored = {
-            "work:" + slugify(item["title"].replace("&", " and "))
-            for item in (json.loads(catalog.read_text()) if catalog and catalog.is_file() else [])
-        }
         for path, value in documents(public_objects, authored).items():
             raw = value.encode()
             assets = [(path, value), (path + ":etag", hashlib.sha256(raw).hexdigest())]
@@ -956,7 +973,7 @@ def build(
                     obj["kind"],
                     obj["label"],
                     obj["description"],
-                    obj["content"],
+                    " ".join(filter(None, [obj["content"], obj.get("search_terms")])),
                     " ".join([obj["url"], *public_identifiers]),
                 ),
             )

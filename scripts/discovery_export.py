@@ -12,12 +12,35 @@ ET.register_namespace("image", IMAGE)
 COLLECTIONS = {"/", "/blog.html", "/publications.html", "/impact.html", "/questions.html",
                "/links.html", "/software", "/tools.html"}
 
+# Last substantive structured-data revisions. Never use the build clock, file
+# mtimes, or a study's publication date to claim the website changed.
+REVISIONS = {"work": "2026-12-11", "publication": "2026-12-11",
+             "question": "2026-12-11", "post": "2026-12-10"}
+
+
+def modified(kind, *stamps):
+    return max(date.fromisoformat(s).isoformat() for s in [REVISIONS[kind], *stamps] if s)
+
 
 def enrich_catalog(root, records, works):
     """Editorial tool information is not a new scientific assertion or graph edge."""
     if not root:
         return
     by_url = {o["url"]: o for o in records}
+    catalog = root / "db/publications.json"
+    if catalog.exists():
+        from work_bibliography import slug
+        by_id = {o["id"]: o for o in records}
+        for entry in json.loads(catalog.read_text()):
+            work = works["work:" + slug(entry["title"])]
+            changes = [entry.get("updated")]
+            for vid in work["properties"].get("version_ids", []):
+                props = by_id[vid]["properties"]
+                dates = [v.get("updated") for v in entry.get("links", [])
+                         if props.get("url") and (v.get("url") or v.get("doi")) == props["url"]]
+                props["updated"] = modified("publication", *dates)
+                changes.append(props["updated"])
+            work["properties"]["updated"] = modified("work", *changes)
     guides = root / "db/tool-guides.json"
     for slug, t in (json.loads(guides.read_text()) if guides.exists() else {}).items():
         route = "/software/" + slug
@@ -36,6 +59,8 @@ def enrich_catalog(root, records, works):
                    for i in obj["identifiers"]):
             raise ValueError(f"Repository does not match the indexed tool: {slug}")
         obj.update(description=t["answer"], content=t["task"] + "\n" + t["answer"])
+        # Search vocabulary belongs to the local index, not the displayed description.
+        obj["search_terms"] = t["purpose"] + " " + t.get("terms", "")
         obj["properties"]["updated"] = date.fromisoformat(t["updated"]).isoformat()
         obj["properties"]["guide"] = {
             "purpose": t["purpose"], "question": t["task"], "guide_url": "/tools.html#" + slug,
@@ -64,6 +89,10 @@ def enrich_catalog(root, records, works):
         if obj["kind"] == "impact":
             if stamp := history.get(obj["url"].split("/")[-1]):
                 props.update(documented=stamp["documented"], updated=stamp["updated"])
+        if props.get("updated"):
+            for related in props["related_works"]:
+                target = works[related["id"]]["properties"]
+                target["updated"] = modified("work", target.get("updated"), props["updated"])
     for obj in records:
         guide = obj["properties"].get("guide")
         if not guide or not guide["method_work"]:
@@ -78,14 +107,29 @@ def enrich_catalog(root, records, works):
 
 
 def documents(records, authored):
-    by_path = {o["url"]: o for o in records if o["url"].startswith("/") and "#" not in o["url"]}
+    by_path = {o["url"]: o for o in records if o["kind"] not in {"quote", "link"}
+               and o["url"].startswith("/") and "#" not in o["url"]}
     curated = COLLECTIONS | {p for p,o in by_path.items() if o["kind"] in {
-        "question", "impact", "post", "software", "guide"} or o["id"] in authored}
+        "question", "impact", "post", "software", "guide"} or o["id"] in authored
+        or (o["kind"] == "publication" and o["properties"].get("work_id") in authored)
+        or p == "/author/a-sina-booeshaghi"}
+    # A sitemap recommends landing pages, not every addressable graph node.
+    # Keep claims, source files, and citing stubs linked and queryable through the API.
+    graph = {p for p,o in by_path.items() if
+             (o["kind"] == "person" and any(i["namespace"] == "orcid" for i in o["identifiers"]))
+             or (o["kind"] == "result" and o["properties"].get("source_work_id") in authored)
+             } - curated
+    indexes = {"work": "/publications.html", "post": "/blog.html",
+               "impact": "/impact.html", "question": "/questions.html"}
+    dates = {p: o["properties"]["updated"] for p, o in by_path.items() if o["properties"].get("updated")}
+    for p, stamp in list(dates.items()):
+        if index_path := indexes.get(by_path[p]["kind"]):
+            dates[index_path] = max(dates.get(index_path, ""), stamp)
     def xml(root):
         return ET.tostring(root, encoding="utf-8", xml_declaration=True).decode()
     index = ET.Element("sitemapindex", xmlns=SM)
     pages = {}
-    for label, paths in (("curated", curated), ("graph", set(by_path) - curated)):
+    for label, paths in (("curated", curated), ("graph", graph)):
         # Root-level maps cover the entire site without a webmaster-account submission.
         name = f"/sitemap-{label}.xml"
         ET.SubElement(ET.SubElement(index, "sitemap"), "loc").text = ORIGIN + name
@@ -94,8 +138,8 @@ def documents(records, authored):
             item = ET.SubElement(root, "url")
             ET.SubElement(item, "loc").text = ORIGIN + path
             props = by_path.get(path, {}).get("properties", {})
-            if props.get("updated"):
-                ET.SubElement(item, "lastmod").text = props["updated"]
+            if path in dates:
+                ET.SubElement(item, "lastmod").text = dates[path]
             # Advertise only locally published, approved images, on the page
             # carrying their caption and credit. External evidence stays a citation.
             images = [f["url"] for f in props.get("figures", []) if f.get("url")]

@@ -66,7 +66,7 @@ def add_post_headers(source, staged):
         props = post["properties"]
         schema = {"@context":"https://schema.org", "@type":"BlogPosting", "@id":canonical,
                   "headline":title, "mainEntityOfPage":canonical, "description":post["description"],
-                  "datePublished":props["date"]}
+                  "datePublished":props["date"], "dateModified":props["updated"]}
         if props["authors"]:
             schema["author"] = [{"@type":"Person", "name":name,
                                  **({"url":"https://sina.bio/author/a-sina-booeshaghi"}
@@ -83,7 +83,8 @@ def add_post_headers(source, staged):
                 '<meta property="og:type" content="article">',
                 '<meta name="twitter:card" content="summary_large_image">']
         for key, value in (("og:title",title),("og:description",post["description"]),("og:url",canonical),
-                           ("og:image",image),("article:published_time",props["date"])):
+                           ("og:image",image),("article:published_time",props["date"]),
+                           ("article:modified_time",props["updated"])):
             tags.append(f'<meta property="{key}" content="{escape(value, quote=True)}">')
         encoded = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
         tags.append(f'<script type="application/ld+json">{encoded}</script>')
@@ -91,19 +92,28 @@ def add_post_headers(source, staged):
 
 
 def split_inspectors(staged):
-    """Keep the accepted inspector data byte-for-byte in meaning, one lazy asset per tab."""
-    pattern = re.compile(r'(<script id="workRelationData" type="application/json">)(.*?)(</script>)', re.S)
+    """Apply the same public record corrections to prebuilt tabs as to the API."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from public_records import INSPECTOR, KB_ID, KITE_ID, KITE_DESCRIPTION, kb_statement, notice
     figure_path = staged / "db/work-figures.json"
     figures = json.loads(figure_path.read_text()).get("works", {})
     for page in (staged / "works").glob("*.html"):
         html = page.read_text().replace('<a href="../index.html">Home</a>', '<a href="/">Home</a>')
-        match = pattern.search(html)
+        match = INSPECTOR.search(html)
         if not match:
             continue
         data = json.loads(match[2])
         work_id = data["work"]["id"]
         if work_id != "work:" + page.stem:
             raise ValueError(f"Work identity mismatch: {page.name}")
+        data["connections"] = [c for c in data["connections"]
+                               if not (c["type"] == "claims" and notice(c["title"], c["description"]))]
+        for card in data["connections"]:
+            if card.get("objectId") == KITE_ID:
+                if kb_statement(card["statement"]):
+                    card.update(objectId=KB_ID, title="kb-python")
+                else:
+                    card.update(description=KITE_DESCRIPTION)
         folder = staged / "work-data" / page.stem
         folder.mkdir(parents=True, exist_ok=True)
         def asset(name, value):
@@ -127,7 +137,9 @@ def split_inspectors(staged):
         config = {"work": data["work"], "relationTypes": data["relationTypes"], "counts": counts,
                   "base": "/work-data/" + page.stem + "/"}
         payload = json.dumps(config, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        page.write_text(html[:match.start(2)] + payload + html[match.end(2):])
+        prefix = re.sub(r"(<dt>Relations</dt>\s*<dd>)\d+", lambda m: m[1] + str(len(data["connections"])),
+                        html[:match.start(2)], count=1)
+        page.write_text(prefix + payload + html[match.end(2):])
 
 
 def copy_site(source: Path, destination: Path) -> None:

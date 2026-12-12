@@ -16,6 +16,7 @@ from urllib.parse import urlencode, urljoin
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory
 from markupsafe import Markup
 
+from .api_description import description as api_description
 from .impact_discovery import render_impact_page
 from .catalog_search import ranked
 from .object_discovery import render_object_page
@@ -282,6 +283,9 @@ def fetch_markdown(payload: dict) -> str:
         for w in meta["related_works"]:
             lines.append(f"- [{markdown_inline(w['label'])}]({w['url']}) · [Cited version]({w['citation_url']})")
     elif obj["metadata"]:
+        metadata = obj["metadata"].copy()
+        if citation := metadata.pop("bibtex", None):
+            lines.extend(["", "## BibTeX", "", "```bibtex", citation.rstrip(), "```"])
         lines.extend(
             [
                 "",
@@ -289,7 +293,7 @@ def fetch_markdown(payload: dict) -> str:
                 "",
                 "```json",
                 json.dumps(
-                    obj["metadata"], indent=2, ensure_ascii=False, sort_keys=True
+                    metadata, indent=2, ensure_ascii=False, sort_keys=True
                 ),
                 "```",
             ]
@@ -348,6 +352,10 @@ def fetch_markdown(payload: dict) -> str:
 
 def fetched_object_payload(row: sqlite3.Row, identifiers: list[dict]) -> dict:
     metadata = json.loads(row["properties"] or "{}")
+    if row["kind"] == "publication":
+        for author in metadata.get("authors") or []:
+            if author.get("profile"):
+                author["profile"] = absolute_url(author["profile"])
     if row["kind"] in {"impact", "work"}:
         for figure in metadata.get("figures", []):
             figure["url"] = absolute_url(figure["url"])
@@ -609,6 +617,7 @@ def create_app() -> Flask:
                 return jsonify({"name": "A. Sina Booeshaghi", "url": SITE_ORIGIN + "/",
                                 "profile": absolute_url("/author/a-sina-booeshaghi"), "guide": absolute_url("/llms.txt"),
                                 "tools": absolute_url("/tools.html"), "sitemap": absolute_url("/sitemap.xml"),
+                                "openapi": absolute_url("/openapi.json"),
                                 "search": absolute_url("/api/search"), "fetch": absolute_url("/api/fetch"),
                                 "collections": [{"url": absolute_url(path), "kinds": kinds}
                                                 for path, kinds in COLLECTIONS.items()]})
@@ -630,6 +639,8 @@ def create_app() -> Flask:
     @app.after_request
     def add_discovery_headers(response: Response) -> Response:
         links = []
+        if request.path in {"/", "/llms.txt"} or request.path.startswith("/api/"):
+            links.append(f'<{SITE_ORIGIN}/openapi.json>; rel="service-desc"; type="application/json"')
         if request.path == "/":
             response.vary.add("Accept")
             links.append(f'<{SITE_ORIGIN}/>; rel="canonical"')
@@ -659,7 +670,8 @@ def create_app() -> Flask:
                     f'<{api_url(request.path, format="markdown")}>; '
                     'rel="alternate"; type="text/markdown"'
                 )
-        elif response.mimetype == "text/html" and response.status_code == 200:
+        elif (is_record_path() and request.path not in COLLECTIONS
+              and response.mimetype == "text/html" and response.status_code == 200):
             try:
                 with connect() as database:
                     row = database.execute(
@@ -685,14 +697,24 @@ def create_app() -> Flask:
             response.headers["Link"] = ", ".join(
                 [*([] if current is None else [current]), *links]
             )
+        # Compress text before the reverse proxy: its default gzip ETag suffix
+        # otherwise never matches the origin's validator on the next request.
+        if response.mimetype in {"text/html", "text/css", "text/javascript", "application/javascript", "text/plain"}:
+            response.vary.add("Accept-Encoding")
+            if response.status_code == 200 and response.direct_passthrough:
+                response.direct_passthrough = False
+                response.headers["Cache-Control"] = "public, max-age=300"
         if (request.method in {"GET", "HEAD"} and response.status_code == 200
                 and request.path != "/healthz" and not response.direct_passthrough):
-            if response.mimetype in {"application/json", "text/markdown", "application/xml", "application/atom+xml"}:
+            if response.mimetype.startswith("text/") or response.mimetype in {
+                    "application/javascript", "application/json", "application/xml", "application/atom+xml"}:
                 response.vary.add("Accept-Encoding")
                 if (not response.headers.get("Content-Encoding") and request.accept_encodings["gzip"] > 0
-                        and len(response.get_data()) >= 1024):
+                        and (response.mimetype.startswith("text/") or len(response.get_data()) >= 1024)):
                     response.set_data(gzip.compress(response.get_data(), compresslevel=5, mtime=0))
                     response.headers["Content-Encoding"] = "gzip"
+                    response.headers.pop("ETag", None)
+                    response.headers.pop("Accept-Ranges", None)
             if not response.cache_control.max_age:
                 response.cache_control.public = True
                 response.cache_control.max_age = 60 if request.path == "/api/search" else 300
@@ -708,6 +730,10 @@ def create_app() -> Flask:
             return {"status": "ok"}, 200
         except (RuntimeError, sqlite3.Error):
             return {"status": "unavailable"}, 503
+
+    @app.get("/openapi.json")
+    def openapi():
+        return jsonify(api_description(SITE_ORIGIN, PUBLIC_KINDS, ROUTE_KIND_TO_OBJECT_KIND))
 
     @app.get("/api/stats")
     def stats():
@@ -1050,11 +1076,7 @@ def create_app() -> Flask:
     @app.get("/<route_kind>/<slug>")
     def object_page(route_kind: str, slug: str):
         if route_kind not in ROUTE_KIND_TO_OBJECT_KIND:
-            asset_path = f"{route_kind}/{slug}"
-            path = ROOT / asset_path
-            if path.is_file() and ROOT in path.resolve().parents:
-                return send_from_directory(ROOT, asset_path)
-            abort(404)
+            return static_site(f"{route_kind}/{slug}")
         with connect() as database:
             selected = route_row(database, route_kind, slug)
             if not selected:
@@ -1079,7 +1101,10 @@ def create_app() -> Flask:
         path = ROOT / asset_path
         if not path.is_file() or ROOT not in path.resolve().parents:
             abort(404)
-        return send_from_directory(ROOT, asset_path)
+        # For compressible assets, select the representation before evaluating
+        # If-None-Match. Keep file streaming and ranges for images and downloads.
+        text = path.suffix.lower() in {".html", ".js", ".mjs", ".css", ".txt"}
+        return send_from_directory(ROOT, asset_path, conditional=not text)
 
     return app
 

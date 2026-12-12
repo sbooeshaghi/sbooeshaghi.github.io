@@ -681,6 +681,34 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json, {"error": "Object not found."})
 
+    def test_catalog_contract_and_exact_identifiers(self):
+        home = self.client.get("/", headers={"Accept": "application/json"})
+        self.assertIn('rel="service-desc"', home.headers["Link"])
+        self.assertEqual(home.json["openapi"], "https://sina.bio/openapi.json")
+        spec = self.client.get("/openapi.json").json
+        self.assertEqual(spec["openapi"], "3.1.0")
+        paths = {rule.rule.replace("<", "{").replace(">", "}") for rule in self.app.url_map.iter_rules()
+                 if rule.rule.startswith("/api/")}
+        self.assertEqual(set(spec["paths"]), paths)
+        for query, expected in (("ORCID: 0000-0000-0000-0001", "person:test"),
+                                ("0000-0000-0000-0001", "person:test"),
+                                ("https://sina.bio/work/a-test-work", "work:test")):
+            page = self.client.get("/api/search", query_string={"q": query}).json
+            self.assertEqual([item["id"] for item in page["items"]], [expected])
+            self.assertEqual(page["match_mode"], "identifier")
+
+    def test_static_and_dynamic_html_revalidate_after_encoding(self):
+        for path in ("/", "/questions.html"):
+            with self.client.get(path) as plain:
+                headers = {"Accept-Encoding": "gzip", "If-None-Match": plain.headers["ETag"]}
+                with self.client.get(path, headers=headers) as encoded:
+                    self.assertEqual(encoded.status_code, 200)
+                    self.assertEqual(gzip.decompress(encoded.data), plain.data)
+                    self.assertIn("Accept-Encoding", encoded.vary)
+                    headers["If-None-Match"] = encoded.headers["ETag"]
+                with self.client.get(path, headers=headers) as replay:
+                    self.assertEqual(replay.status_code, 304)
+
     def test_collections_negotiate_their_own_scope_and_pagination(self):
         home = self.client.get("/", headers={"Accept": "application/json"})
         self.assertEqual(home.json["search"], "https://sina.bio/api/search")

@@ -12,8 +12,10 @@
     <script type="application/ld+json">{{ schema | tojson }}</script>
     {% if kind == 'publication' %}
     <meta name="citation_title" content="{{ title }}">
-    {% for author in authors %}<meta name="citation_author" content="{{ author }}">
+    {% for author in byline %}<meta name="citation_author" content="{{ author.name }}">
+    {% if author.sameAs %}<meta name="citation_author_orcid" content="{{ author.sameAs }}">{% endif %}
     {% endfor %}
+    {% if journal %}<meta name="citation_journal_title" content="{{ journal }}">{% endif %}
     {% if date %}<meta name="citation_publication_date" content="{{ date }}">{% endif %}
     {% if doi %}<meta name="citation_doi" content="{{ doi }}">{% endif %}
     {% endif %}
@@ -40,7 +42,7 @@
           <p><strong>Cite this version:</strong>
             {% if authors %}{{ authors[:8] | join(', ') }}{% if authors|length > 8 %} and {{ authors|length - 8 }} others{% endif %}. {% endif %}{{ note }}</p>
           {% endif %}
-          {% if description %}<p>{{ description }}</p>{% endif %}
+          {% if description and not dataset %}<p>{{ description }}</p>{% endif %}
           {% if links or guide %}<div class="record-actions">
             {% if guide %}<a href="{{ guide.guide_url }}" title="{{ guide.question }}">How to use {{ title }}</a>{% endif %}
             {% for link in links %}<a href="{{ link.href }}">{{ 'Source code' if guide and link.namespace == 'repository' else link.label }}</a>{% endfor %}

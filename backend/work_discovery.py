@@ -144,6 +144,15 @@ def render_rich_work(database, selected, path, origin):
     types = {"dataset":"Dataset", "thesis":"Thesis"}
     schema = {"@context":"https://schema.org", "@type":types.get(properties.get("resource_type"), "CreativeWork"), "@id":canonical, "url":canonical,
               "name":selected["label"], "description":selected["description"]}
+    if updated := properties.get("updated"):
+        schema["dateModified"] = updated
+    if figures := properties.get("figures"):
+        schema["image"] = [
+            {"@type": "ImageObject", "contentUrl": origin + f["url"], "name": f["label"],
+             "caption": f["caption"], "width": f["width"], "height": f["height"],
+             "creditText": f["credit"], "license": f["license_url"], "isBasedOn": f["source_url"]}
+            for f in figures
+        ]
     if versions:
         schema["workExample"] = [{"@type":types.get(v["resource_type"], "ScholarlyArticle"), "@id":origin + v["url"], "name":v["label"],
                                   **({"sameAs":"https://doi.org/" + v["doi"]} if v["doi"] else {})}

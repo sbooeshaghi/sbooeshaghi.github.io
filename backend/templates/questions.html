@@ -10,6 +10,14 @@
     <link rel="canonical" href="{{ origin }}{{ entry.path if single else '/questions.html' }}">
     <link rel="alternate" type="application/json" href="{{ api }}">
     <link rel="alternate" type="text/markdown" href="{{ api }}&amp;format=markdown">
+    {% if single %}
+    <script type="application/ld+json">{{ {
+        "@context": "https://schema.org", "@type": "Question", "@id": origin ~ entry.path,
+        "name": entry.label, "dateModified": entry.updated,
+        "acceptedAnswer": {"@type": "Answer", "text": entry.description,
+                           "citation": entry.sources|map(attribute="url")|list}
+    }|tojson }}</script>
+    {% endif %}
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>

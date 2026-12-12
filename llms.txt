@@ -29,6 +29,10 @@ The site exposes one read-only catalog for scientific objects, answered research
 
 ## Search and fetch
 
+- [OpenAPI 3.1](https://sina.bio/openapi.json): Operations, object kinds, filters, pagination and response schemas. No authentication is required.
+- [Catalog counts](https://sina.bio/api/stats): All indexed records, including papers by other authors.
+- To cite a Work, fetch its `metadata.version_ids` separately. Each authored publication has its own `metadata.bibtex`. Several preprint revisions may share a DOI; use the version-specific URL and date.
+
 - [Search example](https://sina.bio/api/search?q=single-cell&format=markdown): Search every kind; add `kind` to narrow the results.
 - Fetch an object with `GET https://sina.bio/api/fetch?id=<result-id>`.
 

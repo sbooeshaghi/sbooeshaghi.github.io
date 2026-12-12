@@ -92,6 +92,20 @@ def _version_note(kind, props):
     return " · ".join(str(x) for x in [props.get("venue"), props.get("date") or props.get("year")] if x)
 
 
+def _structured_authors(byline, origin):
+    for author in byline:
+        name = author.get("name")
+        if not name or "(alphabetical by last name)" in name or "(ordered by contribution)" in name:
+            continue  # Consortium section headings are not personal authors.
+        data = {"@type": "Organization" if name.endswith(" Consortium") else "Person", "name": name}
+        if profile := author.get("profile"):
+            data["@id"] = data["url"] = origin + profile
+        orcid = author.get("orcid", "")
+        if re.fullmatch(r"https://orcid\.org/\d{4}-\d{4}-\d{4}-\d{3}[\dX]", orcid or ""):
+            data["sameAs"] = orcid
+        yield data
+
+
 def _schema(kind, canonical, label, description, links, authors, date):
     """Describe only the record itself; a relation never implies authorship."""
     schema_type = {
@@ -104,7 +118,7 @@ def _schema(kind, canonical, label, description, links, authors, date):
         data["description"] = description
     if kind == "publication":
         if authors:
-            data["author"] = [{"@type": "Person", "name": name} for name in authors]
+            data["author"] = authors
         if date:
             data["datePublished"] = str(date)
     equivalents = [link["href"] for link in links if link["namespace"] in {"doi", "orcid"}]
@@ -250,7 +264,21 @@ def render_object_page(
     guide = props.get("guide") if kind == "software" else None
     page_title = (f"{label}: {guide['purpose']}" if guide else
                   f"{label}{' — ' + note if note else ''} | {kind_label}")
-    schema = _schema(kind, canonical, label, description, links, authors, date)
+    byline = list(_structured_authors(props.get("authors") or [], origin)) if authors else []
+    schema = _schema(kind, canonical, label, description, links, byline, date)
+    if props.get("updated"):
+        schema["dateModified"] = props["updated"]
+    journal = ""
+    if kind == "publication":
+        if doi:
+            schema["identifier"] = doi
+        venue = props.get("venue", "")
+        if (venue and not typed and props.get("resource_type") != "preprint"
+                and not re.match(r"(bioRxiv|medRxiv|arXiv|Preprint|Correction)\b", venue, re.I)):
+            journal = venue
+            schema["isPartOf"] = {"@type": "Periodical", "name": journal}
+        if versions:
+            schema["exampleOfWork"] = {"@id": origin + versions[0]["path"]}
     if typed:
         schema["@type"] = typed
         if typed == "Dataset" and "author" in schema:
@@ -261,7 +289,8 @@ def render_object_page(
         "scientific_object.html", title=label, kind=kind, kind_label=kind_label,
         description=description, page_title=page_title + " | Sina Booeshaghi",
         path=selected["path"], canonical=canonical,
-        links=links, doi=doi, note=note, authors=authors, date=date,
+        links=links, doi=doi, note=note, authors=authors, byline=byline, journal=journal, date=date,
+        dataset=typed == "Dataset",
         schema=schema,
         context_links=versions, counts=counts, groups=groups, expanded=expanded, guide=guide,
         research_questions=guide.get("questions", []) if guide else [],

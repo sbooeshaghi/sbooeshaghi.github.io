@@ -21,7 +21,7 @@ assets, and requests JSON and Markdown. Run the same check against the public
 origin after an approved deployment. The test follows the current snapshot;
 it does not assume fixed card or paper counts.
 
-The second check asks ten research questions without naming the researcher,
+The second check asks 17 research questions without naming the researcher,
 site, or expected software. It records the rank of the canonical tool record
 in the unfiltered catalog; it also checks exact names, software-only search,
 and version-specific DOI lookup. Use `--report-only` on an earlier release.
@@ -47,6 +47,14 @@ the task, the answer, the repository, what to cite, and what the related Work
 actually established. Change the tool's `updated` date with substantive edits,
 not on each rebuild. Publication DOIs stay on their versions. Creating a
 public guide does not insert an assertion into the scientific graph.
+
+The service description is at `/openapi.json`. The curated sitemap includes
+authored publication versions; the graph map prioritizes identified people
+and authored results. Other evidence is still searchable. On substantive edits
+set `updated` (YYYY-MM-DD) on the affected Work or version link in
+`db/publications.json`, on a question, or as `data-updated` on the blog
+entry's date. Only advance the shared revision in `scripts/discovery_export.py`
+when the published metadata for the entire kind changes.
 
 `metadata.date` on an impact is the downstream event date, sometimes known
 only to the month or year. `documented` and `updated` are dates of the site's

@@ -57,7 +57,11 @@ def check(origin):
     questions = catalog(kind="question")
     software = catalog(kind="software")
     assert works and impacts and questions
-    assert "/questions.html" in Page(get("/", "text/html")).links
+    home = Page(get("/", "text/html"))
+    assert "/questions.html" in home.links
+    assert any(a.get("rel") == "service-desc" and path(a["href"]) == "/openapi.json" for a in home.metadata)
+    spec = json.loads(get("/openapi.json", "application/json"))
+    assert {"/api/search", "/api/fetch", "/api/stats"} <= spec["paths"].keys()
     questions_page = Page(get("/questions.html", "text/html"))
     assert {u for u in questions_page.links if u.startswith("/question/")} == set(questions)
     assert "/tools.html" in questions_page.links
@@ -73,9 +77,11 @@ def check(origin):
         {path(n.text) for n in ElementTree.fromstring(get("/sitemap-" + name + ".xml",
             "application/xml")).findall("{*}url/{*}loc")} for name in ("curated", "graph")]
     assert not curated & graph
+    assert graph and all(url.startswith(("/author/", "/result/")) for url in graph)
     assert (works.keys() | impacts.keys() | questions.keys() | software.keys() | {"/tools.html", "/questions.html"}) <= curated
 
     figure_count = 0
+    versions = {}
     linked_impacts = set()
     linked_questions = set()
     forward, reverse = defaultdict(set), defaultdict(set)
@@ -85,7 +91,8 @@ def check(origin):
     curation = {}
     for item in [*works.values(), *impacts.values(), *questions.values()]:
         url = path(item["url"])
-        human = Page(get(url, "text/html"))
+        html = get(url, "text/html")
+        human = Page(html)
         assert any(a.get("rel") == "canonical" and path(a["href"]) == url for a in human.metadata), url
         assert {"text/markdown", "application/json"} <= {
             a.get("type") for a in human.metadata if a.get("rel") == "alternate"
@@ -93,6 +100,14 @@ def check(origin):
         record = json.loads(get(url, "application/json"))["object"]
         assert record["id"] == item["id"] and record["url"] == item["url"], url
         metadata = record["metadata"]
+        schemas = [json.loads(body) for body in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        assert any(data.get("dateModified") == metadata["updated"] for data in schemas), url
+        images = {im["contentUrl"]: im for data in schemas for im in data.get("image", [])}
+        for figure in metadata.get("figures", []):
+            image = images[figure["url"]]
+            assert image["caption"] == figure["caption"] and image["isBasedOn"] == figure["source_url"], url
+            if figure.get("license_url"):
+                assert image["license"] == figure["license_url"], url
         if item["kind"] in {"impact", "question"}:
             for source in metadata["sources"]:
                 assert source["url"] in human.links, (url, source)
@@ -104,6 +119,10 @@ def check(origin):
                 curation[url] = metadata["updated"]
                 assert metadata["documented"] <= metadata["updated"], url
         else:
+            tab = json.loads(get("/work-data/" + metadata["slug"] + "/versions.json", "application/json"))
+            entries = {v["objectId"]: v["bibtex"] for v in tab["connections"]}
+            assert entries.keys() == set(metadata["version_ids"]), url
+            versions.update(entries)
             linked_impacts.update(h for h in human.links if h in impacts)
             linked_questions.update(h for h in human.links if h in questions)
             for k in ("questions", "impacts"):
@@ -117,6 +136,17 @@ def check(origin):
                 with urlopen(image, timeout=10) as asset:
                     assert asset.headers.get_content_maintype() == "image", figure["url"]
                 figure_count += 1
+    published_versions = {}
+    for url in sorted(p for p in curated if p.startswith("/publication/")):
+        version = json.loads(get(url + "?limit=1", "application/json"))["object"]
+        props = version["metadata"]
+        assert props["bibtex"].strip().startswith("@") and props["updated"], url
+        published_versions[version["id"]] = props["bibtex"]
+        html = get(url, "text/html")
+        assert 'name="citation_author"' in html and 'name="citation_title"' in html, url
+        if props.get("doi"):
+            assert 'name="citation_doi"' in html, url
+    assert published_versions == versions and versions, "Version sitemap/API/Work citations disagree"
     # Every case with an authored Work should also be reachable in reverse,
     # including cases with multiple related papers.
     assert linked_impacts == impacts.keys(), set(impacts) - linked_impacts
@@ -149,7 +179,8 @@ def check(origin):
     markdown = get("/tools.html", "text/markdown")
     assert "https://github.com/sbooeshaghi/seqcheck" in markdown and "btae168" in markdown
     assert "/software/seqspec" in Page(get("/tools.html", "text/html")).links
-    print(f"Verified {len(works)} authored Works, {len(impacts)} impact permalinks, {len(questions)} questions, "
+    print(f"Verified {len(works)} authored Works, {len(versions)} citable versions, "
+          f"{len(impacts)} impact permalinks, {len(questions)} questions, "
           f"{figure_count} Work figures, {len(software)} software records and {len(posts)} essays, "
           "including reciprocal links, source captions, sitemaps, the impact feed, and article metadata.")
 
