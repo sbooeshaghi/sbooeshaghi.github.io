@@ -11,6 +11,10 @@
     "documented": "2026-11-29",
     "updated": "2026-12-02"
   },
+  "concordex-siid-checkerboard": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
+  },
   "ffq-age-and-sex": {
     "documented": "2026-11-28",
     "updated": "2026-12-07"
@@ -18,6 +22,14 @@
   "ffq-ffs-downloads": {
     "documented": "2026-12-11",
     "updated": "2026-12-11"
+  },
+  "ffq-gelechioid-moth-phylogeny": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
+  },
+  "ffq-getreads": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
   },
   "ffq-gut-bacterial-genome-metadata": {
     "documented": "2026-12-07",
@@ -130,6 +142,10 @@
   "kb-python-10x-parse-comparison": {
     "documented": "2026-12-04",
     "updated": "2026-12-07"
+  },
+  "kb-python-biostars-bulk-rna": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
   },
   "kb-python-embryo-reference": {
     "documented": "2026-12-11",
@@ -371,9 +387,17 @@
     "documented": "2026-11-28",
     "updated": "2026-12-11"
   },
+  "seqspec-plant-single-cell-guidance": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
+  },
   "seqspec-snm3c-read-layout": {
     "documented": "2026-12-04",
     "updated": "2026-12-04"
+  },
+  "seqspec-solar-imaging-probes": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
   },
   "swabseq-ucla-testing": {
     "documented": "2026-11-28",
@@ -382,6 +406,10 @@
   "thermocell-flow-power-comparison": {
     "documented": "2026-12-11",
     "updated": "2026-12-11"
+  },
+  "voyager-amyloid-hotspots": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
   },
   "voyager-bioconductor-teaching": {
     "documented": "2026-11-28",
@@ -403,6 +431,10 @@
     "documented": "2026-11-29",
     "updated": "2026-12-02"
   },
+  "voyager-kandinsky-hotspot-benchmark": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
+  },
   "voyager-microglia-expression-patterns": {
     "documented": "2026-11-30",
     "updated": "2026-12-02"
@@ -418,5 +450,9 @@
   "voyager-tumor-immune-neighborhoods": {
     "documented": "2026-12-03",
     "updated": "2026-12-03"
+  },
+  "voyager-tumor-platform-benchmark": {
+    "documented": "2026-12-12",
+    "updated": "2026-12-12"
   }
 }
