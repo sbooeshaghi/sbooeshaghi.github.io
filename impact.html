@@ -2725,6 +2725,32 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-digital-cell-sorter" data-impact-card aria-labelledby="kb-python-digital-cell-sorter-title">
+          <header>
+            <time class="impact-date" datetime="2020-11-20">November 20, 2020</time>
+            <h2 id="kb-python-digital-cell-sorter-title"><a href="/impact/kb-python-digital-cell-sorter">Digital Cell Sorter reads kb-python counts directly to help identify cell types</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">The Digital Cell Sorter team showed how to use kb-python to count RNA molecules in <strong>one public 10x Genomics blood-cell dataset</strong>. Their software reads the filtered counts, gene names and cell barcodes from kb-python and puts genes in rows and cells in columns. Researchers can then use Digital Cell Sorter to identify cell types without reformatting the files themselves.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-digital-cell-sorter-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://digital-cell-sorter.readthedocs.io/en/latest/dataPrepFunctions.html#output-from-kallisto-bustools-kp-python" target="_blank" rel="noopener noreferrer">Digital Cell Sorter, data preparation guide</a> — The November 20, 2020 log shows kb count generating filtered counts for pbmc_1k_v3.</li>
+                <li><a href="https://digital-cell-sorter.readthedocs.io/en/latest/dataPrepFunctions.html#import-from-kallisto-bustools-kp-python" target="_blank" rel="noopener noreferrer">Import example</a> — The guide passes the filtered output to readMTXdata with origin='kb-python'.</li>
+                <li><a href="https://digital-cell-sorter.readthedocs.io/en/latest/_modules/DigitalCellSorter/core.html#readMTXdata" target="_blank" rel="noopener noreferrer">Digital Cell Sorter, readMTXdata implementation</a> — The importer handles the filenames and matrix orientation for kb-python and Cell Ranger separately.</li>
+                <li><a href="https://doi.org/10.7717/peerj.10670" target="_blank" rel="noopener noreferrer">Domanskyi et al., PeerJ (2021)</a> — Describes how Digital Cell Sorter identifies cell types. The kb-python example comes from the software documentation.</li>
+                <li><a href="https://www.nature.com/articles/s41596-024-01057-0#author-information" target="_blank" rel="noopener noreferrer">Sullivan et al., Nature Protocols, author contributions</a> — I conceived kb-python. Kyung Hoi (Joseph) Min implemented and developed it under my supervision.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kb-python-scrna-qc-report" data-impact-card aria-labelledby="kb-python-scrna-qc-report-title">
           <header>
             <time class="impact-date" datetime="2020-03-06">March 6, 2020</time>
