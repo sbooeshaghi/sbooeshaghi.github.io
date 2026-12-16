@@ -1026,12 +1026,12 @@
         <article class="impact-card" id="lr-kallisto-kinnex-benchmark" data-impact-card aria-labelledby="lr-kallisto-kinnex-benchmark-title">
           <header>
             <time class="impact-date" datetime="2026-02-25">February 25, 2026</time>
-            <h2 id="lr-kallisto-kinnex-benchmark-title"><a href="/impact/lr-kallisto-kinnex-benchmark">lr-kallisto used comparatively little memory in a long-read benchmark</a></h2>
+            <h2 id="lr-kallisto-kinnex-benchmark-title"><a href="/impact/lr-kallisto-kinnex-benchmark">lr-kallisto and IsoQuant led a test of known changes in RNA abundance</a></h2>
             <ul class="impact-paper-list" role="list" aria-label="Related to my work">
               <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1371/journal.pcbi.1013692" target="_blank" rel="noopener noreferrer" aria-label="lr-kallisto: Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025" title="Long-read sequencing transcriptome quantification with lr-kallisto · PLOS Computational Biology, 2025">lr-kallisto</a></li>
             </ul>
           </header>
-          <p class="impact-description">Wissel and colleagues compared <strong>five tools</strong> on depth-matched PacBio Kinnex datasets. Excluding alignment and index building, lr-kallisto and Oarfish stood out for runtime and memory use. The authors recommended Oarfish overall for those data.</p>
+          <p class="impact-description">Wissel and colleagues compared five tools on PacBio Kinnex data. At <strong>one million reads per sample</strong>, lr-kallisto and IsoQuant were best at detecting which synthetic RNA transcripts changed in abundance between two mixtures. For the human transcripts, where the true changes were unknown, the team chose Oarfish for further analysis.</p>
           <details class="impact-details">
             <summary aria-describedby="lr-kallisto-kinnex-benchmark-title">
               <span class="impact-read-more">Read more</span>
@@ -1040,7 +1040,8 @@
             <section class="impact-sources" aria-label="Sources">
               <h3>Sources</h3>
               <ul>
-                <li><a href="https://link.springer.com/article/10.1186/s13059-026-03988-1#Fig2" target="_blank" rel="noopener noreferrer">Wissel et al., Genome Biology (2026), benchmark Results and Fig. 2A</a> — “Oarfish and lr-kallisto stood out for their fast runtime and low memory usage across read depths”.</li>
+                <li><a href="https://link.springer.com/article/10.1186/s13059-026-03988-1#Fig2" target="_blank" rel="noopener noreferrer">Wissel et al., Genome Biology (2026), Fig. 2A–D</a> — Panel B tests differential transcript expression using SIRV spike-ins. In the separate runtime and memory comparison, lr-kallisto and Oarfish were fast and used little memory across read depths. The comparison excluded alignment and index building.</li>
+                <li><a href="https://doi.org/10.1186/s13059-026-03988-1" target="_blank" rel="noopener noreferrer">Results and Fig. 2F–G</a> — For human transcripts, the authors used agreement across tools as a proxy for reproducibility. Oarfish had the most changes corroborated by other tools. The authors also weighed computational efficiency and overall spike-in performance.</li>
                 <li><a href="https://doi.org/10.1371/journal.pcbi.1013692" target="_blank" rel="noopener noreferrer">Loving et al., PLOS Computational Biology: original lr-kallisto paper</a></li>
               </ul>
             </section>
@@ -1684,6 +1685,29 @@
               <ul>
                 <li><a href="https://edoc.mdc-berlin.de/id/eprint/24859/3/24859oa.pdf#page=8" target="_blank" rel="noopener noreferrer">Taylor et al., PNAS (2024), Library Sequencing and Preprocessing, p. 8</a> — “We used our previously published scKB procedure to align and produce count matrices for downstream analysis”.</li>
                 <li><a href="https://doi.org/10.1073/pnas.2405806121" target="_blank" rel="noopener noreferrer">Journal article, results and figures for the flower-abscission study</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="ffq-srahunter-benchmark" data-impact-card aria-labelledby="ffq-srahunter-benchmark-title">
+          <header>
+            <time class="impact-date" datetime="2024-10-22">October 22, 2024</time>
+            <h2 id="ffq-srahunter-benchmark-title"><a href="/impact/ffq-srahunter-benchmark">The srahunter team timed ffq lookups in the Sequence Read Archive</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Bortoletto and colleagues timed ffq, Kingfisher and srahunter on batches of <strong>1, 10, 100 and 1,000 accessions</strong>. In their benchmark, Kingfisher and both srahunter modes retrieved sample metadata faster than ffq. The test measured metadata lookup, not the time to download sequencing reads.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-srahunter-benchmark-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.biorxiv.org/content/10.1101/2024.03.19.585745v2.full.pdf#page=5" target="_blank" rel="noopener noreferrer">Bortoletto et al., bioRxiv (2024), version 2, Fig. 3</a> — The authors timed both the metadata and fullmetadata modes of srahunter. The timings do not establish that the tools returned identical fields.</li>
+                <li><a href="https://doi.org/10.1101/2024.03.19.585745" target="_blank" rel="noopener noreferrer">srahunter preprint and version history</a></li>
               </ul>
             </section>
           </details>

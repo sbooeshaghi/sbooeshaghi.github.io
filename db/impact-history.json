@@ -71,6 +71,10 @@
     "documented": "2026-11-29",
     "updated": "2026-12-02"
   },
+  "ffq-srahunter-benchmark": {
+    "documented": "2026-12-16",
+    "updated": "2026-12-16"
+  },
   "igvf-pituitary-atlas": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
@@ -197,7 +201,7 @@
   },
   "lr-kallisto-kinnex-benchmark": {
     "documented": "2026-11-28",
-    "updated": "2026-12-02"
+    "updated": "2026-12-16"
   },
   "lr-kallisto-poder": {
     "documented": "2026-11-28",
