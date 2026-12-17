@@ -171,6 +171,10 @@
     "documented": "2026-11-29",
     "updated": "2026-12-02"
   },
+  "kb-python-sc-droplets": {
+    "documented": "2026-12-17",
+    "updated": "2026-12-17"
+  },
   "kb-python-scrna-qc-report": {
     "documented": "2026-12-11",
     "updated": "2026-12-11"
@@ -214,6 +218,10 @@
   "mouse-cortex-scquint": {
     "documented": "2026-11-29",
     "updated": "2026-12-02"
+  },
+  "mouse-isoform-atlas-merfish-comparison": {
+    "documented": "2026-12-17",
+    "updated": "2026-12-17"
   },
   "mouse-isoform-atlas-neuron-metabolism": {
     "documented": "2026-11-28",
@@ -398,6 +406,10 @@
   "seqspec-plant-single-cell-guidance": {
     "documented": "2026-12-12",
     "updated": "2026-12-12"
+  },
+  "seqspec-precellar-smart-seq2": {
+    "documented": "2026-12-17",
+    "updated": "2026-12-17"
   },
   "seqspec-snm3c-read-layout": {
     "documented": "2026-12-04",

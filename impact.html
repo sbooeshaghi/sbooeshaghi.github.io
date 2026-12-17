@@ -45,6 +45,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-sc-droplets" data-impact-card aria-labelledby="kb-python-sc-droplets-title">
+          <header>
+            <time class="impact-date" datetime="2026-11-27">November 27, 2026</time>
+            <h2 id="kb-python-sc-droplets-title"><a href="/impact/kb-python-sc-droplets">CellGenI used kb counts to check disputed cell barcodes</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">In one public blood-cell dataset, CellSweep and Cell Ranger 3 disagreed on which droplets contained cells. Sanger’s CellGenI team used kb counts to compare the fraction of unspliced RNA. The median was <strong>3%</strong> for <strong>123 barcodes</strong> that CellSweep included and Cell Ranger 3 excluded, versus <strong>32%</strong> for the 1,108 barcodes above the knee of Cell Ranger’s count curve.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-sc-droplets-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://cellgeni.github.io/sc-droplets/overview/comparison/#what-it-shows" target="_blank" rel="noopener noreferrer">CellGenI, sc-droplets comparison of the 10x PBMC 1k sample</a> — The comparison used a reproduction of Cell Ranger 3. The reference group was above the knee of the count curve, excluding rescued barcodes. Median mitochondrial fractions were 90% for the extra barcodes and 10% above the knee. These measures cannot establish which droplets contained intact cells.</li>
+                <li><a href="https://github.com/cellgeni/sc-droplets/blob/7536acf412531df2894d0cacc8345a8b0910e5f2/docs/_scripts/comparison.py#L64-L75" target="_blank" rel="noopener noreferrer">How the comparison used kb counts</a> — The team divided nascent counts by the sum of nascent, ambiguous and mature counts for each barcode. They used this fraction for quality control, not to call cells.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="pflog-cardinal-immune-genetics" data-impact-card aria-labelledby="pflog-cardinal-immune-genetics-title">
           <header>
             <time class="impact-date" datetime="2026-11-19">November 19, 2026</time>
@@ -581,6 +604,29 @@
                 <li><a href="https://www.biorxiv.org/content/10.64898/2026.07.24.740446v1.full#F1" target="_blank" rel="noopener noreferrer">Fig. 1F–G and Results, lines 218–227</a> — panel F distinguishes newly generated and published organ data; panel G summarizes the differential-expression results across the six organs.</li>
                 <li><a href="https://www.researchgate.net/publication/410853326_Integrated_genomics_and_transcriptomics_reveal_mechanisms_of_extreme_dietary_adaptation_in_vampire_bats" target="_blank" rel="noopener noreferrer">Full-text copy of the July 24 manuscript</a> — reference 48 identifies the kb-python paper.</li>
                 <li><a href="https://lmdavalos.github.io/publication/preprint_integrated_genomics_transcriptomics_vampire_bats/" target="_blank" rel="noopener noreferrer">Dávalos Lab study summary and project links</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="mouse-isoform-atlas-merfish-comparison" data-impact-card aria-labelledby="mouse-isoform-atlas-merfish-comparison-title">
+          <header>
+            <time class="impact-date" datetime="2026-07-16">July 16, 2026</time>
+            <h2 id="mouse-isoform-atlas-merfish-comparison-title"><a href="/impact/mouse-isoform-atlas-merfish-comparison">A brain imaging team checked RNA isoform differences against SMART-seq</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1038/s41586-021-03969-3" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortical isoforms: Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021" title="Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021">Mouse cortical isoforms</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Cohen and colleagues compared direct MERFISH measurements with SMART-seq estimates from the mouse motor cortex. When SMART-seq showed at least a twofold difference in an isoform’s abundance between neuron groups, the two methods agreed on which group had more in <strong>72% of comparisons</strong>. Agreement rose to <strong>80%</strong> for differences of at least fivefold.</p>
+          <details class="impact-details">
+            <summary aria-describedby="mouse-isoform-atlas-merfish-comparison-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1016/j.cell.2026.06.027" target="_blank" rel="noopener noreferrer">Cohen et al., Cell (2026), STAR Methods and reference 85</a> — The analysis covered 7,309 isoforms detected by both methods and ten neuronal groups. The samples came from different cortical subregions. The percentages measure agreement in direction, not accuracy or spatial localization.</li>
+                <li><a href="https://doi.org/10.1038/s41586-021-03969-3" target="_blank" rel="noopener noreferrer">Booeshaghi et al., Nature (2021), original SMART-seq estimates</a> — The earlier study also used a gene-level spatial atlas from the Zhuang lab. The new comparison used the sequencing estimates, not the inferred spatial maps.</li>
               </ul>
             </section>
           </details>
@@ -1592,6 +1638,29 @@
               <ul>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11974870/#:~:text=For%20both%20factors%2C%20we%20calculated" target="_blank" rel="noopener noreferrer">Marshe et al., Methods, Figs. S27 and S31, and reference 67</a> — identifies Voyager for the global tests and distinguishes the local statistic.</li>
                 <li><a href="https://www.biorxiv.org/content/10.1101/2025.03.27.641500v1" target="_blank" rel="noopener noreferrer">Marshe et al., bioRxiv v1 (2025), Results and Fig. 5B</a> — reports the number of imaged cells, sections, and donors.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="seqspec-precellar-smart-seq2" data-impact-card aria-labelledby="seqspec-precellar-smart-seq2-title">
+          <header>
+            <time class="impact-date" datetime="2025-02-19">February 19, 2025</time>
+            <h2 id="seqspec-precellar-smart-seq2-title"><a href="/impact/seqspec-precellar-smart-seq2">Precellar used seqspec to trace pooled Smart-seq2 reads back to individual cells</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1093/bioinformatics/btae168" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · Bioinformatics, 2024" title="A machine-readable specification for genomics assays · Bioinformatics, 2024">seqspec</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Westlake University’s Regulatory Genomics Lab combined sequencing files from individual cells and generated a barcode for each cell. A seqspec template told Precellar where to find the reads and their matching barcodes. Precellar used STAR for alignment and produced a gene count matrix from <strong>866 million input reads</strong>.</p>
+          <details class="impact-details">
+            <summary aria-describedby="seqspec-precellar-smart-seq2-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://lab.kaizhang.org/precellar/version/dev/tutorials/20250219_smartseq_final_run.html" target="_blank" rel="noopener noreferrer">Precellar Smart-seq2 tutorial and February 19, 2025 run log</a> — The team linked the merged reads and generated barcodes to the template. The log reports 866,471,826 input reads and an H5AD output file. The input count includes reads that did not map.</li>
+                <li><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA213629" target="_blank" rel="noopener noreferrer">Smart-seq2 source data, NCBI BioProject PRJNA213629</a></li>
               </ul>
             </section>
           </details>
