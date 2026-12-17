@@ -4,131 +4,168 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="A. Sina Booeshaghi" />
-    <meta name="description" content="Research tools by task: check single-cell FASTQ reads against their barcode and UMI layout, find sequencing metadata, or reuse open syringe pump hardware. Find code, evidence, and what to cite." />
+    <meta name="description" content="Find code, documentation and citations for tools to check sequencing reads, count RNA, map tissue regions and build open-source instruments." />
     <link rel="canonical" href="https://sina.bio/tools.html" />
     <link rel="alternate" type="application/json" href="/api/fetch?id=guide%3Atools" />
     <link rel="alternate" type="text/markdown" href="/api/fetch?id=guide%3Atools&amp;format=markdown" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Research tools by task: FASTQ validation, RNA-seq and open hardware | Sina Booeshaghi</title>
+    <title>Tools for RNA-seq, spatial genomics and open hardware | Sina Booeshaghi</title>
   </head>
   <body>
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/questions.html">Questions</a>
-      <span aria-hidden="true">/</span>
-      <span class="breadcrumb-current" aria-current="page">Tool guide</span>
-    </nav>
-    <main class="collection-page">
-      <h1>Research tools by task</h1>
-      <p>Start with a question, or <a href="/software">browse all software connected to the indexed papers</a>.</p>
-      <nav aria-label="Choose a task">
-        <ul>
-          <li><a href="#seqcheck">Check FASTQ reads against an assay layout</a></li>
-          <li><a href="#seqspec">Describe a library and its read structure</a></li>
-          <li><a href="#seqgen">Generate test reads with known errors</a></li>
-          <li><a href="#kb-python">Turn RNA-seq reads into a count matrix</a></li>
-          <li><a href="#concordex">Find tissue regions with similar cell-type composition</a></li>
-          <li><a href="#ffq">Find metadata and file locations for a sequencing accession</a></li>
-          <li><a href="#poseidon">Find an open syringe pump design and see what others built with it</a></li>
-        </ul>
-      </nav>
+    <main class="tools-page">
+      <div class="tools-heading">
+        <h1>Tools</h1>
+        <a href="/software">Software index <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="tool-row">
+        <a class="tool-icon" href="#ffq" aria-label="Link to the ffq section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <path d="M10 5h18l7 7v24H10zM28 5v8h7M16 15h6m-6 6h8m-8 6h4"/>
+            <path d="m37 32 6 6" stroke-width="3.5"/>
+            <circle class="tool-ink" cx="31" cy="26" r="8.5"/>
+            <path d="M27 26a4 4 0 0 1 4-4"/>
+          </svg>
+        </a>
+        <section id="ffq" aria-labelledby="ffq-heading">
+          <div>
+            <h2 id="ffq-heading"><a href="/software/ffq">ffq</a></h2>
+            <p>Find sequencing files from a DOI or accession.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/pachterlab/ffq" aria-label="ffq source code">Code</a>
+            <a href="https://github.com/pachterlab/ffq#usage" aria-label="ffq documentation">Docs</a>
+            <a href="https://doi.org/10.1093/bioinformatics/btac667" aria-label="ffq paper">Paper</a>
+          </div>
+        </section>
+      </div>
 
-      <section id="seqcheck" aria-labelledby="seqcheck-heading">
-        <h2 id="seqcheck-heading">Do my FASTQ reads match the expected barcode and UMI layout?</h2>
-        <p>
-          Use <a href="/software/seqcheck">seqcheck</a> (<a href="https://github.com/sbooeshaghi/seqcheck">source code</a>).
-          Run <code>seqcheck check</code> with the FASTQ files, the assay’s
-          <a href="#seqspec">seqspec</a>, and the modality to check (for example, RNA).
-          Its report shows whether
-          reads cover each expected region, whether barcodes match the supplied
-          list exactly, and how diverse the observed sequences are in a UMI
-          region declared random. A random UMI has no single expected sequence.
-        </p>
-        <p>
-          The <a href="https://github.com/sbooeshaghi/seqcheck#quick-start">seqcheck quick start</a>
-          runs the checks on example data and shows how to turn the JSON results
-          into an HTML report. To build the revision below, its
-          <a href="https://github.com/sbooeshaghi/seqcheck/blob/d2d03420b42362c041cdbf0edc487f9036b1cd6f/Cargo.toml">build file</a>
-          expects a <code>seqspec</code> source checkout next to <code>seqcheck</code>.
-        </p>
-        <p>
-          <strong>Cite the validator as software.</strong> The project does not list
-          a separate paper in its README. Link to the revision you ran; for example:
-          S. Booeshaghi (2026), <cite>seqcheck</cite>,
-          <a href="https://github.com/sbooeshaghi/seqcheck/commit/d2d03420b42362c041cdbf0edc487f9036b1cd6f">commit d2d0342</a>.
-          The paper below is the citation for the format, not for the validator.
-        </p>
-      </section>
+      <div class="tool-row">
+        <a class="tool-icon" href="#seqspec" aria-label="Link to the seqspec section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <rect class="tool-ink" x="5" y="16" width="13" height="11"/>
+            <path d="M18 16h25v11H18m9-11v11M5 11V8h13v3m3 0V8h22v3M5 32v3h22v-3m4 0v3h12v-3"/>
+            <path d="M9 20v3m5-3v3m8-3v3m9-3v3m4-3v3m4-3v3"/>
+          </svg>
+        </a>
+        <section id="seqspec" aria-labelledby="seqspec-heading">
+          <div>
+            <h2 id="seqspec-heading"><a href="/software/seqspec">seqspec</a></h2>
+            <p>Describe the structure of a sequencing library.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/pachterlab/seqspec" aria-label="seqspec source code">Code</a>
+            <a href="https://github.com/pachterlab/seqspec#documentation" aria-label="seqspec documentation">Docs</a>
+            <a href="https://doi.org/10.1093/bioinformatics/btae168" aria-label="seqspec paper">Paper</a>
+          </div>
+        </section>
+      </div>
 
-      <section id="seqspec" aria-labelledby="seqspec-heading">
-        <h2 id="seqspec-heading">How do I describe a library and check its specification?</h2>
-        <p>
-          <a href="https://github.com/pachterlab/seqspec">seqspec</a> is a
-          machine-readable format for recording which parts of each read should
-          contain a cell barcode, a unique molecular identifier (UMI), or a
-          biological sequence. <code>seqspec check</code> checks the declaration
-          itself. A valid declaration can still put the barcode in the wrong
-          read; use <a href="#seqcheck">seqcheck</a> to test it against your data.
-        </p>
-        <p>
-          The <a href="https://igvf.org/news/seqspec/">IGVF Consortium describes how it uses seqspec</a>
-          to document the design of submitted datasets and distinguishes it from
-          seqcheck’s read-based quality control. The <a href="/software/seqspec">seqspec software record</a>
-          links the format to the research that uses it.
-        </p>
-        <p>
-          <strong>Cite the format:</strong> A. S. Booeshaghi, X. Chen, and L. Pachter.
-          <a href="https://doi.org/10.1093/bioinformatics/btae168">A machine-readable specification for genomics assays</a>.
-          <cite>Bioinformatics</cite> 40(4), btae168 (2024).
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11009023/">Open full text</a>
-          · <a href="/work/a-machine-readable-specification-for-genomics-assays">Figures and publication record</a>.
-          For use outside the consortium, the <a href="/impact/seqspec-biodiversity-cell-atlas">Biodiversity Cell Atlas</a> documents how its pipeline uses the format.
-        </p>
-      </section>
+      <div class="tool-row">
+        <a class="tool-icon" href="#seqcheck" aria-label="Link to the seqcheck section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <path d="M8 10h27v27H8zM15 10V6h13v4"/>
+            <path d="M14 17h15m-15 6h9m-9 6h5"/>
+            <circle class="tool-ink" cx="33" cy="29" r="10"/>
+            <path d="m28 29 3.5 3.5L38 25" stroke-width="2.4"/>
+          </svg>
+        </a>
+        <section id="seqcheck" aria-labelledby="seqcheck-heading">
+          <div>
+            <h2 id="seqcheck-heading"><a href="/software/seqcheck">seqcheck</a></h2>
+            <p>Check FASTQ reads against a library’s barcode and UMI layout.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/sbooeshaghi/seqcheck" aria-label="seqcheck source code">Code</a>
+            <a href="https://github.com/sbooeshaghi/seqcheck#quick-start" aria-label="seqcheck documentation">Docs</a>
+            <a href="https://github.com/sbooeshaghi/seqcheck/commit/d2d03420b42362c041cdbf0edc487f9036b1cd6f" aria-label="seqcheck example software revision">Revision</a>
+          </div>
+        </section>
+      </div>
 
-      <section id="seqgen" aria-labelledby="seqgen-heading">
-        <h2 id="seqgen-heading">How do I generate test reads with known errors?</h2>
-        <p>
-          <a href="/software/seqgen">seqgen</a> (<a href="https://github.com/sbooeshaghi/seqgen">source code</a>) takes a
-          seqspec and a simulation profile and produces synthetic FASTQs with a
-          record of the changes it introduced. Use it to test a pipeline when
-          you need to know the right answer in advance.
-        </p>
-      </section>
+      <div class="tool-row">
+        <a class="tool-icon" href="#seqgen" aria-label="Link to the seqgen section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <path d="M7 11V6h23v5M12 16v-5h23v5"/>
+            <rect x="17" y="16" width="23" height="21" rx="1.5"/>
+            <path d="M23 22h11m-9 5h9m-5 5h5"/>
+            <path class="tool-ink" d="M11 15c0 7 3 11 10 11-7 0-10 4-10 11 0-7-3-11-10-11 7 0 10-4 10-11Z"/>
+          </svg>
+        </a>
+        <section id="seqgen" aria-labelledby="seqgen-heading">
+          <div>
+            <h2 id="seqgen-heading"><a href="/software/seqgen">seqgen</a></h2>
+            <p>Generate test reads with known errors.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/sbooeshaghi/seqgen" aria-label="seqgen source code">Code</a>
+            <a href="https://github.com/sbooeshaghi/seqgen#use" aria-label="seqgen documentation">Docs</a>
+            <a href="https://github.com/sbooeshaghi/seqgen/commit/88e017ce620fecf3838363cbb70c2002c575c762" aria-label="seqgen example software revision">Revision</a>
+          </div>
+        </section>
+      </div>
 
-      <section id="kb-python" aria-labelledby="kb-python-heading">
-        <h2 id="kb-python-heading">How do I turn single-cell RNA-seq reads into counts?</h2>
-        <p>
-          <a href="/software/kb-python">kb-python</a> (<a href="https://github.com/pachterlab/kb_python">source code</a>) runs
-          <a href="/software/kallisto">kallisto</a> and
-          <a href="/software/bustools">bustools</a> to generate count matrices from reads. The
-          <a href="/work/kallisto-bustools-and-kb-python-for-quantifying-bulk-single-cell-and-si-9744bcce">RNA-seq quantification protocol</a>
-          covers single cells, single nuclei, and bulk RNA-seq.
-        </p>
-      </section>
+      <div class="tool-row">
+        <a class="tool-icon" href="#kb-python" aria-label="Link to the kb-python section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <path d="M4 11h7m-5 6h5m-7 6h7m-4 6h4"/>
+            <path class="tool-ink" d="M17 9h9v9h-9zm9 9h9v9h-9zm9 9h9v9h-9z"/>
+            <path d="M17 9h27v27H17zm9 0v27m9-27v27m-18-9h27m-27-9h27"/>
+          </svg>
+        </a>
+        <section id="kb-python" aria-labelledby="kb-python-heading">
+          <div>
+            <h2 id="kb-python-heading"><a href="/software/kb-python">kb-python</a></h2>
+            <p>Turn RNA-seq reads into a gene count matrix.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/pachterlab/kb_python" aria-label="kb-python source code">Code</a>
+            <a href="https://kallisto.readthedocs.io/en/latest/" aria-label="kb-python documentation">Docs</a>
+            <a href="https://doi.org/10.1038/s41596-024-01057-0" aria-label="kb-python paper">Paper</a>
+          </div>
+        </section>
+      </div>
 
-      <section id="concordex" aria-labelledby="concordex-heading">
-        <h2 id="concordex-heading">Which tissue regions have similar cell-type composition?</h2>
-        <p>
-          <a href="/software/concordex">concordex</a> (<a href="https://github.com/pachterlab/concordex">source code</a>)
-          compares the mix of cell types in local neighborhoods to identify
-          regions in spatial tissue data. See the
-          <a href="/work/characterization-of-spatial-homogeneous-regions-in-tissues-with-concordex">concordex paper and tissue figures</a>.
-        </p>
-      </section>
-      <section id="ffq" aria-labelledby="ffq-heading">
-        <h2 id="ffq-heading">How do I find sequencing metadata and download links for an accession?</h2>
-        <p><a href="/software/ffq">ffq</a> retrieves metadata and file links from sequencing archives.
-          The <a href="https://github.com/pachterlab/ffq">repository</a> has usage examples;
-          the <a href="/work/metadata-retrieval-from-sequence-databases-with-ffq">ffq work page</a> links to the published paper, its figures, and studies that used it.</p>
-      </section>
-      <section id="poseidon" aria-labelledby="poseidon-heading">
-        <h2 id="poseidon-heading">Is there an open syringe pump design I can adapt for a research instrument?</h2>
-        <p><a href="https://pachterlab.github.io/poseidon/">Poseidon</a> is an open syringe pump and microscope design.
-          Cite <a href="https://doi.org/10.1038/s41598-019-48815-9">the original hardware paper</a> for the design.
-          For an independent adaptation, see <a href="/impact/poseidon-protein-crystal-structures">how Whitman College researchers used the pumps to study protein crystals</a>, with the downstream paper and deposited structure.</p>
-      </section>
+      <div class="tool-row">
+        <a class="tool-icon" href="#concordex" aria-label="Link to the concordex section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <path class="tool-ink" d="m24 2 6 3.5v7L24 16l-6-3.5v-7zM12 9l6 3.5v7L12 23l-6-3.5v-7zM24 16l6 3.5v7L24 30l-6-3.5v-7z"/>
+            <path d="m30 12.5 6-3.5 6 3.5v7L36 23l-6-3.5M12 23l6 3.5v7L12 37l-6-3.5v-7zM24 30l6 3.5v7L24 44l-6-3.5v-7M36 23l6 3.5v7L36 37l-6-3.5v-7z"/>
+            <path d="M24 9h.1M12 16h.1M24 23h.1M36 16h.1M12 30h.1M24 37h.1M36 30h.1" stroke-width="3"/>
+          </svg>
+        </a>
+        <section id="concordex" aria-labelledby="concordex-heading">
+          <div>
+            <h2 id="concordex-heading"><a href="/software/concordex">concordex</a></h2>
+            <p>Map tissue regions with similar cell types.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/pachterlab/concordex" aria-label="concordex source code">Code</a>
+            <a href="https://github.com/pachterlab/concordex#usage" aria-label="concordex documentation">Docs</a>
+            <a href="https://doi.org/10.1186/s44330-026-00086-3" aria-label="concordex paper">Paper</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-row">
+        <a class="tool-icon" href="#poseidon" aria-label="Link to the Poseidon section">
+          <svg aria-hidden="true" viewBox="0 0 48 46" width="48" height="46">
+            <path d="M5 31h36v5H5zM8 36v2m30-2v2M9 12v19m0-12h8m-1-7v14m3-2v7m16-7v7m3-12h7"/>
+            <rect class="tool-ink" x="16" y="14" width="22" height="10" rx="1"/>
+            <path d="M22 14v5m5-5v3m5-3v5M4 26h5V16H4z"/>
+          </svg>
+        </a>
+        <section id="poseidon" aria-labelledby="poseidon-heading">
+          <div>
+            <h2 id="poseidon-heading"><a href="/software/poseidon">Poseidon</a></h2>
+            <p>Build a programmable syringe pump and microscope.</p>
+          </div>
+          <div class="tool-links">
+            <a href="https://github.com/pachterlab/poseidon" aria-label="Poseidon source code">Code</a>
+            <a href="https://pachterlab.github.io/poseidon/" aria-label="Poseidon documentation">Docs</a>
+            <a href="https://doi.org/10.1038/s41598-019-48815-9" aria-label="Poseidon paper">Paper</a>
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>

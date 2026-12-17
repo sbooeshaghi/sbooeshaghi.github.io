@@ -2,8 +2,11 @@
 
 from collections import defaultdict
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import unittest
+
+from backend.site_navigation import site_header
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +50,23 @@ class ToolsGuideTest(unittest.TestCase):
                     self.assertIn(href[1:], anchors)
                 if href.startswith("works/"):
                     self.assertTrue((ROOT / href).is_file(), href)
+
+    def test_guide_matches_the_software_records(self):
+        catalog = json.loads((ROOT / "db/tool-guides.json").read_text())
+        self.assertEqual(set(self.guide.links) - {None}, set(catalog))
+        for slug, tool in catalog.items():
+            with self.subTest(slug=slug):
+                self.assertEqual(self.guide.links[slug], [
+                    f"/software/{slug}", tool.get("implementation", tool["repository"]),
+                    tool["documentation"], tool["citation"][1],
+                ])
+
+    def test_main_navigation_groups_software_under_tools(self):
+        for path, current in (("/tools.html", "page"), ("/software", "location"),
+                              ("/software/seqspec", "location")):
+            header = site_header(ROOT, path)
+            self.assertIn(f'href="/tools.html" aria-current="{current}"', header)
+            self.assertEqual(header.count("aria-current="), 1)
 
     def test_format_paper_and_validator_revision_are_distinct_citation_paths(self):
         format_doi = "https://doi.org/10.1093/bioinformatics/btae168"

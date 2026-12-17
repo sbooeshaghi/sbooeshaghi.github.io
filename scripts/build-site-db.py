@@ -192,7 +192,9 @@ class GuideParser(VisibleTextParser):
             super().handle_starttag(tag, attrs)
             if not self.skipped_depth and tag == "h1":
                 self.in_title = True
-            if not self.skipped_depth and tag == "a" and fields.get("href"):
+            # In-page permalinks only repeat the current section in the text export.
+            if (not self.skipped_depth and tag == "a" and fields.get("href")
+                    and not fields["href"].startswith("#")):
                 self.href = urljoin("https://sina.bio/tools.html", fields["href"])
                 self.parts.append("[")
 
@@ -739,7 +741,7 @@ def site_content_objects(site_root: Path | None, graph_objects: list[dict], work
     return [
         {"id": "guide:tools", "kind": "guide", "label": guide.title.strip(),
          "description": guide.description, "content": guide.text(), "url": "/tools.html",
-         "properties": {}, "identifiers": []},
+         "properties": {"updated": modified("guide")}, "identifiers": []},
         *published_post_objects(root),
         *curated_link_objects(root),
         *quote_objects(root),

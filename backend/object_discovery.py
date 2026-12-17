@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import textwrap
 from collections.abc import Callable
 from urllib.parse import quote, urlencode, urlsplit
 
@@ -53,6 +54,9 @@ def _public_links(database, row, props):
         "ORDER BY namespace, value", (row["id"],)
     )
     identifiers = [(item["namespace"], item["value"]) for item in records]
+    guide = props.get("guide") or {}
+    if guide.get("implementation"):
+        identifiers = [("repository", guide["implementation"]), *identifiers]
     if row["kind"] == "publication":
         # Some versions have an explicit revision URL distinct from the DOI.
         identifiers = [("version", props.get("url")), ("doi", props.get("doi")), *identifiers]
@@ -75,6 +79,8 @@ def _public_links(database, row, props):
         elif namespace == "arxiv" and re.fullmatch(r"(?:arXiv:)?[\w./-]+", value, re.I):
             reference = re.sub(r"^arxiv:", "", value, flags=re.I)
             href, label = "https://arxiv.org/abs/" + quote(reference, safe="/"), "arXiv: " + reference
+        elif namespace == "repository" and value == guide.get("examples"):
+            namespace, href, label = "examples", _external(value), "Examples"
         elif namespace in {"url", "repository", "package_registry", "version"}:
             href = _external(value)
             label = {
@@ -86,6 +92,23 @@ def _public_links(database, row, props):
             # Keep the identifier legible even when the version URL itself is the DOI.
             links[href] = {"href": href, "label": label, "namespace": namespace}
     return list(links.values()), doi
+
+
+def _author_summary(database, person):
+    """Use an indexed title, independent of the selected relations tab or page."""
+    name = person["label"]
+    if person["path"] == "/author/a-sina-booeshaghi":
+        return ("Explore A. Sina Booeshaghi’s publications on single-cell genomics, RNA isoforms "
+                "and open-source instruments, with links to papers and preprints.")
+    example = database.execute("""
+        SELECT p.label FROM connections c JOIN objects p ON p.id = c.source_id
+        WHERE c.target_id = ? AND p.kind = 'publication' AND p.label != ''
+        ORDER BY length(p.label), p.label LIMIT 1
+    """, (person["id"],)).fetchone()
+    if not example:
+        return f"Find {name} in the sina.bio research index and explore the records linked to this author."
+    title = textwrap.shorten(example["label"], width=max(60, 119 - len(name)), placeholder="…")
+    return f"Explore research by {name} on sina.bio, including “{title}”."
 
 
 def _version_note(kind, props):
@@ -264,6 +287,9 @@ def render_object_page(
     guide = props.get("guide") if kind == "software" else None
     page_title = (f"{label}: {guide['purpose']}" if guide else
                   f"{label}{' — ' + note if note else ''} | {kind_label}")
+    meta_description = description or f"{kind_label}: {label}"
+    if kind == "person" and not description:
+        meta_description = _author_summary(database, selected)
     byline = list(_structured_authors(props.get("authors") or [], origin)) if authors else []
     schema = _schema(kind, canonical, label, description, links, byline, date)
     if props.get("updated"):
@@ -291,7 +317,7 @@ def render_object_page(
         schema["isBasedOn"] = [{"@id": origin + v["path"]} for v in versions]
     return render_template(
         "scientific_object.html", title=label, kind=kind, kind_label=kind_label,
-        description=description, page_title=page_title + " | Sina Booeshaghi",
+        description=description, meta_description=meta_description, page_title=page_title + " | Sina Booeshaghi",
         path=selected["path"], canonical=canonical,
         links=links, doi=doi, note=note, authors=authors, byline=byline, journal=journal, date=date,
         dataset=typed == "Dataset",

@@ -78,6 +78,8 @@ def research_graph(records, authored, edges, origin):
             if repositories:
                 node["codeRepository"] = repositories
             if guide := props.get("guide"):
+                if guide.get("implementation"):
+                    node["codeRepository"] = [guide["implementation"]]
                 node["citation"] = guide["citation"]["url"]
                 links[key].add(guide["work"]["url"])
         elif kind in {"impact", "question"}:

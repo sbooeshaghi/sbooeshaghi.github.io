@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page_title }}</title>
-    <meta name="description" content="{{ description or (kind_label ~ ': ' ~ title) }}">
+    <meta name="description" content="{{ meta_description }}">
     <link rel="canonical" href="{{ canonical }}">
     <link rel="describedby" href="/llms.txt">
     <link rel="alternate" type="application/json" href="{{ representations.json }}">
@@ -31,7 +31,7 @@
     {{ site_header }}
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a> <span aria-hidden="true">/</span>
-      {% if kind == 'software' %}<a href="/software">{{ kind_label }}</a>{% else %}<span>{{ kind_label }}</span>{% endif %} <span aria-hidden="true">/</span>
+      {% if kind == 'software' %}<a href="{{ guide.guide_url if guide else '/tools.html' }}">Tools</a> / <a href="/software">{{ kind_label }}</a>{% else %}<span>{{ kind_label }}</span>{% endif %} <span aria-hidden="true">/</span>
       <span class="breadcrumb-current">{{ title }}</span>
     </nav>
     <main class="work-page study-graph-page">
@@ -44,7 +44,7 @@
           {% endif %}
           {% if description and not dataset %}<p>{{ description }}</p>{% endif %}
           {% if links or guide %}<div class="record-actions">
-            {% if guide %}<a href="{{ guide.guide_url }}" title="{{ guide.question }}">How to use {{ title }}</a>{% endif %}
+            {% if guide %}<a href="{{ guide.documentation or guide.guide_url }}">Documentation</a>{% endif %}
             {% for link in links %}<a href="{{ link.href }}">{{ 'Source code' if guide and link.namespace == 'repository' else link.label }}</a>{% endfor %}
           </div>{% endif %}
         </div>

@@ -17,12 +17,12 @@ def site_header(root: Path, path: str) -> str:
     sections = {
         "work": "publications", "works": "publications", "publication": "publications",
         "author": "publications", "claim": "publications", "result": "publications",
-        "source": "publications", "software": "questions", "tools.html": "questions",
+        "source": "publications", "software": "tools",
         "question": "questions", "impact": "impact", "posts": "blog",
     }
     first = path.strip("/").split("/", 1)[0]
     section = sections.get(first, first.removesuffix(".html"))
-    if section in {"publications", "questions", "impact", "blog", "links"}:
+    if section in {"publications", "tools", "questions", "impact", "blog", "links"}:
         href = f'href="/{section}.html"'
         current = "page" if path == f"/{section}.html" else "location"
         return header.replace(href, f'{href} aria-current="{current}"', 1)

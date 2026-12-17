@@ -82,6 +82,8 @@ class ObjectDiscoveryTest(unittest.TestCase):
             db.execute("INSERT INTO identifiers VALUES (?,?,?)", (key, namespace, value))
         db.execute("INSERT INTO connections VALUES (?,?,?,?)",
                    ("tool-edge", "version:preprint", "software:tool", "This version introduces Simple Tool."))
+        db.execute("INSERT INTO connections VALUES (?,?,?,?)",
+                   ("author-edge", "version:journal", "person:p", "Authorship"))
         for i in range(PAGE_SIZE + 2):
             key = f"claim:{i:02d}"
             object_record(key, "claim", f"/claim/n-{i:02d}", f"Claim {i:02d}", source_work_id="work:x")
@@ -153,6 +155,9 @@ class ObjectDiscoveryTest(unittest.TestCase):
         self.assertNotIn("z" * EVIDENCE_LENGTH, html)
         self.assertNotIn("/private/", html)
         html, person = self.page("/author/example")
+        description = dict(person.meta)["description"]
+        self.assertIn("Example Author", description)
+        self.assertIn("Example & study", description)
         self.assertIn("https://orcid.org/0000-0002-6442-4502", person.anchors)
         self.assertNotIn("/private/", html)
         html, source = self.page("/source/example")

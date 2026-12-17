@@ -256,6 +256,10 @@ def fetch_markdown(payload: dict) -> str:
                       f"- [Task guide]({guide['guide_url']})",
                       f"- [{guide['citation']['label']}]({guide['citation']['url']})",
                       f"- {guide['relationship']}: [{guide['work']['label']}]({guide['work']['url']})"])
+        if guide.get("documentation"):
+            lines.append(f"- [Documentation]({guide['documentation']})")
+        if guide.get("implementation"):
+            lines.extend([f"- [Source code]({guide['implementation']})", f"- [Examples]({guide['examples']})"])
         for record in [*guide.get("questions", []), *([guide["impact"]] if "impact" in guide else [])]:
             lines.append(f"- [{markdown_inline(record['label'])}]({record['url']})")
     elif obj["kind"] == "work":

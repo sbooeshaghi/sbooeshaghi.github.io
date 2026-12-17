@@ -15,7 +15,7 @@ COLLECTIONS = {"/", "/blog.html", "/publications.html", "/impact.html", "/questi
 # Last substantive structured-data revisions. Never use the build clock, file
 # mtimes, or a study's publication date to claim the website changed.
 REVISIONS = {"work": "2026-12-11", "publication": "2026-12-11",
-             "question": "2026-12-11", "post": "2026-12-10"}
+             "question": "2026-12-11", "post": "2026-12-10", "guide": "2026-12-17"}
 
 
 def modified(kind, *stamps):
@@ -46,7 +46,8 @@ def enrich_catalog(root, records, works):
         route = "/software/" + slug
         work = works[t["work"]]
         if not re.fullmatch(r"[a-z0-9-]+", slug) or not all(
-            u.startswith("https://") for u in (t["repository"], t["citation"][1])
+            u.startswith("https://") for u in (t["repository"], t["citation"][1],
+                                                t["documentation"], t.get("implementation", t["repository"]))
         ):
             raise ValueError(f"Invalid tool guide: {slug}")
         obj = by_url.get(route)
@@ -64,11 +65,15 @@ def enrich_catalog(root, records, works):
         obj["properties"]["updated"] = date.fromisoformat(t["updated"]).isoformat()
         obj["properties"]["guide"] = {
             "purpose": t["purpose"], "question": t["task"], "guide_url": "/tools.html#" + slug,
+            "documentation": t["documentation"],
             "citation": {"label": t["citation"][0], "url": t["citation"][1]},
             "work": {"id": work["id"], "label": work["label"], "url": work["url"]},
             "relationship": t.get("context", "Related research"),
             "method_work": "context" not in t,
         }
+        # The indexed seqspec repository contains examples, not the implementation.
+        if "implementation" in t:
+            obj["properties"]["guide"].update(implementation=t["implementation"], examples=t["repository"])
     history_path = root / "db/impact-history.json"
     history = json.loads(history_path.read_text()) if history_path.exists() else {}
     if history_path.exists():
