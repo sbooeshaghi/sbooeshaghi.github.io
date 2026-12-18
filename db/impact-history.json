@@ -51,6 +51,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "ffq-ngsfetch": {
+    "documented": "2026-12-18",
+    "updated": "2026-12-18"
+  },
   "ffq-physalia-fastq": {
     "documented": "2026-12-11",
     "updated": "2026-12-11"
@@ -74,6 +78,10 @@
   "ffq-srahunter-benchmark": {
     "documented": "2026-12-16",
     "updated": "2026-12-16"
+  },
+  "igvf-cellsieve-cortex": {
+    "documented": "2026-12-18",
+    "updated": "2026-12-18"
   },
   "igvf-pituitary-atlas": {
     "documented": "2026-11-28",

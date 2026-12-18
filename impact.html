@@ -94,6 +94,30 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="igvf-cellsieve-cortex" data-impact-card aria-labelledby="igvf-cellsieve-cortex-title">
+          <header>
+            <time class="impact-date" datetime="2026-11-17">November 17, 2026</time>
+            <h2 id="igvf-cellsieve-cortex-title"><a href="/impact/igvf-cellsieve-cortex">CellSieve used the IGVF mouse atlas to select genes that distinguish cortical cell types</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="dataset" href="https://doi.org/10.1016/j.xgen.2025.101108" target="_blank" rel="noopener noreferrer" aria-label="IGVF mouse atlas: Systematic cell-type resolved transcriptomes of 8 tissues in 8 lab and wild-derived mouse strains capture global and local expression variation · Cell Genomics, 2026" title="Systematic cell-type resolved transcriptomes of 8 tissues in 8 lab and wild-derived mouse strains capture global and local expression variation · Cell Genomics, 2026">IGVF mouse atlas</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Nikhila Swarna and Lior Pachter selected <strong>50 genes</strong> from RNA sequencing data in the IGVF mouse atlas. To test whether those genes could distinguish cell types in images of the mouse cortex, they trained and tested a classifier on separate subsets of <strong>8,891 cells</strong> previously imaged with MERFISH.</p>
+          <details class="impact-details">
+            <summary aria-describedby="igvf-cellsieve-cortex-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.64898/2026.11.16.767160" target="_blank" rel="noopener noreferrer">Swarna and Pachter, CellSieve, bioRxiv (2026), Fig. 2D–F</a> — The authors chose from genes measured in both datasets. They carried the gene list, not a fitted classifier, from sequencing to imaging.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13803321/" target="_blank" rel="noopener noreferrer">Methods, “Cortex expression and MERFISH”</a> — The authors used fivefold cross-validation within one section of the Allen Brain Cell Atlas.</li>
+                <li><a href="https://doi.org/10.1016/j.xgen.2025.101108" target="_blank" rel="noopener noreferrer">Rebboah et al., Cell Genomics (2026), IGVF 8-cube atlas</a> — Swarna and Pachter also coauthored the atlas that supplied the single-nucleus RNA measurements.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="commons-cell-atlas-count-matrices" data-impact-card aria-labelledby="commons-cell-atlas-count-matrices-title">
           <header>
             <time class="impact-date" datetime="2026-11-17">November 17, 2026</time>
@@ -1615,6 +1639,32 @@
               <ul>
                 <li><a href="https://doi.org/10.1038/s41586-025-08941-z" target="_blank" rel="noopener noreferrer">Zhu et al., Nature (2025), preprocessing Methods and atlas Results</a> — “This alignment was carried out using the scKB script within the COPILOT preprocessing pipeline”.</li>
                 <li><a href="https://www.nature.com/articles/s41586-025-08941-z#Fig2" target="_blank" rel="noopener noreferrer">Fig. 2a–b: gel-grown and soil-grown root cells</a> — counts are those shown in these panels, not the whole atlas.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="ffq-ngsfetch" data-impact-card aria-labelledby="ffq-ngsfetch-title">
+          <header>
+            <time class="impact-date" datetime="2025-03-29">March 29, 2025</time>
+            <h2 id="ffq-ngsfetch-title"><a href="/impact/ffq-ngsfetch">ngsfetch uses ffq to turn an accession number into a list of sequencing files</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">When it has no saved metadata for an accession, Naoto Kubota’s ngsfetch uses ffq to find the download address and checksum for each FASTQ file. ngsfetch then downloads the files with aria2c and checks each one against its checksum.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-ngsfetch-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/NaotoKubota/ngsfetch/blob/15e92171020085d704b7e5fdd18ffc2a9ef7ab2d/src/ngsfetch/main.py#L47-L66" target="_blank" rel="noopener noreferrer">ngsfetch v0.1.1, metadata lookup and download steps</a></li>
+                <li><a href="https://github.com/NaotoKubota/ngsfetch/blob/15e92171020085d704b7e5fdd18ffc2a9ef7ab2d/src/ngsfetch/ffq.py#L8-L15" target="_blank" rel="noopener noreferrer">How ngsfetch calls ffq</a> — The <code>--ftp</code> option supplies file addresses in the JSON metadata.</li>
+                <li><a href="https://github.com/NaotoKubota/ngsfetch/blob/15e92171020085d704b7e5fdd18ffc2a9ef7ab2d/src/ngsfetch/download.py#L10-L63" target="_blank" rel="noopener noreferrer">Building the FASTQ table, downloading files and verifying MD5 checksums</a></li>
+                <li><a href="https://pypi.org/project/ngsfetch/0.1.1/" target="_blank" rel="noopener noreferrer">PyPI release, March 29, 2025</a></li>
+                <li><a href="https://bioconda.github.io/recipes/ngsfetch/README.html" target="_blank" rel="noopener noreferrer">Bioconda package recipe</a> — Versions 0.1.1 and 0.1.2 list ffq 0.3.1 or later as a dependency.</li>
               </ul>
             </section>
           </details>
