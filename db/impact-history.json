@@ -107,6 +107,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "kallisto-bustools-harvard-python-workshop": {
+    "documented": "2026-12-19",
+    "updated": "2026-12-19"
+  },
   "kallisto-bustools-intestinal-zonation": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
@@ -226,6 +230,10 @@
   "mouse-cortex-scquint": {
     "documented": "2026-11-29",
     "updated": "2026-12-02"
+  },
+  "mouse-isoform-atlas-easysci": {
+    "documented": "2026-12-19",
+    "updated": "2026-12-19"
   },
   "mouse-isoform-atlas-merfish-comparison": {
     "documented": "2026-12-17",
