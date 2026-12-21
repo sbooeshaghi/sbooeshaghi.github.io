@@ -4,11 +4,18 @@ from html import escape
 
 
 PROFILE = "/author/a-sina-booeshaghi"
-TOOL = re.compile(r"(?<![\w-])(seqcheck|seqspec|seqgen|ffq|concordex|kb-python|kITE|Poseidon|Colosseum)\b", re.I)
+TOOL = re.compile(
+    r"(?<![\w-])(seqcheck|seqspec|seqgen|ffq|concordex|kb-python|kITE|Poseidon|Colosseum|"
+    r"kallisto|bustools|PFlog|scclrR?|snATAK|qcbc|Voyager)(?![\w-])", re.I)
+
+
+def tool_path(label):
+    slug = label.lower()
+    return "/software/" + ("scclr" if slug in {"pflog", "scclrr"} else slug)
 
 
 def tool_paths(text):
-    return list(dict.fromkeys("/software/" + m[0].lower() for m in TOOL.finditer(text)))
+    return list(dict.fromkeys(tool_path(m[0]) for m in TOOL.finditer(text)))
 
 
 def link_tools(text, *, formatted=False):
@@ -17,7 +24,7 @@ def link_tools(text, *, formatted=False):
 
     def link(match):
         label = match[0]
-        path = "/software/" + label.lower()
+        path = tool_path(label)
         if path in seen:
             return label
         seen.add(path)

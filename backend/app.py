@@ -254,12 +254,15 @@ def fetch_markdown(payload: dict) -> str:
     elif guide := obj["metadata"].get("guide"):
         lines.extend(["", "## Use and citation", "", guide["question"],
                       f"- [Task guide]({guide['guide_url']})",
-                      f"- [{guide['citation']['label']}]({guide['citation']['url']})",
-                      f"- {guide['relationship']}: [{guide['work']['label']}]({guide['work']['url']})"])
+                      f"- [{guide['citation']['label']}]({guide['citation']['url']})"])
+        if work := guide.get("work"):
+            lines.append(f"- {guide['relationship']}: [{work['label']}]({work['url']})")
         if guide.get("documentation"):
-            lines.append(f"- [Documentation]({guide['documentation']})")
+            lines.append(f"- [{guide.get('documentation_label', 'Documentation')}]({guide['documentation']})")
         if guide.get("implementation"):
-            lines.extend([f"- [Source code]({guide['implementation']})", f"- [Examples]({guide['examples']})"])
+            lines.append(f"- [{guide.get('source_label', 'Source code')}]({guide['implementation']})")
+        if guide.get("examples"):
+            lines.append(f"- [Examples]({guide['examples']})")
         for record in [*guide.get("questions", []), *([guide["impact"]] if "impact" in guide else [])]:
             lines.append(f"- [{markdown_inline(record['label'])}]({record['url']})")
     elif obj["kind"] == "work":
@@ -378,8 +381,9 @@ def fetched_object_payload(row: sqlite3.Row, identifiers: list[dict]) -> dict:
                 work["url"] = absolute_url(work["url"])
     if guide := metadata.get("guide"):
         guide["guide_url"] = absolute_url(guide["guide_url"])
-        for item in [guide["work"], *guide.get("questions", []), *([guide["impact"]] if "impact" in guide else [])]:
-            item["url"] = absolute_url(item["url"])
+        for item in [guide.get("work"), *guide.get("questions", []), guide.get("impact")]:
+            if item:
+                item["url"] = absolute_url(item["url"])
     return {
         **search_payload(row),
         "text": row["content"],

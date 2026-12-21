@@ -44,8 +44,8 @@
           {% endif %}
           {% if description and not dataset %}<p>{{ description }}</p>{% endif %}
           {% if links or guide %}<div class="record-actions">
-            {% if guide %}<a href="{{ guide.documentation or guide.guide_url }}">Documentation</a>{% endif %}
-            {% for link in links %}<a href="{{ link.href }}">{{ 'Source code' if guide and link.namespace == 'repository' else link.label }}</a>{% endfor %}
+            {% if guide %}<a href="{{ guide.documentation or guide.guide_url }}">{{ guide.documentation_label or 'Documentation' }}</a>{% endif %}
+            {% for link in links %}<a href="{{ link.href }}">{{ (guide.source_label or 'Source code') if guide and link.namespace == 'repository' else link.label }}</a>{% endfor %}
           </div>{% endif %}
         </div>
         {% if counts and not guide %}<dl class="study-stats">
@@ -56,7 +56,7 @@
       {% if guide %}<details class="record-notes">
         <summary>Citations and examples</summary>
         <p><a href="{{ guide.citation.url }}">{{ guide.citation.label }}</a></p>
-        <p>{{ guide.relationship }}: <a href="{{ guide.work.url }}">{{ guide.work.label }}</a>.</p>
+        {% if guide.work %}<p>{{ guide.relationship }}: <a href="{{ guide.work.url }}">{{ guide.work.label }}</a>.</p>{% endif %}
         {% for q in research_questions %}<p><a href="{{ q.url }}">{{ q.label }}</a></p>{% endfor %}
         {% if downstream %}<p>Documented downstream use: <a href="{{ downstream.url }}">{{ downstream.label }}</a>.</p>{% endif %}
       </details>{% endif %}

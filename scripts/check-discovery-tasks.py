@@ -26,6 +26,9 @@ TASKS = [
     ("poseidon", "I need an inexpensive programmable pump for a lab on a chip"),
     ("kb-python", "How do I turn a single-nucleus RNA-seq experiment into a gene-by-cell matrix?"),
     ("seqspec", "How do I describe which bits of a read are sample index vs transcript?"),
+    ("kallisto", "How can I estimate transcript abundance from bulk RNA sequencing reads?"),
+    ("bustools", "How do I sort a BUS file and correct cell barcodes?"),
+    ("scclr", "How do I normalize a sparse count matrix for PCA?"),
 ]
 
 
@@ -48,6 +51,8 @@ def check(origin, report_only):
     print(f"Unbranded first choice: {tasks.count(1)}/{len(tasks)}; "
           f"top three: {sum(r is not None and r <= 3 for r in tasks)}/{len(tasks)}.")
     if not report_only:
+        for alias in ("PFlog", "scclrR"):
+            assert position("scclr", search(alias)) == 1, alias
         assert all(r == 1 for r in exact.values()), exact
         assert all(r is not None and r <= 3 for r in tasks), tasks
         assert all(position(s, search(s, kind="software")) == 1 for s in names)

@@ -15,7 +15,7 @@ COLLECTIONS = {"/", "/blog.html", "/publications.html", "/impact.html", "/questi
 # Last substantive structured-data revisions. Never use the build clock, file
 # mtimes, or a study's publication date to claim the website changed.
 REVISIONS = {"work": "2026-12-11", "publication": "2026-12-11",
-             "question": "2026-12-11", "post": "2026-12-10", "guide": "2026-12-17"}
+             "question": "2026-12-11", "post": "2026-12-10", "guide": "2026-12-21"}
 
 
 def modified(kind, *stamps):
@@ -44,7 +44,7 @@ def enrich_catalog(root, records, works):
     guides = root / "db/tool-guides.json"
     for slug, t in (json.loads(guides.read_text()) if guides.exists() else {}).items():
         route = "/software/" + slug
-        work = works[t["work"]]
+        work = works[t["work"]] if "work" in t else None
         if not re.fullmatch(r"[a-z0-9-]+", slug) or not all(
             u.startswith("https://") for u in (t["repository"], t["citation"][1],
                                                 t["documentation"], t.get("implementation", t["repository"]))
@@ -59,21 +59,28 @@ def enrich_catalog(root, records, works):
         if not any(i.get("value", "").lower().rstrip("/") == t["repository"].lower().rstrip("/")
                    for i in obj["identifiers"]):
             raise ValueError(f"Repository does not match the indexed tool: {slug}")
-        obj.update(description=t["answer"], content=t["task"] + "\n" + t["answer"])
+        obj.update(label=t["name"], description=t["answer"], content=t["task"] + "\n" + t["answer"])
+        # Keep package names searchable when a method has multiple implementations.
+        for alias in t.get("aliases", []):
+            obj["identifiers"].append({"namespace": "software_name", "value": alias})
         # Search vocabulary belongs to the local index, not the displayed description.
         obj["search_terms"] = t["purpose"] + " " + t.get("terms", "")
         obj["properties"]["updated"] = date.fromisoformat(t["updated"]).isoformat()
-        obj["properties"]["guide"] = {
+        guide = obj["properties"]["guide"] = {
             "purpose": t["purpose"], "question": t["task"], "guide_url": "/tools.html#" + slug,
+            "implementation": t.get("implementation", t["repository"]),
             "documentation": t["documentation"],
             "citation": {"label": t["citation"][0], "url": t["citation"][1]},
-            "work": {"id": work["id"], "label": work["label"], "url": work["url"]},
-            "relationship": t.get("context", "Related research"),
-            "method_work": "context" not in t,
+            "method_work": work is not None and "context" not in t,
         }
-        # The indexed seqspec repository contains examples, not the implementation.
-        if "implementation" in t:
-            obj["properties"]["guide"].update(implementation=t["implementation"], examples=t["repository"])
+        if work is not None:
+            guide["work"] = {k: work[k] for k in ("id", "label", "url")}
+            guide["relationship"] = t.get("context", "Related research")
+        for key in ("source_label", "documentation_label"):
+            if key in t:
+                guide[key] = t[key]
+        if t.get("examples"):
+            guide["examples"] = t["repository"]
     history_path = root / "db/impact-history.json"
     history = json.loads(history_path.read_text()) if history_path.exists() else {}
     if history_path.exists():

@@ -56,6 +56,8 @@ def _public_links(database, row, props):
     identifiers = [(item["namespace"], item["value"]) for item in records]
     guide = props.get("guide") or {}
     if guide.get("implementation"):
+        if not guide.get("examples"):
+            identifiers = [(ns, value) for ns, value in identifiers if ns != "repository"]
         identifiers = [("repository", guide["implementation"]), *identifiers]
     if row["kind"] == "publication":
         # Some versions have an explicit revision URL distinct from the DOI.
@@ -311,7 +313,8 @@ def render_object_page(
             schema["creator"] = schema.pop("author")
     if guide:
         schema["citation"] = guide["citation"]["url"]
-        schema["mentions"] = {"@id": origin + guide["work"]["url"]}
+        if guide.get("work"):
+            schema["mentions"] = {"@id": origin + guide["work"]["url"]}
         schema["subjectOf"] = {"@id": origin + guide["guide_url"]}
     if kind in {"result", "claim"} and versions:
         schema["isBasedOn"] = [{"@id": origin + v["path"]} for v in versions]

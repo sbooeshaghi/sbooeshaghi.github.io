@@ -17,7 +17,8 @@ The site exposes one read-only catalog for scientific objects, answered research
 - [Claims](https://sina.bio/api/search?kind=claim&format=markdown): Atomic statements grounded in exact evidence.
 - [Results](https://sina.bio/api/search?kind=result&format=markdown): Broader syntheses over grounded claims.
 - [Software](https://sina.bio/api/search?kind=software&format=markdown): Software connected to indexed work.
-- For a task or tool name, start with its own record: [seqcheck](https://sina.bio/software/seqcheck), [seqgen](https://sina.bio/software/seqgen), [kb-python](https://sina.bio/software/kb-python), [ffq](https://sina.bio/software/ffq), [concordex](https://sina.bio/software/concordex), [seqspec](https://sina.bio/software/seqspec), or [Poseidon](https://sina.bio/software/poseidon). Each distinguishes the tool citation from related scientific work.
+- For quantification, distinguish [kallisto](https://sina.bio/software/kallisto) (transcript abundance), [bustools](https://sina.bio/software/bustools) (BUS records), and [kb-python](https://sina.bio/software/kb-python) (combined workflow). [PFlog](https://sina.bio/software/scclr) covers scclr for Python and scclrR for R.
+- For other tasks, see the [complete Tools guide](https://sina.bio/api/fetch?id=guide%3Atools&format=markdown), including [seqcheck](https://sina.bio/software/seqcheck), [seqgen](https://sina.bio/software/seqgen), [ffq](https://sina.bio/software/ffq), [concordex](https://sina.bio/software/concordex), [seqspec](https://sina.bio/software/seqspec) and [Poseidon](https://sina.bio/software/poseidon).
 - [Sources](https://sina.bio/api/search?kind=source_document&format=markdown): Public source objects used for evidence.
 
 ## Research impact

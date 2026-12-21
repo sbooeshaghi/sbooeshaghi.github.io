@@ -210,6 +210,23 @@ blockquote pre {
   font-size: 0.875rem;
 }
 
+.tool-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  font-size: 0.925rem;
+}
+
+.tool-jumps a {
+  padding-block: 0.25rem;
+}
+
+.tool-group {
+  font-size: 1.25rem;
+  margin: 1.8rem 0 0.5rem;
+  scroll-margin-top: 1rem;
+}
+
 .tool-row {
   padding-block: 1rem;
   border-top: 1px solid var(--line);
@@ -219,6 +236,7 @@ blockquote pre {
   border-bottom: 1px solid var(--line);
 }
 
+.tool-row:target,
 .tool-row:has(:target) {
   background: var(--wash);
 }
@@ -248,18 +266,18 @@ blockquote pre {
   scroll-margin-top: 1.5rem;
 }
 
-.tool-row h2 {
+.tool-row h3 {
   font-size: 1.125rem;
   line-height: 1.35;
   margin: 0;
 }
 
-.tool-row h2 a {
+.tool-row h3 a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.tool-row h2 a:is(:hover, :focus-visible) {
+.tool-row h3 a:is(:hover, :focus-visible) {
   color: var(--link);
   text-decoration: underline;
 }

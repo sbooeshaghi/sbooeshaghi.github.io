@@ -7,6 +7,7 @@ from pathlib import Path
 import unittest
 
 from backend.site_navigation import site_header
+from backend.research_links import link_tools, tool_paths
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,21 @@ class ToolsGuideTest(unittest.TestCase):
             header = site_header(ROOT, path)
             self.assertIn(f'href="/tools.html" aria-current="{current}"', header)
             self.assertEqual(header.count("aria-current="), 1)
+
+    def test_pflog_links_both_languages_to_the_same_method(self):
+        self.assertIn("pflog", self.guide.anchors)
+        self.assertEqual(self.guide.links["scclr"][1:3], [
+            "https://github.com/cleartools/scclr", "https://github.com/cleartools/scclrR",
+        ])
+        names = "PFlog, scclr and scclrR"
+        self.assertEqual(tool_paths(names), ["/software/scclr"])
+        self.assertEqual(link_tools(names).count('href="/software/scclr"'), 1)
+
+    def test_quantification_programs_have_distinct_links(self):
+        self.assertEqual(tool_paths("kallisto, bustools and kb-python"), [
+            "/software/kallisto", "/software/bustools", "/software/kb-python",
+        ])
+        self.assertFalse(tool_paths("lr-kallisto or kallisto-bustools"))
 
     def test_format_paper_and_validator_revision_are_distinct_citation_paths(self):
         format_doi = "https://doi.org/10.1093/bioinformatics/btae168"
