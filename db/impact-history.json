@@ -123,6 +123,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "kallisto-bustools-molar-enamel-knot": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
+  },
   "kallisto-bustools-nf-core": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
@@ -151,6 +155,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "kallisto-bustools-svi-workshop": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
+  },
   "kallisto-scarecrow-barcode-benchmark": {
     "documented": "2026-11-30",
     "updated": "2026-12-02"
@@ -159,9 +167,17 @@
     "documented": "2026-12-04",
     "updated": "2026-12-07"
   },
+  "kb-python-alzheimers-rna-velocity": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
+  },
   "kb-python-biostars-bulk-rna": {
     "documented": "2026-12-12",
     "updated": "2026-12-12"
+  },
+  "kb-python-cellucid": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
   },
   "kb-python-digital-cell-sorter": {
     "documented": "2026-12-13",
@@ -175,6 +191,10 @@
     "documented": "2026-12-02",
     "updated": "2026-12-02"
   },
+  "kb-python-keloid-skin-culture": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
+  },
   "kb-python-microglial-activation": {
     "documented": "2026-12-11",
     "updated": "2026-12-11"
@@ -182,6 +202,10 @@
   "kb-python-nih-biowulf": {
     "documented": "2026-11-29",
     "updated": "2026-12-02"
+  },
+  "kb-python-omicverse": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
   },
   "kb-python-sc-droplets": {
     "documented": "2026-12-17",
@@ -194,6 +218,10 @@
   "kb-python-seq2science": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
+  },
+  "kb-python-tabula-sapiens-isoforms": {
+    "documented": "2026-12-21",
+    "updated": "2026-12-21"
   },
   "kb-python-vampire-bat-gene-expression": {
     "documented": "2026-12-05",

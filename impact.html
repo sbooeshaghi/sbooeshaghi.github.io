@@ -280,6 +280,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-cellucid" data-impact-card aria-labelledby="kb-python-cellucid-title">
+          <header>
+            <time class="impact-date" datetime="2026-10-26">October 26, 2026</time>
+            <h2 id="kb-python-cellucid-title"><a href="/impact/kb-python-cellucid">Cellucid opens kb-python count matrices in the browser</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">The Theis lab’s Cellucid viewer reads the count matrix, gene list and cell barcodes that kb-python writes. With a matching table of cell coordinates, researchers can explore gene expression on an existing map of their cells without converting the counts to another format.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-cellucid-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/theislab/cellucid-python/releases/tag/v0.9.5" target="_blank" rel="noopener noreferrer">Cellucid 0.9.5 release notes</a> — The web app supports several MatrixMarket layouts, including kb-python’s.</li>
+                <li><a href="https://docs.cellucid.com/en/latest/user_guide/web_app/b_data_loading/17_open_r_objects.html#matrixmarket-folders" target="_blank" rel="noopener noreferrer">Cellucid guide to MatrixMarket folders</a> — The matrix contains counts, not coordinates. Users can supply a cell table with an embedding or compute one in the viewer.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kb-python-10x-parse-comparison" data-impact-card aria-labelledby="kb-python-10x-parse-comparison-title">
           <header>
             <time class="impact-date" datetime="2026-10-11">October 11, 2026</time>
@@ -972,6 +995,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-omicverse" data-impact-card aria-labelledby="kb-python-omicverse-title">
+          <header>
+            <time class="impact-date" datetime="2026-05-21">May 21, 2026</time>
+            <h2 id="kb-python-omicverse-title"><a href="/impact/kb-python-omicverse">OmicVerse compared how two workflows grouped the same blood cells</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">OmicVerse added support for kb-python and compared it with simpleaf on one public 10x blood sample. After quality control, kb-python retained <strong>1,163 cell profiles</strong> and simpleaf retained <strong>1,183</strong>. Both yielded 12 clusters. On the <strong>1,162 shared profiles</strong>, the cluster assignments had an adjusted Rand index of <strong>0.8761</strong>, a measure of agreement rather than accuracy.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-omicverse-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://omicverse.github.io/omicverse-pages/Tutorials-single/t_alignment_kb.html" target="_blank" rel="noopener noreferrer">OmicVerse, preprocessing with kb-python</a> — OmicVerse wraps kb ref to build an index and kb count to generate the count matrix.</li>
+                <li><a href="https://omicverse.github.io/omicverse-pages/Tutorials-single/t_alignment_compare.html#summary-table" target="_blank" rel="noopener noreferrer">OmicVerse, 10x PBMC 1k comparison</a> — The May 21, 2026 notebook run used the same genome annotation but different reference indexes and barcode filters. The team applied the same quality control and Leiden clustering steps to both outputs.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="seqspec-igvf-standard" data-impact-card aria-labelledby="seqspec-igvf-standard-title">
           <header>
             <time class="impact-date" datetime="2026-05-19">May 19, 2026</time>
@@ -1062,6 +1108,29 @@
               <ul>
                 <li><a href="https://academic.oup.com/bioinformatics/article/42/4/btag182/8651107" target="_blank" rel="noopener noreferrer">Wragg, Kang &amp; Morgan, Bioinformatics (2026), §4 and Fig. 1</a> — cites Melsted et al. (2021) for kallisto quantification and distinguishes that step from barcode processing.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13125751/" target="_blank" rel="noopener noreferrer">Public full text, Scarecrow benchmark and supplementary tables</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kb-python-keloid-skin-culture" data-impact-card aria-labelledby="kb-python-keloid-skin-culture-title">
+          <header>
+            <time class="impact-date" datetime="2026-04-07">April 7, 2026</time>
+            <h2 id="kb-python-keloid-skin-culture-title"><a href="/impact/kb-python-keloid-skin-culture">Four stromal cell groups in fresh skin gave way to two in culture</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Lock and colleagues at King’s College London compared fresh and cultured cells from a keloid scar and adjacent skin in <strong>one donor</strong>. They used kb-python to process RNA sequencing reads from <strong>34,948 cells</strong> and Seurat to group cells by gene expression. Four stromal groups stood out in fresh tissue. After four passages in culture, cells from both sites fell into two fibroblast groups distinct from the original four.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-keloid-skin-culture-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1016/j.isci.2026.115630" target="_blank" rel="noopener noreferrer">Lock et al., iScience (2026), Fig. 1</a> — The team examined 25,956 stromal cells within the full single-cell dataset. The two groups at passage four were CEMIP-positive and proliferating fibroblasts.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13123497/#sec9.3.4" target="_blank" rel="noopener noreferrer">STAR Methods, single-cell RNA sequencing data analysis</a> — The researchers processed raw reads with kb-python and used Seurat for quality control and clustering.</li>
               </ul>
             </section>
           </details>
@@ -1487,6 +1556,31 @@
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12481325/#s2-12" target="_blank" rel="noopener noreferrer">Methods, “Xenium in situ data analysis”</a> — the matrices were “processed using the Voyager package (V.1.8.1).” The authors name AUCell separately for identifying lymphoid structures.</li>
                 <li><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12481325.1/jitc-13-9-s001.pdf#page=3" target="_blank" rel="noopener noreferrer">Supplementary Fig. S3: quality control and tissue annotation (PDF, p. 3)</a> — panels A–C and H–J show negative-control fractions, cell and nucleus sizes, and the locations of isolated cells.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12481325/#F7" target="_blank" rel="noopener noreferrer">Fig. 7A–C: immune signatures across tissue compartments</a> — maps lymphoid structures and compares gene expression in the four tumor samples.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kb-python-tabula-sapiens-isoforms" data-impact-card aria-labelledby="kb-python-tabula-sapiens-isoforms-title">
+          <header>
+            <time class="impact-date" datetime="2025-09-17">September 17, 2025</time>
+            <h2 id="kb-python-tabula-sapiens-isoforms-title"><a href="/impact/kb-python-tabula-sapiens-isoforms">A Michigan team linked human RNA isoform use to predicted protein structures</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1038/s41586-021-03969-3" target="_blank" rel="noopener noreferrer" aria-label="Mouse cortical isoforms: Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021" title="Isoform cell-type specificity in the mouse primary motor cortex · Nature, 2021">Mouse cortical isoforms</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Song and colleagues used kb-python to estimate RNA isoform abundance in <strong>26,748 human cells</strong> across <strong>133 cell types</strong> in Tabula Sapiens. They normalized the estimates using the method from the mouse motor cortex study. Neutrophils were among the cells with high expression of <em>KDELR1</em> isoform 2. Its predicted protein retained the overall fold of the reference protein despite lacking 62 amino acids.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-tabula-sapiens-isoforms-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1186/s13059-025-03744-x" target="_blank" rel="noopener noreferrer">Song et al., Genome Biology (2025), Fig. 8 and Methods</a> — The team applied the normalization procedure in reference 21 to human Smart-seq2 data. The protein structures were predictions, not measurements in those cells.</li>
+                <li><a href="https://github.com/welch-lab/AF2_scRNA/blob/42ec0f3894509a5c7ddb3e652ca4c2ebe2fad593/script/run_kallisto.sh#L32-L48" target="_blank" rel="noopener noreferrer">Welch lab, transcript quantification script</a> — The study used kb-python 0.27.3.</li>
+                <li><a href="https://doi.org/10.6084/m9.figshare.24843948.v2" target="_blank" rel="noopener noreferrer">Processed Tabula Sapiens matrices, version 2</a> — The GENCODE and CHESS annotations cover the same cells.</li>
               </ul>
             </section>
           </details>
@@ -1928,6 +2022,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-alzheimers-rna-velocity" data-impact-card aria-labelledby="kb-python-alzheimers-rna-velocity-title">
+          <header>
+            <time class="impact-date" datetime="2024-03-27">March 27, 2024</time>
+            <h2 id="kb-python-alzheimers-rna-velocity-title"><a href="/impact/kb-python-alzheimers-rna-velocity">Separate RNA counts helped researchers study gene activity in Alzheimer’s disease</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Adewale and colleagues at McGill and Rush used kb-python to count intronic and exonic reads separately in prefrontal cortex samples from <strong>48 people</strong>. From those counts, scVelo estimated the rate of change in gene expression. The researchers compared these estimates across levels of Alzheimer’s pathology.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-alzheimers-rna-velocity-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1038/s41598-024-57918-x" target="_blank" rel="noopener noreferrer">Adewale et al., Scientific Reports (2024), Fig. 1 and Dataset 1</a> — The researchers analyzed postmortem tissue. RNA velocity estimates changes in gene expression, not the rate of disease progression.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10973452/#Sec10" target="_blank" rel="noopener noreferrer">Methods, RNA abundance and cell type identification</a> — The team used kb-python 0.26.3 and reused published cell type labels. Matching the counts to previously quality-controlled nuclei and genes yielded 65,422 profiles before the team excluded sparsely represented endothelial cells and pericytes.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kallisto-bustools-intestinal-zonation" data-impact-card aria-labelledby="kallisto-bustools-intestinal-zonation-title">
           <header>
             <time class="impact-date" datetime="2024-02-06">February 6, 2024</time>
@@ -2304,6 +2421,29 @@
               <ul>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9741613/" target="_blank" rel="noopener noreferrer">Shen et al., Nature Communications (2022), Application to mouse primary motor cortex dataset measured by MERFISH</a> — distinguishes the training and comparator reference from the spatial query.</li>
                 <li><a href="https://doi.org/10.1038/s41467-022-35288-0" target="_blank" rel="noopener noreferrer">Journal article and DOI</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kallisto-bustools-molar-enamel-knot" data-impact-card aria-labelledby="kallisto-bustools-molar-enamel-knot-title">
+          <header>
+            <time class="impact-date" datetime="2022-11-30">November 30, 2022</time>
+            <h2 id="kallisto-bustools-molar-enamel-knot-title"><a href="/impact/kallisto-bustools-molar-enamel-knot">A second look at mouse molars revealed a likely enamel knot</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Wentworth Winchester, Hardy and Cotney used kallisto and bustools to generate gene counts for <strong>33,886 cells</strong> across four mouse molar replicates. Their Seurat analysis uncovered a previously unannotated group of epithelial cells consistent with the primary enamel knot, a signaling center that shapes the tooth. GenePaint had images for 58 of the top 63 candidate markers. The researchers saw the expected staining pattern for <strong>49 of those 58</strong>.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kallisto-bustools-molar-enamel-knot-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.3389/fdmed.2022.1009264" target="_blank" rel="noopener noreferrer">Wentworth Winchester et al., Frontiers in Dental Medicine (2022), Fig. 3 and Tables S10–S11</a> — The authors compared the top 63 of 317 candidate markers with existing in situ hybridization images.</li>
+                <li><a href="https://github.com/cotneylab/scRNA_EnamelKnot/blob/c492e5a87f195aa4104bbb098b7e860b0a2ebae2/kallisto_kb_alignments.sh#L33-L46" target="_blank" rel="noopener noreferrer">Cotney lab, single-cell analysis script</a> — The team ran kb count on public mouse molar reads from GSE142201.</li>
               </ul>
             </section>
           </details>
@@ -2983,6 +3123,30 @@
               <ul>
                 <li><a href="https://doi.org/10.1038/s41587-019-0372-z" target="_blank" rel="noopener noreferrer">Gehring et al., Nature Biotechnology (2020 issue), ClickTag experiment</a></li>
                 <li><a href="https://authors.library.caltech.edu/records/m07dw-3jq86" target="_blank" rel="noopener noreferrer">Caltech record: acknowledgments, code availability, and author contributions</a> — credits the “functions used in the preprocessing workflow” separately from the study’s kITE workflow.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kallisto-bustools-svi-workshop" data-impact-card aria-labelledby="kallisto-bustools-svi-workshop-title">
+          <header>
+            <time class="impact-date" datetime="2019-10-03">October 3, 2019</time>
+            <h2 id="kallisto-bustools-svi-workshop-title"><a href="/impact/kallisto-bustools-svi-workshop">A St Vincent’s Institute workshop taught single-cell analysis with kallisto and bustools</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Ruqian Lyu, PuXue Qiao and Davis McCarthy guide readers through an analysis of <strong>one mouse sample sequenced across two lanes</strong>. The lesson shows how kallisto matches reads to transcripts and how bustools corrects cell barcodes, sorts the records and counts molecules for each gene in each cell.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kallisto-bustools-svi-workshop-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://biocellgen-public.svi.edu.au/mig_2019_scrnaseq-workshop/index.html" target="_blank" rel="noopener noreferrer">Lyu, Qiao and McCarthy, Analysis of single cell RNA-seq data (2019)</a></li>
+                <li><a href="https://biocellgen-public.svi.edu.au/mig_2019_scrnaseq-workshop/processing-raw-scrna-seq-data.html#running-kallisto-pseudo-alignment-and-bustools" target="_blank" rel="noopener noreferrer">Chapter 5, sections 5.7.6–5.7.8</a> — The exercise builds a mouse transcriptome index, then uses kallisto bus and bustools to process paired 10x v2 reads from sample W11.</li>
+                <li><a href="https://doi.org/10.1101/673285" target="_blank" rel="noopener noreferrer">Melsted et al., bioRxiv (2019)</a> — The workshop links to this preprint describing the kallisto and bustools workflow.</li>
               </ul>
             </section>
           </details>
