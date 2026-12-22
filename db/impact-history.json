@@ -63,6 +63,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "ffq-scmuscle2-metadata": {
+    "documented": "2026-12-22",
+    "updated": "2026-12-22"
+  },
   "ffq-seqera": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
@@ -446,6 +450,10 @@
   "seqspec-igvf-standard": {
     "documented": "2026-11-28",
     "updated": "2026-12-11"
+  },
+  "seqspec-omental-cell-barcodes": {
+    "documented": "2026-12-22",
+    "updated": "2026-12-22"
   },
   "seqspec-plant-single-cell-guidance": {
     "documented": "2026-12-12",

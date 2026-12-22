@@ -2022,6 +2022,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="seqspec-omental-cell-barcodes" data-impact-card aria-labelledby="seqspec-omental-cell-barcodes-title">
+          <header>
+            <time class="impact-date" datetime="2024-04-02">April 2, 2024</time>
+            <h2 id="seqspec-omental-cell-barcodes-title"><a href="/impact/seqspec-omental-cell-barcodes">An ovarian cancer study drew cell barcodes from two sources, including seqspec</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="method" href="https://doi.org/10.1101/2023.03.17.533215" target="_blank" rel="noopener noreferrer" aria-label="seqspec: A machine-readable specification for genomics assays · bioRxiv, 2023" title="A machine-readable specification for genomics assays · bioRxiv, 2023">seqspec</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Neuhaus and colleagues studied tissue from <strong>three people with ovarian cancer</strong>. They profiled individual cells from the omentum, a fold of tissue in the abdomen. To group sequencing reads by cell, they drew on barcodes from the seqspec preprint and a collection of library layouts by Chen and colleagues. STARsolo aligned the reads and counted the molecules.</p>
+          <details class="impact-details">
+            <summary aria-describedby="seqspec-omental-cell-barcodes-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://onlinelibrary.wiley.com/doi/10.1002/ctm2.1604" target="_blank" rel="noopener noreferrer">Neuhaus et al., Clinical and Translational Medicine (2024), §2.10, references 45–46</a> — The authors cite both sources for cell barcodes in their targeted BD Rhapsody analysis. They do not specify which barcodes came from each source or report running the seqspec software.</li>
+                <li><a href="https://doi.org/10.5281/zenodo.10042389" target="_blank" rel="noopener noreferrer">Chen et al., single-cell sequencing library structures on Zenodo</a> — The second barcode source cited in the study.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="kb-python-alzheimers-rna-velocity" data-impact-card aria-labelledby="kb-python-alzheimers-rna-velocity-title">
           <header>
             <time class="impact-date" datetime="2024-03-27">March 27, 2024</time>
@@ -2041,6 +2064,30 @@
               <ul>
                 <li><a href="https://doi.org/10.1038/s41598-024-57918-x" target="_blank" rel="noopener noreferrer">Adewale et al., Scientific Reports (2024), Fig. 1 and Dataset 1</a> — The researchers analyzed postmortem tissue. RNA velocity estimates changes in gene expression, not the rate of disease progression.</li>
                 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10973452/#Sec10" target="_blank" rel="noopener noreferrer">Methods, RNA abundance and cell type identification</a> — The team used kb-python 0.26.3 and reused published cell type labels. Matching the counts to previously quality-controlled nuclei and genes yielded 65,422 profiles before the team excluded sparsely represented endothelial cells and pericytes.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="ffq-scmuscle2-metadata" data-impact-card aria-labelledby="ffq-scmuscle2-metadata-title">
+          <header>
+            <time class="impact-date" datetime="2024-03-05">March 5, 2024</time>
+            <h2 id="ffq-scmuscle2-metadata-title"><a href="/impact/ffq-scmuscle2-metadata">scMuscle2 uses ffq to bring sequencing records together across species</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1093/bioinformatics/btac667" target="_blank" rel="noopener noreferrer" aria-label="ffq: Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022" title="Metadata retrieval from sequence databases with ffq · Bioinformatics, 2022">ffq</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">David McKellar’s scMuscle2 workflow collects single-cell data from skeletal muscle studies across species. For each sequencing run with an accession number, the workflow calls ffq to retrieve its metadata. It combines the individual records into <strong>one table with a row per run</strong>.</p>
+          <details class="impact-details">
+            <summary aria-describedby="ffq-scmuscle2-metadata-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://github.com/mckellardw/scMuscle2/blob/cfd26266be8ff1b311bd9b489fb14752a25acfb1/align_snake/Snakefile#L158-L174" target="_blank" rel="noopener noreferrer">scMuscle2, default workflow outputs (March 5, 2024 revision)</a> — The workflow requests a JSON file for each run and a combined CSV. Separate rules handle sequencing file downloads.</li>
+                <li><a href="https://github.com/mckellardw/scMuscle2/blob/cfd26266be8ff1b311bd9b489fb14752a25acfb1/align_snake/rules/1b_get_metadata.smk#L4-L54" target="_blank" rel="noopener noreferrer">Metadata retrieval and merge rules</a> — The code shows how scMuscle2 calls ffq and combines the records. It does not establish how many runs the team processed.</li>
+                <li><a href="https://github.com/mckellardw/scMuscle2/blob/cfd26266be8ff1b311bd9b489fb14752a25acfb1/align_snake/envs/align_snake-builds.yml#L47" target="_blank" rel="noopener noreferrer">Workflow environment: ffq 0.2.1</a></li>
               </ul>
             </section>
           </details>
