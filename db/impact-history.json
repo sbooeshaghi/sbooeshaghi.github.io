@@ -99,6 +99,10 @@
     "documented": "2026-11-28",
     "updated": "2026-12-02"
   },
+  "kallisto-bustools-brain-nuclei-reanalysis": {
+    "documented": "2026-12-23",
+    "updated": "2026-12-23"
+  },
   "kallisto-bustools-cell-type-comparison": {
     "documented": "2026-11-28",
     "updated": "2026-12-02"
@@ -414,6 +418,10 @@
   "poseidon-microscopy-field-guide": {
     "documented": "2026-12-03",
     "updated": "2026-12-03"
+  },
+  "poseidon-printedrobotics-parts-plan": {
+    "documented": "2026-12-23",
+    "updated": "2026-12-23"
   },
   "poseidon-protein-crystal-structures": {
     "documented": "2026-11-28",

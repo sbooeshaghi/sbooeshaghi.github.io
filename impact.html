@@ -22,6 +22,31 @@
       <h1>Impact</h1>
       <p>What researchers and other teams have done with my work.</p>
       <div class="impact-list" id="impact-list">
+        <article class="impact-card" id="poseidon-printedrobotics-parts-plan" data-impact-card aria-labelledby="poseidon-printedrobotics-parts-plan-title">
+          <header>
+            <time class="impact-date" datetime="2026-12-18">December 18, 2026</time>
+            <h2 id="poseidon-printedrobotics-parts-plan-title"><a href="/impact/poseidon-printedrobotics-parts-plan">A Czech site turned Poseidon’s open design into a parts planner</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="hardware" href="https://doi.org/10.1038/s41598-019-48815-9" target="_blank" rel="noopener noreferrer" aria-label="Poseidon: Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019" title="Principles of open source bioinstrumentation applied to the Poseidon syringe pump system · Scientific Reports, 2019">Poseidon</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Printedrobotics.cz paired a 3D rendering of the Poseidon syringe pump with a parts planner in Czech and English. Builders can price one pump or three. For one pump with self-printed parts, the site estimated <strong>€89–104 including shipping</strong>.</p>
+          <details class="impact-details">
+            <summary aria-describedby="poseidon-printedrobotics-parts-plan-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://printedrobotics.cz/en/kit/poseidon/" target="_blank" rel="noopener noreferrer">Poseidon design and cost estimate</a> — The site credits the original design and identifies the parts omitted from the rendering. It checked supplier prices for four of five items.</li>
+                <li><a href="https://printedrobotics.cz/en/plan/poseidon/" target="_blank" rel="noopener noreferrer">Parts planner in English</a> — Builders can print the parts themselves or use a printing service.</li>
+                <li><a href="https://printedrobotics.cz/plan/poseidon/" target="_blank" rel="noopener noreferrer">Parts planner in Czech</a></li>
+                <li><a href="https://printedrobotics.cz/plan/poseidon/data.json" target="_blank" rel="noopener noreferrer">Price data dated December 18, 2026</a> — The pump mechanics, some shipping costs and the exchange rate were estimates.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="poseidon-commercial-research-pump" data-impact-card aria-labelledby="poseidon-commercial-research-pump-title">
           <header>
             <time class="impact-date" datetime="2026-11-28">November 28, 2026</time>
@@ -2161,6 +2186,30 @@
               <ul>
                 <li><a href="https://doi.org/10.1093/plcell/koae003" target="_blank" rel="noopener noreferrer">Grones et al., The Plant Cell (2024), Table 1, p. 817</a> — The checklist offers guidance on what to record about each experiment.</li>
                 <li><a href="https://www.mpipz.mpg.de/5620941/grones_plant_cell_2024.pdf#page=6" target="_blank" rel="noopener noreferrer">Table 1, “Library layout/paired-end”</a> — “Consider to use standardized library structures (Booeshaghi et al. 2023)”.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kallisto-bustools-brain-nuclei-reanalysis" data-impact-card aria-labelledby="kallisto-bustools-brain-nuclei-reanalysis-title">
+          <header>
+            <time class="impact-date" datetime="2024-01-14">January 14, 2024</time>
+            <h2 id="kallisto-bustools-brain-nuclei-reanalysis-title"><a href="/impact/kallisto-bustools-brain-nuclei-reanalysis">A Reddit user reported reanalyzing brain RNA data with kallisto and bustools</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41587-021-00870-2" target="_blank" rel="noopener noreferrer" aria-label="kallisto/bustools: Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021" title="Modular, efficient and constant-memory single-cell RNA-seq preprocessing · Nature Biotechnology, 2021">kallisto/bustools</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">One contributor to r/bioinformatics described using kallisto and bustools to produce a count matrix from single-nucleus RNA sequencing of the motor and frontal cortex. They used <strong>shared barcodes</strong> to match nuclei in their matrix to cell labels from the original study, which used Cell Ranger.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kallisto-bustools-brain-nuclei-reanalysis-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://www.reddit.com/r/bioinformatics/comments/18y526x/cell_type_annotation_of_snrnaseq/" target="_blank" rel="noopener noreferrer">r/bioinformatics, initial annotation question</a> — The contributor describes the brain regions, the new count matrix and the original processing.</li>
+                <li><a href="https://www.reddit.com/r/bioinformatics/comments/1965xyf/sketchy_singler_annotation_of_snrnaseq_data/" target="_blank" rel="noopener noreferrer">Follow-up on matching barcodes</a> — The same user reports matching labels by barcode and using the matched nuclei as a reference for SingleR.</li>
+                <li><a href="https://www.reddit.com/r/bioinformatics/comments/18mton4/large_number_of_nucleus_in_snrnaseq_data/" target="_blank" rel="noopener noreferrer">Earlier post about public sequencing data</a> — The same account describes quantifying a public sample. The posts are one self-report, not a validation of the cell labels.</li>
               </ul>
             </section>
           </details>
