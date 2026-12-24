@@ -680,6 +680,29 @@
             </section>
           </details>
         </article>
+        <article class="impact-card" id="kb-python-erp127339-gene-counts" data-impact-card aria-labelledby="kb-python-erp127339-gene-counts-title">
+          <header>
+            <time class="impact-date" datetime="2026-07-20">July 20, 2026</time>
+            <h2 id="kb-python-erp127339-gene-counts-title"><a href="/impact/kb-python-erp127339-gene-counts">A public reanalysis made gene counts available for a COVID-19 blood study</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">Wu and colleagues archived RNA sequencing reads from human blood. A later reanalysis used kb-python to generate <strong>gene counts</strong> from those reads. Researchers can download the counts from Zenodo without reprocessing the raw data.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-erp127339-gene-counts-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.5281/zenodo.21455125" target="_blank" rel="noopener noreferrer">Zenodo, version 2, July 20, 2026</a> — The deposit lists B. Gao as distributor and documents kb-python 0.30.1 with an Ensembl 108 human index. The 6.1 MB file <code>kbpython_count.zip</code> is separate from the Salmon results.</li>
+                <li><a href="https://doi.org/10.1038/s41467-021-24482-1" target="_blank" rel="noopener noreferrer">Wu et al., Nature Communications (2021), Data availability</a> — The original study identifies ERP127339 as the source of the sequencing data.</li>
+              </ul>
+            </section>
+          </details>
+        </article>
         <article class="impact-card" id="mouse-isoform-atlas-merfish-comparison" data-impact-card aria-labelledby="mouse-isoform-atlas-merfish-comparison-title">
           <header>
             <time class="impact-date" datetime="2026-07-16">July 16, 2026</time>
@@ -1207,6 +1230,31 @@
                 <li><a href="https://link.springer.com/article/10.1186/s13059-026-03988-1#Fig2" target="_blank" rel="noopener noreferrer">Wissel et al., Genome Biology (2026), Fig. 2A–D</a> — Panel B tests differential transcript expression using SIRV spike-ins. In the separate runtime and memory comparison, lr-kallisto and Oarfish were fast and used little memory across read depths. The comparison excluded alignment and index building.</li>
                 <li><a href="https://doi.org/10.1186/s13059-026-03988-1" target="_blank" rel="noopener noreferrer">Results and Fig. 2F–G</a> — For human transcripts, the authors used agreement across tools as a proxy for reproducibility. Oarfish had the most changes corroborated by other tools. The authors also weighed computational efficiency and overall spike-in performance.</li>
                 <li><a href="https://doi.org/10.1371/journal.pcbi.1013692" target="_blank" rel="noopener noreferrer">Loving et al., PLOS Computational Biology: original lr-kallisto paper</a></li>
+              </ul>
+            </section>
+          </details>
+        </article>
+        <article class="impact-card" id="kb-python-mouse-cortex-zheng-lab" data-impact-card aria-labelledby="kb-python-mouse-cortex-zheng-lab-title">
+          <header>
+            <time class="impact-date" datetime="2026-02-25">February 25, 2026</time>
+            <h2 id="kb-python-mouse-cortex-zheng-lab-title"><a href="/impact/kb-python-mouse-cortex-zheng-lab">A UC Riverside lab used kb-python to count RNA in two mouse cortex studies</a></h2>
+            <ul class="impact-paper-list" role="list" aria-label="Related to my work">
+              <li><a class="impact-paper-pill" data-work-kind="software" href="https://doi.org/10.1038/s41596-024-01057-0" target="_blank" rel="noopener noreferrer" aria-label="kb-python: kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024" title="kallisto, bustools and kb-python for quantifying bulk, single-cell and single-nucleus RNA-seq · Nature Protocols, 2024">kb-python</a></li>
+            </ul>
+          </header>
+          <p class="impact-description">In the developing cortex, Sika Zheng’s team analyzed <strong>15,027 nuclei</strong>. Compared with controls, mice with a conditional deletion of <i>Upf2</i> showed lower <i>Dab1</i> expression in two groups of excitatory neurons and lower <i>Lrp8</i> expression in a third. In a separate study of adult mice, the team found no significant difference in cell-type proportions after deleting <i>Ptbp1</i> in astrocytes.</p>
+          <details class="impact-details">
+            <summary aria-describedby="kb-python-mouse-cortex-zheng-lab-title">
+              <span class="impact-read-more">Read more</span>
+              <span class="impact-read-less">Read less</span>
+            </summary>
+            <section class="impact-sources" aria-label="Sources">
+              <h3>Sources</h3>
+              <ul>
+                <li><a href="https://doi.org/10.1016/j.celrep.2026.117027" target="_blank" rel="noopener noreferrer">Lin, Kubota et al., Cell Reports (2026), Fig. 5A and E</a> — At embryonic day 17.5, 8,233 control and 6,794 knockout nuclei passed quality control.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13042203/#S25" target="_blank" rel="noopener noreferrer">Developing cortex, single-nucleus RNA analysis</a> — SnakeNgs 0.2.0 ran kb-python 0.28.2 to generate the RNA counts.</li>
+                <li><a href="https://doi.org/10.7554/eLife.107683" target="_blank" rel="noopener noreferrer">Zhang, Kubota et al., eLife (2025), Fig. 7G</a> — The team compared cell-type proportions in control and knockout samples, examining Cre-positive and Cre-negative cells separately.</li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12638047/#s4-9" target="_blank" rel="noopener noreferrer">Adult cortex, single-cell RNA analysis</a> — The same lab ran kb-python through SnakeNgs 0.2.0 with a reference that included tdTomato and Cre.</li>
               </ul>
             </section>
           </details>

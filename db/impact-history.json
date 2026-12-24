@@ -195,6 +195,10 @@
     "documented": "2026-12-11",
     "updated": "2026-12-11"
   },
+  "kb-python-erp127339-gene-counts": {
+    "documented": "2026-12-24",
+    "updated": "2026-12-24"
+  },
   "kb-python-human-brain-metastases": {
     "documented": "2026-12-02",
     "updated": "2026-12-02"
@@ -206,6 +210,10 @@
   "kb-python-microglial-activation": {
     "documented": "2026-12-11",
     "updated": "2026-12-11"
+  },
+  "kb-python-mouse-cortex-zheng-lab": {
+    "documented": "2026-12-24",
+    "updated": "2026-12-24"
   },
   "kb-python-nih-biowulf": {
     "documented": "2026-11-29",
